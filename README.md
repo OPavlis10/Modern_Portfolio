@@ -1,44 +1,48 @@
 # Ondřej Pavlis — Portfolio
 
-Personal portfolio site for **Ondřej Pavlis** (`@opavlis10`).
-Student at SSPŠ Prague · Developer · Cybersecurity Enthusiast.
+Personal portfolio of **Ondřej Pavlis** (`@opavlis10`): student at SSPŠ Prague, developer, cybersecurity enthusiast and hybrid athlete.
 
 → Live: [ondrej.pavlis.net](https://ondrej.pavlis.net)
+→ The previous version lives on in [OPavlis10/old-portfolio](https://github.com/OPavlis10/old-portfolio).
 
-## About
+## What it is
 
-Single-file, single-page-app style portfolio — five pages (Home, Work, Skills, About, Contact) behind a full-screen menu that paints in from the corner.
+A scroll-run up a painted mountain valley. Scrolling moves a camera along the trail; the stops on the way are the sections of the site.
 
-- **One-time intro** — on the first visit of a session a short Blender-rendered clip (`assets/intro/`, an atom with racing light pulses) plays for ~3 s and cross-fades into Home. Click, tap, Esc, Enter or Space skips it; it never shows for deep links or with `prefers-reduced-motion`, and removes itself if the video can't play.
-- **Looping atom (60 fps)** — the same atom (`assets/atom/`) keeps turning beside the name on Home (the intro glides into it), small in the loader and dimmed under the clock card on Contact. Only one of the videos ever plays at a time, each is paused when its page or the tab is not showing, and with `prefers-reduced-motion` it is a still image. `assets/atom/og.jpg` is the share image.
-- **WebGL backgrounds per page** — LineWaves on Home, ColorBends on Work, Beams on Skills / About / Contact. Each one only renders while its page is showing.
-- **Interactive hero wordmark** — hover a letter to see its dashed vector outline and selection frame; drag letters off the baseline and they spring back.
-- **Fold-in headings** — section titles unfold panel by panel when a page opens or scrolls into view.
-- **Tilt cards** on the Skills page — spring-driven 3D tilt with a cursor-following inversion circle.
-- 22 projects on the Work page, a school path on About, live Prague clock on Contact.
-- Custom cursor, magnetic buttons, scrolling marquees, `prefers-reduced-motion` respected throughout.
+- **Opening** — while the valley loads, the trail's elevation profile draws itself; then the curtain lifts above a sea of cloud, the camera dives to the trailhead and the name settles out of scrambled glyphs, then dissolves into grains of light as the run starts.
+- **The valley** — a real-time three.js scene painted like gouache. Terrain and light are baked in Blender; in the browser every frame goes through an anisotropic Kuwahara filter (brush strokes that follow the shapes), ink contours from depth, gouache colour and a canvas weave. Rock faces get painted slabs and strata, grass gets painted turf, 16,000 painted spruces and pines sway in the wind.
+- **Seasons and light** — every day the trail is in the next season (summer, autumn, winter, spring), with snow, golden larches, falling leaves or petals; the light follows the visitor's own clock, from dawn to a moonlit night. The season can be switched at the bottom of the page.
+- **About**, two photo chapters (**Training**, **Work**), **Stay Up** taken apart into its layers, **Things I built** as a horizontal gallery over the blurred valley, **What I carry** as an elevation profile of the climb so far and the certificates ahead.
+- **Books** — real 3D books; click one and it opens at the middle to a line from it.
+- **Freedom** and **Fuel** — photos I took: a drifting collage and prints dropped on a table. Click a photo to enlarge it.
+- **Summit** — standing on the top, looking back down the valley; then the contact.
 
-Vanilla HTML, CSS and JavaScript — no framework, no build step. Libraries load from jsDelivr:
-[ogl](https://github.com/oframe/ogl), [three.js](https://threejs.org) and [GSAP](https://gsap.com).
+Vanilla HTML, CSS and JavaScript, no build step. Libraries from jsDelivr: [three.js](https://threejs.org) and [Lenis](https://lenis.darkroom.engineering).
+`prefers-reduced-motion` is respected.
 
 ## Run locally
 
-Just open `index.html` in a modern browser.
+It loads modules and binary assets, so serve it over HTTP:
 
 ```bash
-open index.html
+python3 -m http.server 8000
 ```
 
-## Deploy
+Then open <http://localhost:8000>. Add `?season=winter` (or `summer`, `autumn`, `spring`) and `?tod=19` (an hour of the day) to preview a season and a time of day, `?paint=0` to see the scene without the painting pass.
 
-GitHub Pages serves `index.html` from `main`. The `CNAME` file points the custom domain `ondrej.pavlis.net` at it — keep it in the repo.
+## Structure
 
-## Credits
+```
+index.html   page, sections, copy
+styles.css   layout and typography
+app.js       opening, scroll, sections, photos, projects, seasons, menu
+trail.js     the valley: three.js scene, camera path, trees, seasons, painting pass
+books.js     3D books that open
+assets/      valley (glb, textures, camera path, trees), photos, gallery, books, projects, meta
+```
 
-- Background and text effects ported to vanilla JS from [React Bits](https://reactbits.dev) — LineWaves, ColorBends, Beams, FoldText, TechText.
-- Skill cards based on [unlumen-ui](https://ui.unlumen.com) TiltCard (Tilt + ClippedCircle).
-- Quote: _"Be uncommon amongst uncommon people."_ — David Goggins
+The Blender sources that make the valley live outside this repo (terrain, bake, painting, scatter scripts).
 
----
+## License
 
-Built in 2026. 
+Code: MIT. Photos, covers and screenshots are not covered by the license.
