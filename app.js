@@ -5,7 +5,7 @@
    name    → dissolves into grains as the run starts
    about   → lines reveal, snapshots drift past at their own speed */
 import * as THREE from "three";
-import { Valley } from "./trail.js?v=78";
+import { Valley } from "./trail.js?v=80";
 import { Shelf, BOOKS } from "./books.js?v=14";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -688,6 +688,11 @@ function openZoom(img) {
   Object.assign(big.style, { width: w + "px", height: h + "px", left: cx - w / 2 + "px", top: cy - h / 2 + "px", transform: `rotate(${rot}deg)` });
   const cap = document.createElement("p"); cap.className = "zoom-cap"; cap.textContent = img.alt;
   document.body.append(back, big, cap);
+  // phones show a 480px copy in the collage; enlarged, swap in the full photo once it has loaded
+  if (img.currentSrc && img.currentSrc !== img.src) {
+    const full = new Image(); full.src = img.src;
+    full.decode().then(() => { if (big.isConnected) big.src = full.src; }).catch(() => {});
+  }
   img.style.visibility = "hidden";
   if (lenis) lenis.stop();
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -778,7 +783,9 @@ function food(y) {
 
 let lenis = null;
 if (window.Lenis && !reduced) {
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.85, touchMultiplier: 1.4 });
+  // On touch screens the page is short in pixels, so a native flick shot through whole stops of the
+  // trail. Lenis takes over the swipe there too: a calmer finger (0.8×) and a shorter glide.
+  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.85, syncTouch: true, syncTouchLerp: 0.08, touchMultiplier: 0.8, touchInertiaMultiplier: 20 });
   lenis.on("scroll", ({ scroll }) => onScroll(scroll));
   document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
@@ -865,6 +872,9 @@ function loop(now) {
 /* ---------------------------------------------------------------- boot */
 async function boot() {
   html.classList.add("opening-on");
+  // the valley starts loading at once, alongside the profile and the fonts (it is the long pole)
+  const valleyLoading = valley.load();
+  valleyLoading.catch(() => {});            // a failure is handled where it is awaited, below
   const trail = await fetch("assets/valley/trail.json").then((r) => r.json());
   // distance-normalised altitude profile: trailhead → valley → summit
   const tr = trail.trail;
@@ -882,7 +892,7 @@ async function boot() {
   if (fontLink && fontLink.media !== "all") await new Promise((r) => { fontLink.addEventListener("load", r, { once: true }); setTimeout(r, 4000); });
   await document.fonts.load("500 100px Fraunces");
   const minShow = new Promise((r) => setTimeout(r, reduced ? 0 : 900));
-  await Promise.all([valley.load(), minShow]);
+  await Promise.all([valleyLoading, minShow]);
   loaded = 1;
   applyTime();
   layoutName();
@@ -909,6 +919,7 @@ async function boot() {
   addEventListener("pointerdown", skip, { once: true });
   addEventListener("keydown", skip, { once: true });
 }
+
 
 
 boot().catch((e) => {

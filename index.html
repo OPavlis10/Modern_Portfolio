@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,100;1,9..144,100..900,100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" />
+<link rel="preload" href="assets/valley/valley-q.glb" as="fetch" crossorigin />
+<link rel="preload" href="assets/valley/trees-q.bin" as="fetch" crossorigin />
 <link rel="stylesheet" href="styles.css?v=74" />
 <script type="importmap">
 { "imports": {
@@ -34,6 +35,11 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
 } }
 </script>
+<!-- after the import map, so no module starts loading before it is known -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" />
+<link rel="modulepreload" href="trail.js?v=80" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/loaders/GLTFLoader.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/utils/BufferGeometryUtils.js" />
 </head>
 <body>
 <noscript><p style="position:relative;z-index:99;padding:24px;font:16px/1.5 system-ui;background:#f7f0e6">Ondřej Pavlis — student developer and cybersecurity enthusiast from Prague. This site is a scroll-run through a painted 3D valley and needs JavaScript. Say hi: <a href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a> · <a href="https://github.com/OPavlis10">GitHub</a></p></noscript>
@@ -120,18 +126,18 @@
     <div class="life-sticky">
       <div class="life-group" data-g="0">
         <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.05">km 2.6</span> · off the screen</p><h3 class="life-title">Training</h3></div>
-        <figure class="lp" data-slot="0"><img width="900" height="1600" src="assets/photos/9-friends-gym.webp" alt="Training with a friend in the gym" loading="lazy" /></figure>
-        <figure class="lp" data-slot="1"><img width="900" height="1600" src="assets/photos/10-mirror.webp" alt="Mirror selfie after a session" loading="lazy" /></figure>
-        <figure class="lp wide" data-slot="2"><img width="1600" height="900" src="assets/photos/11-back.webp" alt="Back day, mirror shot" loading="lazy" /></figure>
-        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p6.webp" alt="Dumbbell curls" loading="lazy" /></figure>
-        <figure class="lp" data-slot="4"><img width="788" height="1400" src="assets/photos/p3.webp" alt="Dumbbell rack in the gym" loading="lazy" /></figure>
+        <figure class="lp" data-slot="0"><img width="900" height="1600" src="assets/photos/9-friends-gym.webp" srcset="assets/photos/9-friends-gym-sm.webp 480w, assets/photos/9-friends-gym.webp 900w" sizes="(max-width: 760px) 45vw, 18vw" alt="Training with a friend in the gym" loading="lazy" /></figure>
+        <figure class="lp" data-slot="1"><img width="900" height="1600" src="assets/photos/10-mirror.webp" srcset="assets/photos/10-mirror-sm.webp 480w, assets/photos/10-mirror.webp 900w" sizes="(max-width: 760px) 49vw, 18vw" alt="Mirror selfie after a session" loading="lazy" /></figure>
+        <figure class="lp wide" data-slot="2"><img width="1600" height="900" src="assets/photos/11-back.webp" srcset="assets/photos/11-back-sm.webp 480w, assets/photos/11-back.webp 1600w" sizes="(max-width: 760px) 73vw, 29vw" alt="Back day, mirror shot" loading="lazy" /></figure>
+        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p6.webp" srcset="assets/photos/p6-sm.webp 480w, assets/photos/p6.webp 788w" sizes="(max-width: 760px) 39vw, 18vw" alt="Dumbbell curls" loading="lazy" /></figure>
+        <figure class="lp" data-slot="4"><img width="788" height="1400" src="assets/photos/p3.webp" srcset="assets/photos/p3-sm.webp 480w, assets/photos/p3.webp 788w" sizes="(max-width: 760px) 29vw, 13vw" alt="Dumbbell rack in the gym" loading="lazy" /></figure>
       </div>
       <div class="life-group" data-g="1">
         <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.55">km 2.9</span> · off the screen</p><h3 class="life-title">Work</h3></div>
-        <figure class="lp wide" data-slot="0"><img width="1600" height="900" src="assets/photos/12-laptop.webp" alt="Working on a laptop between trains" loading="lazy" /></figure>
-        <figure class="lp" data-slot="1"><img width="788" height="1400" src="assets/photos/p4.webp" alt="A talk at the Start it @UNI validation camp" loading="lazy" /></figure>
-        <figure class="lp" data-slot="2"><img width="788" height="1400" src="assets/photos/13-walk-laptop.webp" alt="Walking across Prague with a laptop" loading="lazy" /></figure>
-        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p5.webp" alt="A red sculpture between office buildings in Prague" loading="lazy" /></figure>
+        <figure class="lp wide" data-slot="0"><img width="1600" height="900" src="assets/photos/12-laptop.webp" srcset="assets/photos/12-laptop-sm.webp 480w, assets/photos/12-laptop.webp 1600w" sizes="(max-width: 760px) 88vw, 33vw" alt="Working on a laptop between trains" loading="lazy" /></figure>
+        <figure class="lp" data-slot="1"><img width="788" height="1400" src="assets/photos/p4.webp" srcset="assets/photos/p4-sm.webp 480w, assets/photos/p4.webp 788w" sizes="(max-width: 760px) 48vw, 18vw" alt="A talk at the Start it @UNI validation camp" loading="lazy" /></figure>
+        <figure class="lp" data-slot="2"><img width="788" height="1400" src="assets/photos/13-walk-laptop.webp" srcset="assets/photos/13-walk-laptop-sm.webp 480w, assets/photos/13-walk-laptop.webp 788w" sizes="(max-width: 760px) 40vw, 15vw" alt="Walking across Prague with a laptop" loading="lazy" /></figure>
+        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p5.webp" srcset="assets/photos/p5-sm.webp 480w, assets/photos/p5.webp 788w" sizes="(max-width: 760px) 38vw, 16vw" alt="A red sculpture between office buildings in Prague" loading="lazy" /></figure>
       </div>
     </div>
   </section>
@@ -385,20 +391,20 @@
   <section id="nature" class="stop stop-nature" aria-labelledby="natureTitle">
     <div class="nature-sticky">
       <div class="nature-field">
-        <figure class="np" data-i="0"><img width="788" height="1400" src="assets/gallery/nature-1.webp" alt="A field at dusk" loading="lazy" decoding="async" /><figcaption>A field at dusk</figcaption></figure>
-        <figure class="np" data-i="1"><img width="1800" height="1013" src="assets/gallery/nature-2.webp" alt="Forest at sunset" loading="lazy" decoding="async" /><figcaption>Forest at sunset</figcaption></figure>
-        <figure class="np" data-i="2"><img width="1050" height="1400" src="assets/gallery/nature-3.webp" alt="Steam over the road after rain" loading="lazy" decoding="async" /><figcaption>Steam over the road after rain</figcaption></figure>
-        <figure class="np" data-i="3"><img width="1050" height="1400" src="assets/gallery/nature-4.webp" alt="Golden meadow" loading="lazy" decoding="async" /><figcaption>Golden meadow</figcaption></figure>
-        <figure class="np" data-i="4"><img width="788" height="1400" src="assets/gallery/nature-5.webp" alt="A mossy tree" loading="lazy" decoding="async" /><figcaption>A mossy tree</figcaption></figure>
-        <figure class="np" data-i="5"><img width="771" height="1400" src="assets/gallery/nature-6.webp" alt="Me, by the sea at dusk" loading="lazy" decoding="async" /><figcaption>Me, by the sea at dusk</figcaption></figure>
-        <figure class="np" data-i="6"><img width="788" height="1400" src="assets/gallery/nature-7.webp" alt="Sunset over a lake" loading="lazy" decoding="async" /><figcaption>Sunset over a lake</figcaption></figure>
-        <figure class="np" data-i="7"><img width="975" height="1300" src="assets/gallery/nature-8.webp" alt="Jagged peaks above a mountain stream" loading="lazy" decoding="async" /><figcaption>Jagged peaks above a mountain stream</figcaption></figure>
-        <figure class="np" data-i="8"><img width="1600" height="900" src="assets/gallery/nature-9.webp" alt="Highland pasture before the storm" loading="lazy" decoding="async" /><figcaption>Highland pasture before the storm</figcaption></figure>
-        <figure class="np" data-i="9"><img width="732" height="1300" src="assets/gallery/nature-10.webp" alt="Moonrise over a snowy field" loading="lazy" decoding="async" /><figcaption>Moonrise over a snowy field</figcaption></figure>
-        <figure class="np" data-i="10"><img width="732" height="1300" src="assets/gallery/nature-11.webp" alt="Moss in the last light" loading="lazy" decoding="async" /><figcaption>Moss in the last light</figcaption></figure>
-        <figure class="np" data-i="11"><img width="732" height="1300" src="assets/gallery/nature-12.webp" alt="An old tree in the fog" loading="lazy" decoding="async" /><figcaption>An old tree in the fog</figcaption></figure>
-        <figure class="np" data-i="12"><img width="1600" height="900" src="assets/gallery/nature-13.webp" alt="Rain over a valley of olive groves" loading="lazy" decoding="async" /><figcaption>Rain over a valley of olive groves</figcaption></figure>
-        <figure class="np" data-i="13"><img width="732" height="1300" src="assets/gallery/nature-14.webp" alt="A stream in the spruce forest" loading="lazy" decoding="async" /><figcaption>A stream in the spruce forest</figcaption></figure>
+        <figure class="np" data-i="0"><img width="788" height="1400" src="assets/gallery/nature-1.webp" srcset="assets/gallery/nature-1-sm.webp 480w, assets/gallery/nature-1.webp 788w" sizes="(max-width: 760px) 32vw, 15vw" alt="A field at dusk" loading="lazy" decoding="async" /><figcaption>A field at dusk</figcaption></figure>
+        <figure class="np" data-i="1"><img width="1800" height="1013" src="assets/gallery/nature-2.webp" srcset="assets/gallery/nature-2-sm.webp 480w, assets/gallery/nature-2.webp 1800w" sizes="(max-width: 760px) 59vw, 31vw" alt="Forest at sunset" loading="lazy" decoding="async" /><figcaption>Forest at sunset</figcaption></figure>
+        <figure class="np" data-i="2"><img width="1050" height="1400" src="assets/gallery/nature-3.webp" srcset="assets/gallery/nature-3-sm.webp 480w, assets/gallery/nature-3.webp 1050w" sizes="(max-width: 760px) 32vw, 16vw" alt="Steam over the road after rain" loading="lazy" decoding="async" /><figcaption>Steam over the road after rain</figcaption></figure>
+        <figure class="np" data-i="3"><img width="1050" height="1400" src="assets/gallery/nature-4.webp" srcset="assets/gallery/nature-4-sm.webp 480w, assets/gallery/nature-4.webp 1050w" sizes="(max-width: 760px) 32vw, 17vw" alt="Golden meadow" loading="lazy" decoding="async" /><figcaption>Golden meadow</figcaption></figure>
+        <figure class="np" data-i="4"><img width="788" height="1400" src="assets/gallery/nature-5.webp" srcset="assets/gallery/nature-5-sm.webp 480w, assets/gallery/nature-5.webp 788w" sizes="(max-width: 760px) 21vw, 11vw" alt="A mossy tree" loading="lazy" decoding="async" /><figcaption>A mossy tree</figcaption></figure>
+        <figure class="np" data-i="5"><img width="771" height="1400" src="assets/gallery/nature-6.webp" srcset="assets/gallery/nature-6-sm.webp 480w, assets/gallery/nature-6.webp 771w" sizes="(max-width: 760px) 26vw, 14vw" alt="Me, by the sea at dusk" loading="lazy" decoding="async" /><figcaption>Me, by the sea at dusk</figcaption></figure>
+        <figure class="np" data-i="6"><img width="788" height="1400" src="assets/gallery/nature-7.webp" srcset="assets/gallery/nature-7-sm.webp 480w, assets/gallery/nature-7.webp 788w" sizes="(max-width: 760px) 18vw, 11vw" alt="Sunset over a lake" loading="lazy" decoding="async" /><figcaption>Sunset over a lake</figcaption></figure>
+        <figure class="np" data-i="7"><img width="975" height="1300" src="assets/gallery/nature-8.webp" srcset="assets/gallery/nature-8-sm.webp 480w, assets/gallery/nature-8.webp 975w" sizes="(max-width: 760px) 32vw, 16vw" alt="Jagged peaks above a mountain stream" loading="lazy" decoding="async" /><figcaption>Jagged peaks above a mountain stream</figcaption></figure>
+        <figure class="np" data-i="8"><img width="1600" height="900" src="assets/gallery/nature-9.webp" srcset="assets/gallery/nature-9-sm.webp 480w, assets/gallery/nature-9.webp 1600w" sizes="(max-width: 760px) 59vw, 28vw" alt="Highland pasture before the storm" loading="lazy" decoding="async" /><figcaption>Highland pasture before the storm</figcaption></figure>
+        <figure class="np" data-i="9"><img width="732" height="1300" src="assets/gallery/nature-10.webp" srcset="assets/gallery/nature-10-sm.webp 480w, assets/gallery/nature-10.webp 732w" sizes="(max-width: 760px) 19vw, 11vw" alt="Moonrise over a snowy field" loading="lazy" decoding="async" /><figcaption>Moonrise over a snowy field</figcaption></figure>
+        <figure class="np" data-i="10"><img width="732" height="1300" src="assets/gallery/nature-11.webp" srcset="assets/gallery/nature-11-sm.webp 480w, assets/gallery/nature-11.webp 732w" sizes="(max-width: 760px) 23vw, 12vw" alt="Moss in the last light" loading="lazy" decoding="async" /><figcaption>Moss in the last light</figcaption></figure>
+        <figure class="np" data-i="11"><img width="732" height="1300" src="assets/gallery/nature-12.webp" srcset="assets/gallery/nature-12-sm.webp 480w, assets/gallery/nature-12.webp 732w" sizes="(max-width: 760px) 25vw, 12vw" alt="An old tree in the fog" loading="lazy" decoding="async" /><figcaption>An old tree in the fog</figcaption></figure>
+        <figure class="np" data-i="12"><img width="1600" height="900" src="assets/gallery/nature-13.webp" srcset="assets/gallery/nature-13-sm.webp 480w, assets/gallery/nature-13.webp 1600w" sizes="(max-width: 760px) 48vw, 23vw" alt="Rain over a valley of olive groves" loading="lazy" decoding="async" /><figcaption>Rain over a valley of olive groves</figcaption></figure>
+        <figure class="np" data-i="13"><img width="732" height="1300" src="assets/gallery/nature-14.webp" srcset="assets/gallery/nature-14-sm.webp 480w, assets/gallery/nature-14.webp 732w" sizes="(max-width: 760px) 19vw, 10vw" alt="A stream in the spruce forest" loading="lazy" decoding="async" /><figcaption>A stream in the spruce forest</figcaption></figure>
       </div>
       <div class="nature-copy">
         <p class="eyebrow">from the top · photos I took</p>
@@ -413,15 +419,15 @@
     <div class="food-sticky">
       <div class="food-table" aria-hidden="true"></div>
       <div class="food-prints">
-        <figure class="pr land" data-i="0"><img width="1800" height="1013" src="assets/gallery/food-8.webp" alt="Svíčková" loading="lazy" decoding="async" /><figcaption>svíčková, the Czech classic</figcaption></figure>
-        <figure class="pr" data-i="1"><img width="788" height="1400" src="assets/gallery/food-1.webp" alt="Bread pudding" loading="lazy" decoding="async" /><figcaption>bread pudding</figcaption></figure>
-        <figure class="pr" data-i="2"><img width="916" height="1400" src="assets/gallery/food-2.webp" alt="Poke bowl" loading="lazy" decoding="async" /><figcaption>poke bowl</figcaption></figure>
-        <figure class="pr" data-i="3"><img width="788" height="1400" src="assets/gallery/food-3.webp" alt="Steak" loading="lazy" decoding="async" /><figcaption>steak</figcaption></figure>
-        <figure class="pr" data-i="4"><img width="1050" height="1400" src="assets/gallery/food-4.webp" alt="Burger" loading="lazy" decoding="async" /><figcaption>burger, newspaper style</figcaption></figure>
-        <figure class="pr" data-i="5"><img width="1050" height="1400" src="assets/gallery/food-5.webp" alt="French toast with yogurt" loading="lazy" decoding="async" /><figcaption>french toast + yogurt</figcaption></figure>
-        <figure class="pr land" data-i="6"><img width="1800" height="1013" src="assets/gallery/food-6.webp" alt="Lamb in the pan" loading="lazy" decoding="async" /><figcaption>lamb in the pan</figcaption></figure>
-        <figure class="pr" data-i="7"><img width="788" height="1400" src="assets/gallery/food-7.webp" alt="Burger with an egg" loading="lazy" decoding="async" /><figcaption>burger with an egg</figcaption></figure>
-        <figure class="pr" data-i="8"><img width="788" height="1400" src="assets/gallery/food-9.webp" alt="Eggs with avocado" loading="lazy" decoding="async" /><figcaption>eggs + avocado</figcaption></figure>
+        <figure class="pr land" data-i="0"><img width="1800" height="1013" src="assets/gallery/food-8.webp" srcset="assets/gallery/food-8-sm.webp 480w, assets/gallery/food-8.webp 1800w" sizes="(max-width: 760px) 66vw, 29vw" alt="Svíčková" loading="lazy" decoding="async" /><figcaption>svíčková, the Czech classic</figcaption></figure>
+        <figure class="pr" data-i="1"><img width="788" height="1400" src="assets/gallery/food-1.webp" srcset="assets/gallery/food-1-sm.webp 480w, assets/gallery/food-1.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Bread pudding" loading="lazy" decoding="async" /><figcaption>bread pudding</figcaption></figure>
+        <figure class="pr" data-i="2"><img width="916" height="1400" src="assets/gallery/food-2.webp" srcset="assets/gallery/food-2-sm.webp 480w, assets/gallery/food-2.webp 916w" sizes="(max-width: 760px) 38vw, 18vw" alt="Poke bowl" loading="lazy" decoding="async" /><figcaption>poke bowl</figcaption></figure>
+        <figure class="pr" data-i="3"><img width="788" height="1400" src="assets/gallery/food-3.webp" srcset="assets/gallery/food-3-sm.webp 480w, assets/gallery/food-3.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Steak" loading="lazy" decoding="async" /><figcaption>steak</figcaption></figure>
+        <figure class="pr" data-i="4"><img width="1050" height="1400" src="assets/gallery/food-4.webp" srcset="assets/gallery/food-4-sm.webp 480w, assets/gallery/food-4.webp 1050w" sizes="(max-width: 760px) 38vw, 18vw" alt="Burger" loading="lazy" decoding="async" /><figcaption>burger, newspaper style</figcaption></figure>
+        <figure class="pr" data-i="5"><img width="1050" height="1400" src="assets/gallery/food-5.webp" srcset="assets/gallery/food-5-sm.webp 480w, assets/gallery/food-5.webp 1050w" sizes="(max-width: 760px) 38vw, 18vw" alt="French toast with yogurt" loading="lazy" decoding="async" /><figcaption>french toast + yogurt</figcaption></figure>
+        <figure class="pr land" data-i="6"><img width="1800" height="1013" src="assets/gallery/food-6.webp" srcset="assets/gallery/food-6-sm.webp 480w, assets/gallery/food-6.webp 1800w" sizes="(max-width: 760px) 66vw, 29vw" alt="Lamb in the pan" loading="lazy" decoding="async" /><figcaption>lamb in the pan</figcaption></figure>
+        <figure class="pr" data-i="7"><img width="788" height="1400" src="assets/gallery/food-7.webp" srcset="assets/gallery/food-7-sm.webp 480w, assets/gallery/food-7.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Burger with an egg" loading="lazy" decoding="async" /><figcaption>burger with an egg</figcaption></figure>
+        <figure class="pr" data-i="8"><img width="788" height="1400" src="assets/gallery/food-9.webp" srcset="assets/gallery/food-9-sm.webp 480w, assets/gallery/food-9.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Eggs with avocado" loading="lazy" decoding="async" /><figcaption>eggs + avocado</figcaption></figure>
       </div>
       <div class="food-head">
         <p class="eyebrow light">refuel · what I cook and eat</p>
@@ -466,7 +472,7 @@
   </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script type="module" src="app.js?v=86"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="app.js?v=89"></script>
 </body>
 </html>

@@ -209,15 +209,18 @@ export class Valley {
     this.camera = new THREE.PerspectiveCamera(42, 1, 5, 40000);
 
     // the painting pass works in CSS pixels, so 4K textures only pay off on really large screens
-    const big = Math.max(innerWidth, innerHeight) > 1900 && !/Mobi|Android/i.test(navigator.userAgent);
-    const size = big ? "4k" : "2k";
+    // and phones, which paint at ~400 CSS px across, are just as well served by 1K
+    const mobile = /Mobi|Android/i.test(navigator.userAgent);
+    const big = Math.max(innerWidth, innerHeight) > 1900 && !mobile;
+    const size = big ? "4k" : mobile || Math.max(innerWidth, innerHeight) < 900 ? "1k" : "2k";
 
     let done = 0;
     const total = 9;
     const tick = () => this.onProgress(++done / total);
 
+    // the terrain is quantised (KHR_mesh_quantization: int16 positions, uint16 UVs), 2 cm steps up close
     const [gltf, cam] = await Promise.all([
-      new GLTFLoader().loadAsync(base + "valley.glb").then((g) => { tick(); return g; }),
+      new GLTFLoader().loadAsync(base + "valley-q.glb").then((g) => { tick(); return g; }),
       fetch(base + "camera.json").then((x) => x.json()).then((j) => { tick(); return j; }),
     ]);
 
@@ -268,7 +271,29 @@ export class Valley {
     this.buildPaint();
     this.resize();
     addEventListener("resize", () => this.resize());
+    await this.warmUp();
     this.ready = true;
+  }
+
+  // Compile every shader and upload every texture while the opening is still on screen, so the first
+  // frames of the dive do not stall. compileAsync lets the GPU driver compile in parallel where it can.
+  async warmUp() {
+    const r = this.renderer;
+    try {
+      this.scene.traverse((o) => {
+        for (const m of [].concat(o.material || [])) for (const k of ["map", "alphaMap"]) if (m[k]) r.initTexture(m[k]);
+      });
+      if (this.detail) r.initTexture(this.detail);
+      r.setRenderTarget(this.paintRT || null);
+      await r.compileAsync(this.scene, this.camera);
+      if (this.paintOn) {
+        const q = this.paintQuad, steps = [[this.tensorMat, this.rtA], [this.blurH, this.rtB], [this.akfMat, this.rtC], [this.finishMat, this.rtB], [this.blitMat, null]];
+        for (const [mat, target] of steps) { q.material = mat; r.setRenderTarget(target); await r.compileAsync(this.paintScene, this.paintCam); }
+      }
+      r.setRenderTarget(null);
+      if (this.lateScene) await r.compileAsync(this.lateScene, this.camera);
+    } catch (e) { /* older drivers: the first frame compiles instead */ }
+    r.setRenderTarget(null);
   }
 
   /* ---------------------------------------------------------------- sky: painted gradient dome */
@@ -561,11 +586,13 @@ export class Valley {
   }
 
   async buildTrees(base) {
-    const buf = await fetch(base + "trees.bin").then((x) => x.arrayBuffer());
-    const all = new Float32Array(buf);
+    // packed: count, then x/y/z as int16 (1/8 m), height as a byte (12 + h/14 m), ground colour as bytes
+    const buf = await fetch(base + "trees-q.bin").then((x) => x.arrayBuffer());
+    const n = new Uint32Array(buf, 0, 1)[0];
+    const P = new Int16Array(buf, 4, n * 3), U = new Uint8Array(buf, 4 + n * 6, n * 4);
     const small = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
-    const stride = 8, every = small ? 2 : 1;
-    const count = Math.floor(all.length / stride / every);
+    const every = small ? 2 : 1;
+    const count = Math.floor(n / every);
     const { tex, variants } = this.paintTreeAtlas();
 
     const geo = new THREE.InstancedBufferGeometry();
@@ -573,14 +600,14 @@ export class Valley {
     geo.setIndex([0, 1, 2, 0, 2, 3]);
     const iPos = new Float32Array(count * 3), iH = new Float32Array(count), iCol = new Float32Array(count * 3), iVar = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      const k = i * every * stride;
-      const p = B(all[k], all[k + 1], all[k + 2]);
+      const k = i * every;
+      const p = B(P[k] / 8, P[n + k] / 8, P[2 * n + k] / 8);
       iPos[i * 3] = p.x; iPos[i * 3 + 1] = p.y; iPos[i * 3 + 2] = p.z;
-      iH[i] = all[k + 3] * 1.08;
+      iH[i] = (12 + U[k] / 14) * 1.08;
       // the ground's own colour, a shade deeper and greener (display colour; linearised in the shader)
-      iCol[i * 3] = Math.min(1, all[k + 5] * 0.95 + 0.02);
-      iCol[i * 3 + 1] = Math.min(1, all[k + 6] * 1.08 + 0.04);
-      iCol[i * 3 + 2] = Math.min(1, all[k + 7] * 1.0 + 0.04);
+      iCol[i * 3] = Math.min(1, U[n + k] / 255 * 0.95 + 0.02);
+      iCol[i * 3 + 1] = Math.min(1, U[2 * n + k] / 255 * 1.08 + 0.04);
+      iCol[i * 3 + 2] = Math.min(1, U[3 * n + k] / 255 * 1.0 + 0.04);
       const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, h2 = Math.abs(Math.sin(i * 78.233) * 12543.123) % 1;
       iVar[i] = h1 < 0.1 ? 4 + Math.floor(h2 * 2) : Math.floor(h2 * 4);          // mostly spruces, now and then a pine
       iH[i] *= 0.8 + h2 * 0.45 * (iVar[i] >= 4 ? 0.6 : 1);
