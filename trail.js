@@ -383,7 +383,7 @@ export class Valley {
       r.setRenderTarget(this.paintRT || null);
       await r.compileAsync(this.scene, this.camera);
       if (this.paintOn) {
-        const q = this.paintQuad, steps = [[this.tensorMat, this.rtA], [this.blurH, this.rtB], [this.akfMat, this.rtC], [this.finishMat, this.rtB], [this.blitMat, null]];
+        const q = this.paintQuad, steps = [[this.tensorMat, this.rtA], [this.blurH, this.rtB], [this.akfMat, this.rtC], [this.finishMat, this.rtB], [this.softMat, this.rtA], [this.blitMat, null]];
         for (const [mat, target] of steps) { q.material = mat; r.setRenderTarget(target); await r.compileAsync(this.paintScene, this.paintCam); }
       }
       r.setRenderTarget(null);
@@ -923,23 +923,26 @@ export class Valley {
       }`, { tSrc: { value: this.rtC.texture }, tDepth: { value: this.paintRT.depthTexture }, uTexel: texel(), uNear: { value: 5 }, uFar: { value: 40000 },
         uTodMul: { value: new THREE.Vector3(1, 1, 1) }, uTodAdd: { value: new THREE.Vector3(0, 0, 0) } });
 
+    // soft focus behind a section of text (the projects, the contact): a wide disc blur, run only when
+    // asked for and at the painting's own resolution (on a sharp screen that is a quarter of the pixels)
+    this.softMat = pass(`uniform sampler2D tSrc; uniform float uBlur; uniform vec2 uTexel; varying vec2 vUv;
+      void main() {
+        vec3 col = texture2D(tSrc, vUv).rgb, acc = col; float n = 1.0;
+        for (int i = 0; i < 24; i++) {
+          float a = float(i) * 2.39996, r = sqrt(float(i) + 0.5) / sqrt(24.0);
+          acc += texture2D(tSrc, vUv + vec2(cos(a), sin(a)) * r * 22.0 * uBlur * uTexel).rgb; n += 1.0;
+        }
+        gl_FragColor = vec4(mix(col, acc / n, min(1.0, uBlur * 1.5)), 1.0);
+      }`, { tSrc: { value: this.paintOut.texture }, uBlur: { value: 0 }, uTexel: texel() });
+
     this.blitMat = new THREE.ShaderMaterial({
       depthTest: false, depthWrite: false,
-      uniforms: { tSrc: { value: this.paintOut.texture }, uPx: { value: 1 }, uBlur: { value: 0 }, uTexel: { value: new THREE.Vector2(1, 1) } },
+      uniforms: { tSrc: { value: this.paintOut.texture }, uPx: { value: 1 } },
       vertexShader: VS,
-      fragmentShader: `uniform sampler2D tSrc; uniform float uPx, uBlur; uniform vec2 uTexel; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D tSrc; uniform float uPx; varying vec2 vUv;
         float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
         void main() {
           vec3 col = texture2D(tSrc, vUv).rgb;
-          // soft focus behind a section of text (the projects): a wide disc blur, only when asked for
-          if (uBlur > 0.001) {
-            vec3 acc = col; float n = 1.0;
-            for (int i = 0; i < 24; i++) {
-              float a = float(i) * 2.39996, r = sqrt(float(i) + 0.5) / sqrt(24.0);
-              acc += texture2D(tSrc, vUv + vec2(cos(a), sin(a)) * r * 22.0 * uBlur * uTexel).rgb; n += 1.0;
-            }
-            col = mix(col, acc / n, min(1.0, uBlur * 1.5));
-          }
           // canvas: a faint weave and grain in the paint, fixed to the screen like a real canvas
           vec2 p = gl_FragCoord.xy / uPx;
           float weave = sin(p.x * 1.9) * sin(p.y * 1.9);
@@ -1026,7 +1029,7 @@ export class Valley {
     });
   }
 
-  set blur(v) { if (this.blitMat) this.blitMat.uniforms.uBlur.value = v; }
+  set blur(v) { if (this.softMat) this.softMat.uniforms.uBlur.value = v; }
 
   // 0 summer, 1 autumn, 2 winter, 3 spring; eases over a couple of seconds unless instant
   setSeason(i, instant = false) {
@@ -1069,7 +1072,7 @@ export class Valley {
       this.blurH.uniforms.uDir.value.set(tx, 0);
       this.blurV.uniforms.uDir.value.set(0, ty);
       this.blitMat.uniforms.uPx.value = this.dpr;
-      this.blitMat.uniforms.uTexel.value.set(tx, ty);
+      this.softMat.uniforms.uTexel.value.set(tx, ty);
       this.finishMat.uniforms.uNear.value = this.camera.near;
       this.finishMat.uniforms.uFar.value = this.camera.far;
     }
@@ -1089,6 +1092,15 @@ export class Valley {
       this.renderer.clear();
       return;
     }
+    // Standing still (no scrolling, the opening over, nothing easing): only wind, clouds and birds move,
+    // slowly, so every other frame is enough. Halves the graphics work while someone reads, which keeps
+    // weaker laptops cool, so they do not slow down later when the scrolling starts again.
+    const still = !force && this.intro < 0.001 && Math.abs(this.target - this.t) < 2e-5 &&
+      Math.abs(this.uSeason.value.dot(this.seasonTarget) - 1) < 1e-3 &&
+      !(this.overlay && this.overlay.scene.children.some((o) => o.visible));
+    const skippedLast = this.skipped;
+    this.skipped = still && !skippedLast;
+    if (this.skipped) return;
     const rawDt = this.clock.getDelta();
     const dt = Math.min(rawDt, 0.05);
     this.uTime.value = this.clock.elapsedTime;
@@ -1152,10 +1164,21 @@ export class Valley {
     if (this.paintOn) {
       // keep watching: if frames still run long (a busy machine, a bigger window), step down a level
       // (only once the opening is over: its own one-off stalls say nothing about the steady frame rate)
-      if (rawDt < 0.25 && this.intro < 0.001 && !document.hidden) {
+      if (rawDt < 0.25 && this.intro < 0.001 && !document.hidden && !this.qLocked && !skippedLast) {
         this.frameEma = this.frameEma === undefined ? rawDt : this.frameEma * 0.93 + rawDt * 0.07;
         this.frames = (this.frames || 0) + 1;
-        if (this.frames > 45 && this.frameEma > 0.024 && this.qLevel < QUALITY.length - 1) this.setQuality(this.qLevel + 1);
+        if (this.frames > 45) {
+          const stepped = this.stepFrom;
+          if (stepped && this.frameEma > stepped.ema * 0.85) {
+            // stepping down did not make frames faster: the browser itself caps the frame rate (a
+            // battery saver, a 30 Hz screen, a background tab). Go back up and stop watching.
+            this.setQuality(stepped.level);
+            this.qLocked = true;
+          } else if (this.frameEma > 0.024 && this.qLevel < QUALITY.length - 1) {
+            this.stepFrom = { level: this.qLevel, ema: this.frameEma };
+            this.setQuality(this.qLevel + 1);
+          } else this.stepFrom = null;
+        }
       }
       const r = this.renderer, q = this.paintQuad;
       const run = (mat, target) => { q.material = mat; r.setRenderTarget(target); r.render(this.paintScene, this.paintCam); };
@@ -1166,6 +1189,9 @@ export class Valley {
       run(this.blurV, this.rtA);
       run(this.akfMat, this.rtC);
       run(this.finishMat, this.rtB);
+      const soft = this.softMat.uniforms.uBlur.value > 0.001;
+      if (soft) run(this.softMat, this.rtA);
+      this.blitMat.uniforms.tSrc.value = (soft ? this.rtA : this.rtB).texture;
       run(this.blitMat, null);
     } else {
       this.renderer.render(this.scene, cam);

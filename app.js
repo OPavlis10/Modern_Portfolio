@@ -5,7 +5,7 @@
    name    → dissolves into grains as the run starts
    about   → lines reveal, snapshots drift past at their own speed */
 import * as THREE from "three";
-import { Valley } from "./trail.js?v=82";
+import { Valley } from "./trail.js?v=83";
 import { Shelf, BOOKS } from "./books.js?v=14";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
