@@ -5,7 +5,7 @@
    name    → dissolves into grains as the run starts
    about   → lines reveal, snapshots drift past at their own speed */
 import * as THREE from "three";
-import { Valley } from "./trail.js?v=80";
+import { Valley } from "./trail.js?v=82";
 import { Shelf, BOOKS } from "./books.js?v=14";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,9 +26,23 @@ function profilePath(w, h, pad) {
   return profile.map(([d, a], i) => `${i ? "L" : "M"}${(d * w).toFixed(1)} ${(h - pad - ((a - lo) / (hi - lo)) * (h - pad * 2)).toFixed(1)}`).join("");
 }
 
-let shown = 0, loaded = 0;
-function paintCounter() {
-  shown += (loaded - shown) * 0.12;
+// The profile draws at an even pace, never faster than FILL seconds end to end, so a quick load
+// still reads as one calm stroke; a slow one creeps on a little past the real progress instead of
+// freezing. counterFull resolves once the line has reached the summit.
+// The stroke waits HOLD ms first: that is when the browser parses three.js and the terrain, and any
+// hitch then falls on a still picture rather than a moving line.
+const FILL = 1.8, HOLD = 650;
+let shown = 0, goal = 0, loaded = 0, lastPaint = 0, firstPaint = 0, fullDone;
+const counterFull = new Promise((r) => { fullDone = r; });
+function paintCounter(now) {
+  if (!firstPaint) firstPaint = now;
+  const dt = lastPaint && now - firstPaint > HOLD ? Math.min((now - lastPaint) / 1000, 0.1) : 0;
+  lastPaint = now;
+  const cap = loaded >= 1 ? 1 : Math.min(0.97, loaded + 0.07);     // a little ahead of the bytes, never done early
+  const speed = goal < loaded ? 1 : 0.12;                         // past the real progress: slow creep
+  goal = Math.min(cap, goal + (dt / FILL) * speed);
+  shown += (goal - shown) * (1 - Math.exp(-dt * 9));
+  if (loaded >= 1 && goal >= 1 && shown > 0.996) { shown = 1; fullDone(); }
   opCount.textContent = Math.round(shown * 100);
   if (opPath.getTotalLength) {
     const L = opPath.getTotalLength();
@@ -855,7 +869,7 @@ function startLoop() { if (!looping) { looping = true; requestAnimationFrame(loo
 function loop(now) {
   readFlex();
   if (lenis) lenis.raf(now);
-  if (!opening.classList.contains("gone")) paintCounter();
+  if (!opening.classList.contains("gone")) paintCounter(now);
   if (dive) {
     const t = clamp((now - dive.t0) / dive.dur, 0, 1);
     valley.intro = 1 - easeInOut(t);
@@ -891,15 +905,15 @@ async function boot() {
   const fontLink = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
   if (fontLink && fontLink.media !== "all") await new Promise((r) => { fontLink.addEventListener("load", r, { once: true }); setTimeout(r, 4000); });
   await document.fonts.load("500 100px Fraunces");
-  const minShow = new Promise((r) => setTimeout(r, reduced ? 0 : 900));
-  await Promise.all([valleyLoading, minShow]);
+  await valleyLoading;
   loaded = 1;
+  // let the line finish its stroke and rest a beat on the summit before the curtain lifts
+  if (!reduced) { await counterFull; await new Promise((r) => setTimeout(r, 380)); }
   applyTime();
   layoutName();
   addEventListener("resize", () => { if (layoutName() && scramble >= 1) buildGrains(); });
 
   // curtain lifts, camera dives, name settles out of the glyphs
-  await new Promise((r) => setTimeout(r, reduced ? 0 : 500));
   opening.classList.add("lift");
   html.classList.remove("opening-on");
   if (reduced) { valley.intro = 0; buildGrains(); html.classList.add("name-in"); }

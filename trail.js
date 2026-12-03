@@ -176,6 +176,23 @@ function paintedShader(detail, uTime, { wind = false, season = null } = {}) {
   };
 }
 
+// Give the browser a frame between heavy loading steps, so the opening keeps animating instead of
+// stalling for one long block (the timeout keeps loading going in a background tab).
+const breathe = () => new Promise((r) => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 60); });
+
+// level 0 only for fast graphics; most machines start at 1 and the timing decides from there
+const QUALITY = [
+  { R: 4, scale: 1, dpr: 2 },
+  { R: 3, scale: 1, dpr: 1.5 },
+  { R: 3, scale: 0.8, dpr: 1.25 },
+  { R: 2, scale: 0.68, dpr: 1 },
+  { R: 2, scale: 0.56, dpr: 1 },
+  { R: 2, scale: 0.46, dpr: 1 },
+  { R: 2, scale: 0.38, dpr: 1 },
+];
+const TAPS = { 2: 13, 3: 29, 4: 49 };   // brush samples inside the disc
+const qCost = (l) => QUALITY[l].scale ** 2 * (0.4 + 0.6 * TAPS[QUALITY[l].R] / 49);
+
 export class Valley {
   constructor(canvas, { onProgress } = {}) {
     this.canvas = canvas;
@@ -215,7 +232,7 @@ export class Valley {
     const size = big ? "4k" : mobile || Math.max(innerWidth, innerHeight) < 900 ? "1k" : "2k";
 
     let done = 0;
-    const total = 9;
+    const total = 10;                       // 9 files + compiling the shaders
     const tick = () => this.onProgress(++done / total);
 
     // the terrain is quantised (KHR_mesh_quantization: int16 positions, uint16 UVs), 2 cm steps up close
@@ -261,18 +278,92 @@ export class Valley {
       o.material = Array.isArray(o.material) ? next : next[0];
     });
     scene.add(gltf.scene);
+    await breathe();
 
     this.buildSky(HORIZON);
     this.buildClouds();
+    await breathe();
     this.buildPath(cam);
     this.buildLife(cam);
     await this.buildTrees(base).then(tick);
+    await breathe();
     this.buildMotes();
     this.buildPaint();
     this.resize();
     addEventListener("resize", () => this.resize());
     await this.warmUp();
     this.ready = true;
+    await this.pickQuality();
+    tick();
+  }
+
+  // Quality ladder: brush samples, painting resolution (share of CSS pixels) and canvas pixel ratio.
+  // The painting pass costs per pixel, so slower graphics paint at a lower resolution; the strokes are
+  // soft anyway and the result is stretched onto the canvas, so it still reads as a painting.
+  setQuality(level) {
+    const Q = QUALITY[level];
+    this.qLevel = level;
+    this.dpr = Math.min(devicePixelRatio || 1, Q.dpr);
+    this.renderer.setPixelRatio(this.dpr);
+    if (this.paintOn) {
+      this.paintScale = Q.scale;
+      this.brush = this.baseBrush * Q.scale;
+      if (Q.R !== this.paintR || !this.akfMat) {
+        this.paintR = Q.R;
+        if (this.akfMat) this.akfMat.dispose();
+        this.akfMat = this.makePaintMat(this.paintR);
+      }
+      this.akfMat.uniforms.uBrush.value = this.brush;
+    }
+    this.resize();
+    this.frames = 0; this.frameEma = undefined;
+  }
+
+  // Time a few real frames while the opening still covers the page and pick the level that fits about
+  // 7 ms of GPU time. Reading one pixel back makes the CPU wait for the GPU, so the wall time is honest.
+  async pickQuality() {
+    const small = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
+    let level = /[?&]q=(\d)/.test(location.search) ? +RegExp.$1 : 1;
+    this.setQuality(level);
+    if (!this.paintOn || /[?&]q=\d/.test(location.search)) return;
+    // read from the painted picture, not the canvas: reading the canvas also waits for the display
+    const px = new Uint16Array(4);
+    const sync = () => this.renderer.readRenderTargetPixels(this.paintOut, 0, 0, 1, 1, px);
+    // the page's own loop stays off the GPU meanwhile, so only these frames are timed
+    const time = async () => {
+      this.render(true); sync();                   // compiles anything new, not counted
+      await breathe();
+      // frames back to back, one wait at the end: the GPU's throughput, not the round trip.
+      // Slow graphics get fewer frames, so the test never holds the opening up for long.
+      sync(); let t0 = performance.now(); this.render(true); sync();
+      const first = performance.now() - t0;
+      if (first > 40) return first;
+      const runs = [];
+      for (let i = 0; i < 3; i++) {
+        await breathe();
+        sync(); t0 = performance.now();
+        for (let k = 0; k < 4; k++) this.render(true);
+        sync(); runs.push((performance.now() - t0) / 4);
+      }
+      return runs.sort((a, b) => a - b)[1];        // the middle one: steady, not lucky
+    };
+    this.benching = true;
+    const BUDGET = 8;
+    for (let tries = 0; tries < 4; tries++) {
+      const ms = await time();
+      this.benchMs = ms;
+      if (tries === 0 && !small && ms < BUDGET * 0.5) { level = 0; this.setQuality(0); continue; }
+      if (ms <= BUDGET || level >= QUALITY.length - 1) break;
+      // about a fifth of a frame is the scene itself; the rest is the painting, which scales with the
+      // painted pixels and the brush samples: jump straight to the level that should fit
+      const est = (l) => ms * (0.2 + 0.8 * qCost(l) / qCost(level));
+      let next = level + 1;
+      while (next < QUALITY.length - 1 && est(next) > BUDGET) next++;
+      level = next;
+      this.setQuality(level);
+    }
+    if (level === 0 && this.benchMs > BUDGET) this.setQuality(1);
+    this.benching = false;
   }
 
   // Compile every shader and upload every texture while the opening is still on screen, so the first
@@ -280,10 +371,15 @@ export class Valley {
   async warmUp() {
     const r = this.renderer;
     try {
+      const texs = new Set();
       this.scene.traverse((o) => {
-        for (const m of [].concat(o.material || [])) for (const k of ["map", "alphaMap"]) if (m[k]) r.initTexture(m[k]);
+        for (const m of [].concat(o.material || [])) {
+          for (const k of ["map", "alphaMap"]) if (m[k]) texs.add(m[k]);
+          if (m.uniforms && m.uniforms.map && m.uniforms.map.value) texs.add(m.uniforms.map.value);
+        }
       });
-      if (this.detail) r.initTexture(this.detail);
+      if (this.detail) texs.add(this.detail);
+      for (const t of texs) { r.initTexture(t); if ((t.image && t.image.width || 0) >= 1024) await breathe(); }   // one big upload per frame
       r.setRenderTarget(this.paintRT || null);
       await r.compileAsync(this.scene, this.camera);
       if (this.paintOn) {
@@ -751,8 +847,9 @@ export class Valley {
     //  scene → structure tensor → smoothed (two blur passes) → anisotropic Kuwahara (strokes follow the
     //  shapes: along ridges, down slopes) → finish (ink contours from depth, gouache colour) → canvas
     this.paintScale = 1;
-    this.paintR = small ? 3 : 4;                  // samples per side of the brush grid
-    this.brush = small ? 5.5 : 8.0;                // brush radius in pixels
+    this.paintR = 3;                               // samples per side of the brush grid
+    this.baseBrush = small ? 5.5 : 8.0;            // brush radius in CSS pixels
+    this.brush = this.baseBrush;
     const rt = (depth) => new THREE.WebGLRenderTarget(4, 4, {
       type: THREE.HalfFloatType, depthBuffer: depth,
       depthTexture: depth ? new THREE.DepthTexture(4, 4) : undefined,
@@ -983,9 +1080,17 @@ export class Valley {
   }
 
   /* ---------------------------------------------------------------- frame */
-  render() {
-    if (!this.ready || this.paused) return;
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+  render(force = false) {
+    if (!this.ready || (this.benching && !force)) return;
+    if (this.paused) {
+      // covered by the photos: draw nothing, but still hand the browser a (cleared) frame. A WebGL
+      // canvas that stops producing frames made Chrome stall the whole page for up to a second.
+      this.renderer.setRenderTarget(null);
+      this.renderer.clear();
+      return;
+    }
+    const rawDt = this.clock.getDelta();
+    const dt = Math.min(rawDt, 0.05);
     this.uTime.value = this.clock.elapsedTime;
     // critically damped follow: smooth start and stop, no jitter from wheel steps
     const k = 1 - Math.exp(-dt * (this.reduced ? 30 : 4.2));
@@ -1045,17 +1150,12 @@ export class Valley {
     }
     if (this.motesMat) this.motesMat.uniforms.uCam.value.copy(cam.position);
     if (this.paintOn) {
-      // keep it smooth on slower machines: if frames run long, use a smaller brush, then a lower resolution
-      this.frameEma = this.frameEma === undefined ? dt : this.frameEma * 0.95 + dt * 0.05;
-      this.frames = (this.frames || 0) + 1;
-      if (this.frames > 120 && this.frameEma > 0.022 && this.paintLevel !== 2 && !document.hidden) {
-        this.paintLevel = (this.paintLevel || 0) + 1;
-        this.frames = 0; this.frameEma = undefined;
-        if (this.paintLevel === 1) this.paintR = Math.min(this.paintR, 3);
-        else { this.paintScale = 0.75; this.brush *= 0.75; }
-        this.akfMat.dispose();
-        this.akfMat = this.makePaintMat(this.paintR);
-        this.resize();
+      // keep watching: if frames still run long (a busy machine, a bigger window), step down a level
+      // (only once the opening is over: its own one-off stalls say nothing about the steady frame rate)
+      if (rawDt < 0.25 && this.intro < 0.001 && !document.hidden) {
+        this.frameEma = this.frameEma === undefined ? rawDt : this.frameEma * 0.93 + rawDt * 0.07;
+        this.frames = (this.frames || 0) + 1;
+        if (this.frames > 45 && this.frameEma > 0.024 && this.qLevel < QUALITY.length - 1) this.setQuality(this.qLevel + 1);
       }
       const r = this.renderer, q = this.paintQuad;
       const run = (mat, target) => { q.material = mat; r.setRenderTarget(target); r.render(this.paintScene, this.paintCam); };
