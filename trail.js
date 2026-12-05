@@ -37,11 +37,12 @@ const NOISE = `
   }
 `;
 
-function paintedShader(detail, uTime, { wind = false, season = null } = {}) {
+function paintedShader(detail, uTime, { wind = false, season = null, far = null } = {}) {
   return (sh) => {
     sh.uniforms.detailMap = { value: detail };
     sh.uniforms.uTime = uTime;
     sh.uniforms.uSeason = season || { value: new THREE.Vector4(1, 0, 0, 0) };
+    sh.uniforms.uFar = far || { value: 1 };
     let vs = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWorld;\nvarying vec3 vNrm;\nuniform float uTime;")
       .replace("#include <project_vertex>", `#include <project_vertex>
@@ -64,7 +65,7 @@ function paintedShader(detail, uTime, { wind = false, season = null } = {}) {
     }
     sh.vertexShader = vs;
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWorld;\nvarying vec3 vNrm;\nuniform sampler2D detailMap;\nuniform float uTime;\nuniform vec4 uSeason;\n" + NOISE)
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWorld;\nvarying vec3 vNrm;\nuniform sampler2D detailMap;\nuniform float uTime;\nuniform vec4 uSeason;\nuniform float uFar;\n" + NOISE)
       .replace("#include <map_fragment>", `#include <map_fragment>
       #ifdef USE_FOG
         float nearBy = 1.0 - smoothstep(90.0, 1100.0, vFogDepth);
@@ -78,16 +79,34 @@ function paintedShader(detail, uTime, { wind = false, season = null } = {}) {
         vec3 nrm = length(vNrm) > 0.1 ? normalize(vNrm) : normalize(cross(dFdx(vWorld), dFdy(vWorld)));
         vec2 down = length(nrm.xz) > 0.08 ? normalize(nrm.xz) : vec2(0.8, 0.6);
         vec2 sp = vec2(dot(vWorld.xz, down), dot(vWorld.xz, vec2(-down.y, down.x)));
-        float amp = 1.0 - smoothstep(1800.0, 6500.0, vFogDepth);
+        float amp = 1.0 - smoothstep(1800.0 * uFar, 6500.0 * uFar, vFogDepth);
         float sBig = vnoise(sp * vec2(1.0 / 70.0, 1.0 / 11.0));
         float sSmall = vnoise(sp * vec2(1.0 / 22.0, 1.0 / 3.5) + 13.0);
         diffuseColor.rgb *= 1.0 + ((sBig - 0.5) * 0.3 + (sSmall - 0.5) * 0.16) * amp;
+        // seen from far above (the opening, the summit) the slopes get broad strokes of their own, so a
+        // mountainside reads as painted rather than one flat colour
+        float farK = smoothstep(900.0, 3800.0, vFogDepth);
+        if (farK > 0.01) {
+          float m1 = vnoise(sp * vec2(1.0 / 300.0, 1.0 / 70.0));
+          float m2 = vnoise(vWorld.xz / 210.0 + 7.0);
+          float m3 = vnoise(sp * vec2(1.0 / 120.0, 1.0 / 26.0) + 3.0);
+          vec3 c0 = diffuseColor.rgb;
+          vec3 fc = c0 * (1.0 + ((m1 - 0.5) * 0.6 + (m3 - 0.5) * 0.34) * farK);
+          fc = mix(fc, fc * mix(vec3(0.84, 0.88, 1.12), vec3(1.14, 1.05, 0.82), m2), 0.7 * farK);   // cool and warm patches
+          // woods on the green slopes: dark clumps with a lit edge, the way a painter dabs a forest from afar
+          float g = smoothstep(0.004, 0.03, c0.g - max(c0.r, c0.b)) * (1.0 - uSeason.z * 0.6);
+          float wood = vnoise(vWorld.xz / 70.0 + 21.0) * 0.65 + vnoise(vWorld.xz / 24.0 + 4.0) * 0.35;
+          float clump = smoothstep(0.5, 0.62, wood) * g * farK;
+          fc = mix(fc, c0 * vec3(0.5, 0.62, 0.58), clump * 0.75);
+          fc += c0 * vec3(0.12, 0.14, 0.04) * smoothstep(0.42, 0.5, wood) * (1.0 - smoothstep(0.5, 0.56, wood)) * g * farK;
+          diffuseColor.rgb = fc;
+        }
         // rock faces, painted: chunky planes with a lit top and a shaded underside, dark cracks
         // between them and faint bands of strata, warm in the light and cool violet in the shade
         float steep = 1.0 - smoothstep(0.5, 0.74, abs(nrm.y));
         vec3 bc = diffuseColor.rgb;
         float grassy = smoothstep(0.004, 0.03, bc.g - max(bc.r, bc.b));           // green ground keeps its brushwork
-        float rockAmp = steep * (1.0 - grassy) * (1.0 - smoothstep(2600.0, 8000.0, vFogDepth));
+        float rockAmp = steep * (1.0 - grassy) * (1.0 - smoothstep(2600.0 * uFar, 8000.0 * uFar, vFogDepth));
         if (rockAmp > 0.01) {
           vec2 across = vec2(-down.y, down.x);
           vec2 q = vec2(dot(vWorld.xz, across), vWorld.y);
@@ -113,7 +132,7 @@ function paintedShader(detail, uTime, { wind = false, season = null } = {}) {
         // grassland, painted the same way as the rock but softer: broad turf patches laid with the
         // slope, each a slightly different green with a lit upper edge and a cool shaded underside,
         // soft darker seams between them and a few long strokes of lighter grass
-        float grassAmp = grassy * (1.0 - smoothstep(2600.0, 8000.0, vFogDepth)) * (1.0 - smoothstep(0.85, 0.97, abs(nrm.y)) * 0.5);
+        float grassAmp = grassy * (1.0 - smoothstep(2600.0 * uFar, 8000.0 * uFar, vFogDepth)) * (1.0 - smoothstep(0.85, 0.97, abs(nrm.y)) * 0.5);
         if (grassAmp > 0.01) {
           vec2 across = vec2(-down.y, down.x);
           vec2 q = vec2(dot(vWorld.xz, across), vWorld.y + dot(vWorld.xz, down) * 0.5);
@@ -165,9 +184,11 @@ function paintedShader(detail, uTime, { wind = false, season = null } = {}) {
         diffuseColor.rgb += water * pow(sh, 8.0) * 0.35 * (0.3 + nearBy);
       #endif`)
       .replace("#include <fog_fragment>", `#ifdef USE_FOG
-      float fogFactor = smoothstep(fogNear, fogFar, vFogDepth);
+      // seen from above (uFar > 1) the air is clearer, so the painted slopes stay readable
+      float clear = clamp(uFar - 1.0, 0.0, 1.0);
+      float fogFactor = smoothstep(fogNear, fogFar * (1.0 + clear * 0.6), vFogDepth);
       float low = exp(-max(vWorld.y - 40.0, 0.0) / 230.0);
-      float haze = low * smoothstep(300.0, 2200.0, vFogDepth) * 0.42;
+      float haze = low * smoothstep(300.0, 2200.0, vFogDepth) * 0.42 * (1.0 - clear * 0.55);
       fogFactor = max(fogFactor, haze);
       // aerial perspective like a painter: middle distance turns cool blue-violet, the far ridges pale
       vec3 airC = mix(vec3(0.3, 0.38, 0.6), fogColor, smoothstep(2500.0, 9000.0, vFogDepth));
@@ -205,6 +226,7 @@ export class Valley {
     this.uTime = { value: 0 };
     // seasons: weights for (summer, autumn, winter, spring), eased toward the target every frame
     this.uSeason = { value: new THREE.Vector4(1, 0, 0, 0) };
+    this.uFar = { value: 1 };          // how far the painted detail reaches: further while seen from above
     this.seasonTarget = new THREE.Vector4(1, 0, 0, 0);
     this.summit = 0;          // 1 = standing on the top, looking back down the valley
   }
@@ -263,7 +285,7 @@ export class Valley {
         return t;
       }),
     ]);
-    const shader = paintedShader(detail, this.uTime, { season: this.uSeason });
+    const shader = paintedShader(detail, this.uTime, { season: this.uSeason, far: this.uFar });
     this.detail = detail;
 
     gltf.scene.traverse((o) => {
@@ -1120,6 +1142,7 @@ export class Valley {
     cam.position.copy(p).lerp(this.introPos, e);
     const look = l.clone().lerp(this.introLook, e);
     const sm = this.summit;
+    this.uFar.value = 1 + Math.max(e, sm) * 1.8;
     if (sm > 0) { cam.position.lerp(this.summitPos, sm); look.lerp(this.summitLook, sm); }
     cam.lookAt(look);
     // bank gently into the valley's bends
