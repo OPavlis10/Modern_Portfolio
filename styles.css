@@ -78,7 +78,7 @@ html.lenis, html.lenis body { height: auto; }
 /* ---------- stops ---------- */
 main { position: relative; z-index: 5; }
 .stop { position: relative; }
-.stop-start { height: 190vh; }
+.stop-start { height: 130vh; }
 .stop-about { height: 340vh; }
 .stop-next { height: 130vh; display: flex; align-items: center; padding: 0 var(--gutter); }
 

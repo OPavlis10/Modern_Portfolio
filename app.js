@@ -374,7 +374,7 @@ function onScroll(y) {
   hero.style.setProperty("--hy", reduced ? "0px" : (-Math.min(y, innerHeight) * 0.25).toFixed(1) + "px");
   hero.style.setProperty("--ho", (1 - smooth(0, innerHeight * 0.16, y)).toFixed(3));
   const local = y - L.about.top;
-  if (local > -innerHeight * 0.35) lines.classList.add("on");
+  if (local > -innerHeight * 0.8) lines.classList.add("on");
   if (near("about", y)) aboutKinetic(y);
   if (near("life", y, 1.2, 0.2)) { life(y); lifeIdle = false; } else if (!lifeIdle) { life(y); lifeIdle = true; }
   if (near("ridge", y, 1.2, 0.2)) stayUp(y);
@@ -452,10 +452,10 @@ const aboutDir = [-1, 1, -1, 1];
 function aboutKinetic(y) {
   const top = L.about.top, h = L.about.h, vh = innerHeight;
   if (reduced || y < top - vh || y > top + h) return;
-  const q = clamp((y - top + vh * 0.6) / (h - vh * 0.4), 0, 1);    // 0 arriving → 1 leaving
+  const q = clamp((y - top + vh) / h, 0, 1);    // 0 arriving → 1 leaving
   aboutLines.forEach((l, i) => {
     // each line slides in from its own side, rests in the middle of the stop, then keeps drifting out
-    const inn = 1 - easeInOut(smooth(0.0, 0.42, q));
+    const inn = 1 - easeInOut(smooth(0.0, 0.3, q));
     const out = smooth(0.72, 1, q);
     const x = aboutDir[i] * (inn * 34 + out * (16 + i * 6)) - aboutDir[i] * (q - 0.55) * 6;
     l.style.transform = `translate3d(${x.toFixed(2)}vw,0,0)`;
