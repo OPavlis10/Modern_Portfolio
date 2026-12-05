@@ -102,14 +102,14 @@ const grainMat = new THREE.ShaderMaterial({
     uniform float uP, uReach, uW, uPx, uTime;
     varying float vA;
     void main() {
-      float start = 0.04 + 0.27 * (position.x / uW) + seed.x * 0.3;
+      float start = 0.18 * (position.x / uW) + seed.x * 0.14;
       float q = clamp((uP - start) / (1.0 - start), 0.0, 1.0);
-      float e = q * q;
+      float e = q * (0.45 + 0.55 * q);
       vec2 p = position.xy;
       // drift up and to the right like ash in a warm updraft, with a little flutter
       p.x += e * (seed.y * 1.5 - 0.25) * uReach + sin(seed.z * 12.0 + q * 6.0 + uTime * 0.8) * q * 22.0;
       p.y -= e * (0.45 + seed.z * 1.1) * uReach;
-      vA = a0 * (1.0 - smoothstep(0.35 + seed.y * 0.4, 1.0, q));
+      vA = a0 * (1.0 - smoothstep(0.15 + seed.y * 0.35, 0.85, q));
       gl_PointSize = uPx * (1.0 + q * 1.6 * seed.z);
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, -p.y, 0.0, 1.0);
     }`,
@@ -332,7 +332,7 @@ function life(y) {
 // Section positions are read once (and again on resize), never inside the scroll handler: reading
 // offsetTop after writing styles forces the browser to lay out the whole page again, every frame.
 const L = {};
-const LAYOUT_IDS = ["about", "life", "ridge", "work", "kit", "books", "nature", "food", "summit", "contact"];
+const LAYOUT_IDS = ["about", "life", "ridge", "work", "books", "nature", "food", "summit", "contact"];
 function measure() {
   for (const id of LAYOUT_IDS) { const el = document.getElementById(id); L[id] = { top: el.offsetTop, h: el.offsetHeight }; }
   L.navSecs = navLinks.map((a) => {
@@ -369,18 +369,17 @@ function onScroll(y) {
   upEl.textContent = Math.round(alt);
   dot.setAttribute("cx", (p * 200).toFixed(1));
   dot.setAttribute("cy", (38 - ((alt - profLo) / (profHi - profLo)) * 34 - 2).toFixed(1));
-  nameProgress = clamp(y / (innerHeight * 0.85), 0, 1);
+  nameProgress = clamp(y / (innerHeight * 0.5), 0, 1);
   // the line under the name (I am a …), the eyebrow and the hint leave upwards with the first scroll
   // (only those lines move; the name itself stays put, its grains are placed from where it stands)
-  hero.style.setProperty("--hy", reduced ? "0px" : (-Math.min(y, innerHeight) * 0.6).toFixed(1) + "px");
-  hero.style.setProperty("--ho", (1 - smooth(0, innerHeight * 0.4, y)).toFixed(3));
+  hero.style.setProperty("--hy", reduced ? "0px" : (-Math.min(y, innerHeight) * 0.25).toFixed(1) + "px");
+  hero.style.setProperty("--ho", (1 - smooth(0, innerHeight * 0.16, y)).toFixed(3));
   const local = y - L.about.top;
   if (local > -innerHeight * 0.35) lines.classList.add("on");
   if (near("about", y)) aboutKinetic(y);
   if (near("life", y, 1.2, 0.2)) { life(y); lifeIdle = false; } else if (!lifeIdle) { life(y); lifeIdle = true; }
   if (near("ridge", y, 1.2, 0.2)) stayUp(y);
   work(y);
-  kit(y);
   books(y);
   nature(y);
   food(y);
@@ -447,68 +446,6 @@ pjTrack.addEventListener("focusin", (e) => {
   const y = L.work.top + hold + q * (L.work.h - innerHeight - hold * 2);
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
 });
-
-/* ---------------------------------------------------------------- kit check: the climb on an elevation profile */
-const kitEl = document.getElementById("kit");
-const kpDone = document.getElementById("kpDone"), kpFuture = document.getElementById("kpFuture"), kpFill = document.getElementById("kpFill");
-const kpRect = document.getElementById("kitDoneRect"), kpRunner = document.getElementById("kpRunner");
-const kitCps = [...document.querySelectorAll("#kitCps .cp")];
-const kitPatches = [...document.querySelectorAll("#kitPatches .patch")];
-const HERE = 0.53;
-// the profile: a long climb with a few false summits, steepening to the top
-const kh = (t) => 0.1 + 0.6 * Math.pow(t, 1.35) + 0.05 * Math.sin(t * 9 + 0.6) * (1 - t * 0.3) + 0.025 * Math.sin(t * 23) + 0.12 * smooth(0.86, 1, t);
-const ky = (t) => 246 - kh(t) * 222;
-(function buildKit() {
-  let d = "";
-  for (let i = 0; i <= 160; i++) { const t = i / 160; d += (i ? "L" : "M") + (t * 1000).toFixed(1) + " " + ky(t).toFixed(1); }
-  kpDone.setAttribute("d", d); kpFuture.setAttribute("d", d);
-  kpFill.setAttribute("d", d + " L1000 260 L0 260 Z");
-  kitCps.forEach((cp, i) => {
-    const x = Number(cp.dataset.x);
-    cp.style.setProperty("--x", x * 100 + "%");
-    cp.style.setProperty("--y", (ky(x) / 260) * 100 + "%");
-    cp.classList.add(cp.classList.contains("summit") || i % 2 === 0 ? "up" : "down");
-  });
-  // a topographic map behind it: rings of contour lines around two hills
-  const topo = document.getElementById("kitTopo");
-  let paths = "";
-  for (const [cx, cy, n, ph] of [[1240, 260, 13, 0.4], [300, 880, 10, 2.1]]) {
-    for (let r = 1; r <= n; r++) {
-      let p = "";
-      for (let k = 0; k <= 96; k++) {
-        const a = (k / 96) * Math.PI * 2;
-        const rr = r * 46 * (1 + 0.2 * Math.sin(3 * a + ph + r * 0.15) + 0.09 * Math.sin(5 * a + ph * 2 - r * 0.2));
-        p += (k ? "L" : "M") + (cx + Math.cos(a) * rr * 1.35).toFixed(1) + " " + (cy + Math.sin(a) * rr).toFixed(1);
-      }
-      paths += `<path class="${r % 5 === 0 ? "idx" : ""}" d="${p}Z"/>`;
-    }
-  }
-  topo.innerHTML = paths;
-})();
-let kitLast = -1;
-function kit(y) {
-  const top = L.kit.top, h = L.kit.h;
-  const narrow = innerWidth <= 760;
-  if (narrow) {
-    if (kitLast !== 2) { kitLast = 2; kitCps.forEach((c) => c.classList.add("on")); kitPatches.forEach((p) => p.classList.add("on")); }
-    return;
-  }
-  if (y < top - innerHeight || y > top + h) return;
-  const p = reduced ? 1 : clamp((y - top) / Math.max(1, h - innerHeight), 0, 1);
-  const run = HERE * smooth(0.04, 0.62, p);
-  kpRect.setAttribute("width", (run * 1000).toFixed(1));
-  kpRunner.setAttribute("cx", (run * 1000).toFixed(1));
-  kpRunner.setAttribute("cy", ky(run).toFixed(1));
-  let nextK = 0;
-  kitCps.forEach((cp) => {
-    const x = Number(cp.dataset.x);
-    let on;
-    if (x <= HERE + 0.001) on = run >= x - 0.004;
-    else on = p > 0.66 + (nextK++) * 0.055;          // the climbs ahead appear one by one
-    cp.classList.toggle("on", on);
-  });
-  kitPatches.forEach((pt, i) => pt.classList.toggle("on", p > 0.12 + i * 0.035));
-}
 
 /* ---------------------------------------------------------------- about: the headline drifts across the valley */
 const aboutLines = [...document.querySelectorAll(".about-big > span")];

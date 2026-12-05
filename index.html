@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/meta/apple-touch-icon.png?v=2" />
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "Person", "name": "Ondřej Pavlis", "url": "https://ondrej.pavlis.net/",
-  "jobTitle": "Student developer", "sameAs": ["https://github.com/OPavlis10"] }
+  "jobTitle": "Student developer", "sameAs": ["https://github.com/OPavlis10", "https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442"] }
 </script>
 <meta name="theme-color" content="#16141c" />
 <meta name="twitter:image" content="https://ondrej.pavlis.net/assets/meta/og-2.jpg" />
@@ -29,7 +29,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,100;1,9..144,100..900,100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="preload" href="assets/valley/valley-q.glb" as="fetch" crossorigin />
 <link rel="preload" href="assets/valley/trees-q.bin" as="fetch" crossorigin />
-<link rel="stylesheet" href="styles.css?v=75" />
+
+<link rel="stylesheet" href="styles.css?v=77" />
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
@@ -43,7 +44,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/utils/BufferGeometryUtils.js" />
 </head>
 <body>
-<noscript><p style="position:relative;z-index:99;padding:24px;font:16px/1.5 system-ui;background:#f7f0e6">Ondřej Pavlis — student developer and cybersecurity enthusiast from Prague. This site is a scroll-run through a painted 3D valley and needs JavaScript. Say hi: <a href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a> · <a href="https://github.com/OPavlis10">GitHub</a></p></noscript>
+<noscript><p style="position:relative;z-index:99;padding:24px;font:16px/1.5 system-ui;background:#f7f0e6">Ondřej Pavlis — student developer and cybersecurity enthusiast from Prague. This site is a scroll-run through a painted 3D valley and needs JavaScript. Say hi: <a href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a> · <a href="https://github.com/OPavlis10">GitHub</a> · <a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442">LinkedIn</a></p></noscript>
 
 <!-- OPENING: the trail profile draws itself while the valley loads, then the curtain lifts
      above a sea of cloud and the camera dives down to the trailhead -->
@@ -62,8 +63,8 @@
   <a class="mark" href="#start" aria-label="OP, back to start">OP</a>
   <nav aria-label="Trail stops">
     <a href="#start">Start</a>
-    <a href="#about" data-also="life">About</a>
-    <a href="#ridge" data-also="work kit">Work</a>
+    <a href="#about">About</a>
+    <a href="#ridge" data-also="work life">Work</a>
     <a href="#books">Books</a>
     <a href="#nature" data-also="food">Photos</a>
     <a href="#contact" data-also="summit">Contact</a>
@@ -117,28 +118,10 @@
           <div><dt>Based</dt><dd>Černošice → Prague</dd></div>
           <div><dt>School</dt><dd>SSPŠ Smíchov</dd></div>
           <div><dt>Training</dt><dd>Hybrid · run + lift</dd></div>
+          <div><dt>Certificates</dt><dd>HackDays · TechDays</dd></div>
+          <div><dt>Learning</dt><dd>Networking + offensive security</dd></div>
+          <div><dt>Tools</dt><dd>Python · TypeScript · Swift · Linux</dd></div>
         </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFF THE SCREEN: two photo chapters; each arrives, holds still for a moment, then leaves -->
-  <section id="life" class="stop stop-life" aria-label="Photos: training and work">
-    <div class="life-sticky">
-      <div class="life-group" data-g="0">
-        <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.05">km 2.6</span> · off the screen</p><h3 class="life-title">Training</h3></div>
-        <figure class="lp" data-slot="0"><img width="900" height="1600" src="assets/photos/9-friends-gym.webp" srcset="assets/photos/9-friends-gym-sm.webp 480w, assets/photos/9-friends-gym.webp 900w" sizes="(max-width: 760px) 45vw, 18vw" alt="Training with a friend in the gym" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="1"><img width="900" height="1600" src="assets/photos/10-mirror.webp" srcset="assets/photos/10-mirror-sm.webp 480w, assets/photos/10-mirror.webp 900w" sizes="(max-width: 760px) 49vw, 18vw" alt="Mirror selfie after a session" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp wide" data-slot="2"><img width="1600" height="900" src="assets/photos/11-back.webp" srcset="assets/photos/11-back-sm.webp 480w, assets/photos/11-back-md.webp 800w, assets/photos/11-back.webp 1600w" sizes="(max-width: 760px) 73vw, 29vw" alt="Back day, mirror shot" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p6.webp" srcset="assets/photos/p6-sm.webp 480w, assets/photos/p6.webp 788w" sizes="(max-width: 760px) 39vw, 18vw" alt="Dumbbell curls" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="4"><img width="788" height="1400" src="assets/photos/p3.webp" srcset="assets/photos/p3-sm.webp 480w, assets/photos/p3.webp 788w" sizes="(max-width: 760px) 29vw, 13vw" alt="Dumbbell rack in the gym" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-      </div>
-      <div class="life-group" data-g="1">
-        <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.55">km 2.9</span> · off the screen</p><h3 class="life-title">Work</h3></div>
-        <figure class="lp wide" data-slot="0"><img width="1600" height="900" src="assets/photos/12-laptop.webp" srcset="assets/photos/12-laptop-sm.webp 480w, assets/photos/12-laptop-md.webp 800w, assets/photos/12-laptop.webp 1600w" sizes="(max-width: 760px) 88vw, 33vw" alt="Working on a laptop between trains" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="1"><img width="788" height="1400" src="assets/photos/p4.webp" srcset="assets/photos/p4-sm.webp 480w, assets/photos/p4.webp 788w" sizes="(max-width: 760px) 48vw, 18vw" alt="A talk at the Start it @UNI validation camp" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="2"><img width="788" height="1400" src="assets/photos/13-walk-laptop.webp" srcset="assets/photos/13-walk-laptop-sm.webp 480w, assets/photos/13-walk-laptop.webp 788w" sizes="(max-width: 760px) 40vw, 15vw" alt="Walking across Prague with a laptop" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p5.webp" srcset="assets/photos/p5-sm.webp 480w, assets/photos/p5.webp 788w" sizes="(max-width: 760px) 38vw, 16vw" alt="A red sculpture between office buildings in Prague" loading="lazy" fetchpriority="low" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -322,43 +305,23 @@
     </div>
   </section>
 
-  <!-- KIT CHECK: the climb so far and the climbs ahead, on an elevation profile; the pack below -->
-  <section id="kit" class="stop stop-kit" aria-labelledby="kitTitle">
-    <div class="kit-sticky">
-      <svg class="kit-topo" id="kitTopo" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000"></svg>
-      <div class="kit-head">
-        <p class="eyebrow"><span class="kmv" data-at="kit" data-f="0">km 4.2</span> · kit check</p>
-        <h2 id="kitTitle" class="kit-title flex-type" data-text="What I carry">What I carry</h2>
-        <p class="kit-focus"><b>Cybersecurity · Web · Networking</b><span>Hybrid athlete: running + strength</span></p>
+  <!-- OFF THE SCREEN: two photo chapters; each arrives, holds still for a moment, then leaves -->
+  <section id="life" class="stop stop-life" aria-label="Photos: training and everyday life">
+    <div class="life-sticky">
+      <div class="life-group" data-g="0">
+        <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.05">km 2.6</span> · off the screen</p><h3 class="life-title">Training</h3></div>
+        <figure class="lp" data-slot="0"><img width="900" height="1600" src="assets/photos/9-friends-gym.webp" srcset="assets/photos/9-friends-gym-sm.webp 480w, assets/photos/9-friends-gym.webp 900w" sizes="(max-width: 760px) 45vw, 18vw" alt="Training with a friend in the gym" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp" data-slot="1"><img width="900" height="1600" src="assets/photos/10-mirror.webp" srcset="assets/photos/10-mirror-sm.webp 480w, assets/photos/10-mirror.webp 900w" sizes="(max-width: 760px) 49vw, 18vw" alt="Mirror selfie after a session" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp wide" data-slot="2"><img width="1600" height="900" src="assets/photos/11-back.webp" srcset="assets/photos/11-back-sm.webp 480w, assets/photos/11-back-md.webp 800w, assets/photos/11-back.webp 1600w" sizes="(max-width: 760px) 73vw, 29vw" alt="Back day, mirror shot" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p6.webp" srcset="assets/photos/p6-sm.webp 480w, assets/photos/p6.webp 788w" sizes="(max-width: 760px) 39vw, 18vw" alt="Dumbbell curls" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp" data-slot="4"><img width="788" height="1400" src="assets/photos/p3.webp" srcset="assets/photos/p3-sm.webp 480w, assets/photos/p3.webp 788w" sizes="(max-width: 760px) 29vw, 13vw" alt="Dumbbell rack in the gym" loading="lazy" fetchpriority="low" decoding="async" /></figure>
       </div>
-      <div class="kit-climb" id="kitClimb">
-        <svg class="kit-profile" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
-          <defs><clipPath id="kitDone"><rect id="kitDoneRect" x="0" y="0" width="0" height="260" /></clipPath></defs>
-          <path class="kp-fill" id="kpFill" d="" />
-          <path class="kp-future" id="kpFuture" d="" />
-          <path class="kp-done" id="kpDone" d="" clip-path="url(#kitDone)" />
-          <circle class="kp-runner" id="kpRunner" r="7" cx="0" cy="0" />
-        </svg>
-        <ol class="kit-cps" id="kitCps">
-          <li data-x="0" class="cp done"><b>Černošice</b><span>home, the trailhead</span></li>
-          <li data-x="0.13" class="cp done"><b>HackDays</b><span>Computerworld CZ · certificate</span></li>
-          <li data-x="0.28" class="cp done"><b>TechDays</b><span>Prague · certified attendance</span></li>
-          <li data-x="0.41" class="cp done"><b>SSPŠ Smíchov</b><span>school, Prague</span></li>
-          <li data-x="0.53" class="cp here"><b>You are here</b><span>learning networking + offensive security</span></li>
-          <li data-x="0.63" class="cp next"><b>Security+</b><span>CompTIA</span></li>
-          <li data-x="0.72" class="cp next"><b>Network+</b><span>CompTIA</span></li>
-          <li data-x="0.81" class="cp next"><b>eJPT</b><span>INE</span></li>
-          <li data-x="0.9" class="cp next"><b>CEH</b><span>EC-Council</span></li>
-          <li data-x="1" class="cp next summit"><b>OSCP</b><span>the summit · long-term</span></li>
-        </ol>
-      </div>
-      <div class="kit-pack">
-        <p class="kit-pack-h">In the pack</p>
-        <ul class="patches" id="kitPatches">
-          <li class="patch p-a">Python</li><li class="patch p-b">TypeScript</li><li class="patch p-c">JavaScript</li><li class="patch p-d">Swift</li>
-          <li class="patch p-a">HTML &amp; CSS</li><li class="patch p-b">Shell</li><li class="patch p-c">Git</li><li class="patch p-d">Linux tools</li>
-          <li class="patch p-a">TryHackMe</li><li class="patch p-b">HackTheBox</li><li class="patch p-c lang">Czech</li><li class="patch p-d lang">English</li>
-        </ul>
+      <div class="life-group" data-g="1">
+        <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.55">km 2.9</span> · off the screen</p><h3 class="life-title">Days</h3></div>
+        <figure class="lp wide" data-slot="0"><img width="1600" height="900" src="assets/photos/12-laptop.webp" srcset="assets/photos/12-laptop-sm.webp 480w, assets/photos/12-laptop-md.webp 800w, assets/photos/12-laptop.webp 1600w" sizes="(max-width: 760px) 88vw, 33vw" alt="Working on a laptop between trains" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp" data-slot="1"><img width="788" height="1400" src="assets/photos/p4.webp" srcset="assets/photos/p4-sm.webp 480w, assets/photos/p4.webp 788w" sizes="(max-width: 760px) 48vw, 18vw" alt="A talk at the Start it @UNI validation camp" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp" data-slot="2"><img width="788" height="1400" src="assets/photos/13-walk-laptop.webp" srcset="assets/photos/13-walk-laptop-sm.webp 480w, assets/photos/13-walk-laptop.webp 788w" sizes="(max-width: 760px) 40vw, 15vw" alt="Walking across Prague with a laptop" loading="lazy" fetchpriority="low" decoding="async" /></figure>
+        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p5.webp" srcset="assets/photos/p5-sm.webp 480w, assets/photos/p5.webp 788w" sizes="(max-width: 760px) 38vw, 16vw" alt="A red sculpture between office buildings in Prague" loading="lazy" fetchpriority="low" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -466,7 +429,7 @@
       <a class="summit-mail" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a>
       <p class="summit-links">
         <a href="https://github.com/OPavlis10" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://ondrej.pavlis.net" rel="noopener">ondrej.pavlis.net</a>
+        <a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </p>
       <p class="foot">© 2026 Ondřej Pavlis · painted in Blender &amp; three.js</p>
     </div>
@@ -474,6 +437,6 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script type="module" src="app.js?v=94"></script>
+<script type="module" src="app.js?v=95"></script>
 </body>
 </html>
