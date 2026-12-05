@@ -24,7 +24,7 @@ function edgeColor(img) {
   // average of the cover's left strip: the spine and back take the cover's own colour
   const c = document.createElement("canvas");
   c.width = 16; c.height = 64;
-  const g = c.getContext("2d");
+  const g = c.getContext("2d", { willReadFrequently: true });
   g.drawImage(img, 0, 0, img.naturalWidth * 0.08, img.naturalHeight, 0, 0, 16, 64);
   const d = g.getImageData(0, 0, 16, 64).data;
   let r = 0, gg = 0, b = 0;

@@ -5,8 +5,8 @@
    name    → dissolves into grains as the run starts
    about   → lines reveal, snapshots drift past at their own speed */
 import * as THREE from "three";
-import { Valley } from "./trail.js?v=83";
-import { Shelf, BOOKS } from "./books.js?v=14";
+import { Valley } from "./trail.js?v=84";
+import { Shelf, BOOKS } from "./books.js?v=15";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const html = document.documentElement;
@@ -56,7 +56,7 @@ const valley = new Valley(document.getElementById("scene"), { onProgress: (p) =>
 
 /* ---------------------------------------------------------------- name: scramble in, dissolve out */
 const nameCanvas = document.getElementById("nameCanvas");
-const nctx = nameCanvas.getContext("2d");
+const nctx = nameCanvas.getContext("2d", { willReadFrequently: true });
 const NAME = "Ondřej Pavlis";
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz#%&*+=<>/{}ěščřžýáíé";
 let grains = false, nameImg = null, nameProgress = 0, nameDrawn = -1, fontSize = 0, charX = [];

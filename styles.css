@@ -94,8 +94,10 @@ main { position: relative; z-index: 5; }
   padding: 0 var(--gutter) 14vh;
 }
 .name { margin: 0; line-height: 0; }
-#nameCanvas { display: block; width: min(92vw, 1180px); height: auto; filter: drop-shadow(0 8px 34px rgba(28, 40, 66, 0.28)); }
-.eyebrow.light { color: rgba(255, 250, 242, 0.9); text-shadow: 0 1px 12px rgba(28, 40, 66, 0.35); }
+#nameCanvas { display: block; width: min(92vw, 1180px); height: auto; aspect-ratio: 4.33; filter: drop-shadow(0 8px 34px rgba(28, 40, 66, 0.28)); }
+.eyebrow.light { color: #fffaf2; text-shadow: 0 1px 12px rgba(28, 40, 66, 0.35); }
+/* white words over a light painted sky: a soft ink pill keeps them readable at any hour */
+.hero .eyebrow.light, .scroll-hint span { display: inline-block; padding: 5px 12px 6px; border-radius: 999px; background: rgba(28, 40, 66, 0.62); text-shadow: none; }
 .hero .eyebrow, .roles, .scroll-hint { translate: 0 var(--hy, 0px); filter: opacity(var(--ho, 1)); }
 .hero .eyebrow, .roles, .scroll-hint { opacity: 0; transform: translateY(10px); transition: opacity 0.9s ease, transform 0.9s ease; }
 html.name-in .hero .eyebrow { opacity: 1; transform: none; transition-delay: 0.6s; }
@@ -213,7 +215,7 @@ body.no-webgl #scene { background: linear-gradient(#9fc7ec, #dfe9f1 60%, #9cc266
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-hint { animation: none; }
+  .scroll-hint, .pj-hint span, .cursor, .ln-steps li.now::before { animation: none; }
   .reveal-lines span > i, .reveal-fade { transition: none; }
 }
 
@@ -333,7 +335,7 @@ body.no-webgl #scene { background: linear-gradient(#9fc7ec, #dfe9f1 60%, #9cc266
 .pj-g { margin: 0 0 24px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: rgba(255, 250, 242, 0.72); }
 .pj-a { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: #16141c; background: #fffaf2;
   padding: 12px 18px; border-radius: 999px; transition: background 0.3s, color 0.3s; }
-.pj-a:hover, .pj-a:focus-visible { background: var(--rasp); color: #fff; outline: none; }
+.pj-a:hover, .pj-a:focus-visible { background: var(--rasp); color: #fff; outline: 2px solid transparent; }
 .pj-vis { perspective: 1600px; }
 .win { border-radius: 12px; overflow: hidden; transform-origin: 50% 50%; will-change: transform;
   transform: rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)) scale(var(--ws, 1));
@@ -484,7 +486,7 @@ body.no-webgl #scene { background: linear-gradient(#9fc7ec, #dfe9f1 60%, #9cc266
   rotate: var(--r, 0deg); transform: scale(var(--ps, 0.6)); opacity: var(--po, 0); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.4, 1), opacity 0.4s; }
 .patch.on { --ps: 1; --po: 1; }
 .patch:hover { transform: scale(1.08); }
-.p-a { background: #4f8f78; } .p-b { background: #d23c6e; } .p-c { background: #3b5a8c; } .p-d { background: #c98a2e; }
+.p-a { background: #3a7560; } .p-b { background: #b8305f; } .p-c { background: #3b5a8c; } .p-d { background: #8a5a12; }
 .patch.lang { background: var(--ink); }
 .patch:nth-child(3n) { --r: -4deg; } .patch:nth-child(3n + 1) { --r: 3deg; } .patch:nth-child(4n + 2) { --r: -2deg; }
 @media (max-width: 760px) {
@@ -577,7 +579,7 @@ body.no-webgl #scene { background: linear-gradient(#9fc7ec, #dfe9f1 60%, #9cc266
 .contact-in { text-align: center; max-width: 760px; width: 100%; }
 .contact-title { font-size: clamp(64px, 10vw, 170px); line-height: 0.9; letter-spacing: -0.02em; margin: 0 0 30px; color: var(--rasp-soft); }
 .summit-mail { display: inline-block; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 36px); color: #16141c; background: #fffaf2; padding: 14px 28px; border-radius: 999px; text-decoration: none; transition: background 0.3s, color 0.3s; }
-.summit-mail:hover, .summit-mail:focus-visible { background: var(--rasp); color: #fff; outline: none; }
+.summit-mail:hover, .summit-mail:focus-visible { background: var(--rasp); color: #fff; outline: 2px solid transparent; }
 .summit-links { display: flex; justify-content: center; gap: 22px; margin: 22px 0 0; }
 .summit-links a { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #fffaf2; }
 .seasons { margin: 0 auto 72px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 250, 242, 0.2); }
@@ -587,7 +589,7 @@ body.no-webgl #scene { background: linear-gradient(#9fc7ec, #dfe9f1 60%, #9cc266
 .season-btn { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
   color: #fffaf2; background: rgba(255, 250, 242, 0.06); border: 1px solid rgba(255, 250, 242, 0.35); border-radius: 999px; padding: 10px 16px; cursor: pointer;
   transition: background 0.3s, color 0.3s, border-color 0.3s; }
-.season-btn:hover, .season-btn:focus-visible { border-color: #fffaf2; outline: none; background: rgba(255, 250, 242, 0.14); }
+.season-btn:hover, .season-btn:focus-visible { border-color: #fffaf2; outline: 2px solid transparent; background: rgba(255, 250, 242, 0.14); }
 .season-btn[aria-pressed="true"] { background: #fffaf2; color: #16141c; border-color: #fffaf2; }
 .sd { width: 10px; height: 10px; border-radius: 50%; }
 .s-summer { background: #6fae4a; } .s-autumn { background: #d98a2b; } .s-winter { background: #dfe8f3; box-shadow: inset 0 0 0 1px #9fb2c8; } .s-spring { background: #f2a6c4; }
@@ -704,7 +706,7 @@ body.no-webgl .name .sr { position: static; width: auto; height: auto; clip: aut
 .bi-open { position: absolute; left: var(--gutter); bottom: calc(14vh - 64px); z-index: 3; display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: transparent;
   border: 1px solid rgba(29, 26, 36, 0.35); border-radius: 999px; padding: 10px 16px; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
-.bi-open:hover, .bi-open:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); outline: none; }
+.bi-open:hover, .bi-open:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); outline: 2px solid transparent; }
 .bi-open[aria-pressed="true"] { background: var(--rasp); border-color: var(--rasp); color: #fff; }
 .bi-open:disabled { pointer-events: none; }
 .bi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rasp); animation: pulse2 1.8s ease-in-out infinite; }

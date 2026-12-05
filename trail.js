@@ -235,12 +235,9 @@ export class Valley {
     const total = 10;                       // 9 files + compiling the shaders
     const tick = () => this.onProgress(++done / total);
 
-    // the terrain is quantised (KHR_mesh_quantization: int16 positions, uint16 UVs), 2 cm steps up close
-    const [gltf, cam] = await Promise.all([
-      new GLTFLoader().loadAsync(base + "valley-q.glb").then((g) => { tick(); return g; }),
-      fetch(base + "camera.json").then((x) => x.json()).then((j) => { tick(); return j; }),
-    ]);
-
+    // Everything is requested at once: the terrain, the camera path, the textures and the trees. The
+    // textures used to wait for the terrain, which held the opening up by seconds on a slow line.
+    const treesBuf = fetch(base + "trees-q.bin").then((x) => x.arrayBuffer());
     const loader = new THREE.TextureLoader();
     const maxAniso = r.capabilities.getMaxAnisotropy();
     const tex = (name) => loader.loadAsync(`${base}${name}-${size}.webp`).then((t) => {
@@ -253,7 +250,10 @@ export class Valley {
       return t;
     });
     const names = ["near0", "near1", "near2", "near3", "far"];
-    const [maps, detail] = await Promise.all([
+    // the terrain is quantised (KHR_mesh_quantization: int16 positions, uint16 UVs), 2 cm steps up close
+    const [gltf, cam, maps, detail] = await Promise.all([
+      new GLTFLoader().loadAsync(base + "valley-q.glb").then((g) => { tick(); return g; }),
+      fetch(base + "camera.json").then((x) => x.json()).then((j) => { tick(); return j; }),
       Promise.all(names.map(async (n) => [n, await tex(n)])).then(Object.fromEntries),
       loader.loadAsync(base + "detail.webp").then((t) => {
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -285,7 +285,7 @@ export class Valley {
     await breathe();
     this.buildPath(cam);
     this.buildLife(cam);
-    await this.buildTrees(base).then(tick);
+    await this.buildTrees(treesBuf).then(tick);
     await breathe();
     this.buildMotes();
     this.buildPaint();
@@ -681,9 +681,9 @@ export class Valley {
     return { tex, variants: V };
   }
 
-  async buildTrees(base) {
+  async buildTrees(bufP) {
     // packed: count, then x/y/z as int16 (1/8 m), height as a byte (12 + h/14 m), ground colour as bytes
-    const buf = await fetch(base + "trees-q.bin").then((x) => x.arrayBuffer());
+    const buf = await bufP;
     const n = new Uint32Array(buf, 0, 1)[0];
     const P = new Int16Array(buf, 4, n * 3), U = new Uint8Array(buf, 4 + n * 6, n * 4);
     const small = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
