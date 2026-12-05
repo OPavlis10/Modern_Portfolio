@@ -96,16 +96,16 @@ const grainScene = new THREE.Scene();
 const grainCam = new THREE.OrthographicCamera(0, 1, 0, -1, -1, 1);
 const grainMat = new THREE.ShaderMaterial({
   transparent: true, depthTest: false, depthWrite: false,
-  uniforms: { uP: { value: 0 }, uReach: { value: 800 }, uW: { value: 1000 }, uPx: { value: 2.2 }, uTime: { value: 0 } },
+  uniforms: { uP: { value: 0 }, uReach: { value: 800 }, uW: { value: 1000 }, uPx: { value: 2.2 }, uTime: { value: 0 }, uOff: { value: new THREE.Vector2() } },
   vertexShader: `
     attribute vec3 seed; attribute float a0;
-    uniform float uP, uReach, uW, uPx, uTime;
+    uniform float uP, uReach, uW, uPx, uTime; uniform vec2 uOff;
     varying float vA;
     void main() {
-      float start = 0.18 * (position.x / uW) + seed.x * 0.14;
+      float start = 0.18 * ((position.x + uOff.x) / uW) + seed.x * 0.14;
       float q = clamp((uP - start) / (1.0 - start), 0.0, 1.0);
       float e = q * (0.45 + 0.55 * q);
-      vec2 p = position.xy;
+      vec2 p = position.xy + uOff;
       // drift up and to the right like ash in a warm updraft, with a little flutter
       p.x += e * (seed.y * 1.5 - 0.25) * uReach + sin(seed.z * 12.0 + q * 6.0 + uTime * 0.8) * q * 22.0;
       p.y -= e * (0.45 + seed.z * 1.1) * uReach;
@@ -127,13 +127,11 @@ function buildGrains() {
   const w = nameCanvas.width, h = nameCanvas.height;
   nameImg = nctx.getImageData(0, 0, w, h);
   const nd = Math.min(devicePixelRatio || 1, 2);
-  const r0 = nameCanvas.getBoundingClientRect(), h0 = hero.getBoundingClientRect();
-  const rect = { left: r0.left, top: r0.top - h0.top };      // the hero sits at the top of the screen while the name is in view
   const src = nameImg.data, pos = [], seed = [], a0 = [];
   for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
     const a = src[(y * w + x) * 4 + 3];
     if (a > 90) {
-      pos.push(rect.left + x / nd, rect.top + y / nd, 0);
+      pos.push(x / nd, y / nd, 0);   // relative to the name; placed where the name stands each frame
       seed.push(Math.random(), Math.random(), Math.random());
       a0.push(a / 255);
     }
@@ -159,7 +157,7 @@ function drawName(now) {
   if (!fontSize) return;
   if (scramble < 1) {
     // the run started before the name settled: settle it now so it can dissolve straight away
-    if (nameProgress > 0.002 && now >= scrambleStart) { drawText(NAME); scramble = 1; buildGrains(); return; }
+    if (nameProgress > 0.008 && now >= scrambleStart) { drawText(NAME); scramble = 1; buildGrains(); return; }
     if (now < scrambleStart) return;
     const t = clamp((now - scrambleStart) / 1500, 0, 1);
     let s = "";
@@ -178,7 +176,8 @@ function drawName(now) {
   const p = nameProgress;
   if (reduced) { nameCanvas.style.opacity = 1 - p; return; }
   // crisp text while still; grains the moment the run starts
-  const moving = p > 0.002;
+  const moving = p > 0.008;
+  if (moving) { const r = nameCanvas.getBoundingClientRect(); grainMat.uniforms.uOff.value.set(r.left, r.top); }
   nameCanvas.style.opacity = moving ? 0 : 1;
   grainPts.visible = moving && p < 0.999;
   grainMat.uniforms.uP.value = p;
