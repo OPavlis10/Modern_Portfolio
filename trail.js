@@ -176,7 +176,7 @@ function paintedShader(detail, uTime, { wind = false, season = null, far = null 
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.82, 0.96, 1.16), smoothstep(0.42, 0.22, patchy) * 0.5);
         // shadows of clouds sliding over the valley
         float cs = smoothstep(0.5, 0.72, fbm(vWorld.xz / 820.0 + vec2(uTime * 0.016, uTime * 0.006)));
-        diffuseColor.rgb *= 1.0 - 0.2 * cs;
+        diffuseColor.rgb *= 1.0 - 0.27 * cs;
         // light dancing on the stream
         vec3 cc = bc;      // the painted ground before the season: blue snow shade must not read as water
         float water = step(0.42, cc.b) * smoothstep(0.16, 0.26, cc.b - cc.r) * step(cc.r, cc.g) * step(vWorld.y, 900.0);
@@ -336,6 +336,7 @@ export class Valley {
         this.akfMat = this.makePaintMat(this.paintR);
       }
       this.akfMat.uniforms.uBrush.value = this.brush;
+      if (this.finishMat) this.finishMat.uniforms.uBrushPx.value = this.brush;
     }
     this.resize();
     this.frames = 0; this.frameEma = undefined;
@@ -420,7 +421,7 @@ export class Valley {
     const m = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
       uniforms: {
-        zenith: { value: new THREE.Color("#7fb2e0") },
+        zenith: { value: new THREE.Color("#6ea5dc") },
         mid: { value: new THREE.Color("#b8d4ec") },
         horizon: { value: horizon },
         warm: { value: new THREE.Color("#f6dccd") },
@@ -450,6 +451,10 @@ export class Valley {
           // warm glow low on the horizon under the sun
           float az = max(dot(normalize(vec3(vDir.x, 0.0, vDir.z)), normalize(vec3(sunDir.x, 0.0, sunDir.z))), 0.0);
           c = mix(c, warm, pow(az, 3.0) * 0.6 * (1.0 - smoothstep(0.0, 0.3, t)));
+          // a peach band of haze all along the horizon, and the sun: a wide warm glow round a soft disc
+          c = mix(c, mix(warm, horizon, 0.35), 0.32 * (1.0 - smoothstep(0.0, 0.12, t)));
+          float sd = max(dot(normalize(vDir), sunDir), 0.0);
+          c += vec3(1.0, 0.86, 0.62) * (pow(sd, 10.0) * 0.22 + pow(sd, 90.0) * 0.3) + vec3(1.0, 0.97, 0.88) * smoothstep(0.9975, 0.9986, sd) * 0.6;
           // winter: a paler, colder sky; autumn: a warmer, hazier one
           c = mix(c, mix(c, vec3(0.8, 0.85, 0.92), 0.45), uSeason.z);
           c = mix(c, c * vec3(1.04, 0.99, 0.9) + vec3(0.03, 0.02, 0.0), uSeason.y);
@@ -721,7 +726,7 @@ export class Valley {
       const k = i * every;
       const p = B(P[k] / 8, P[n + k] / 8, P[2 * n + k] / 8);
       iPos[i * 3] = p.x; iPos[i * 3 + 1] = p.y; iPos[i * 3 + 2] = p.z;
-      iH[i] = (12 + U[k] / 14) * 1.08;
+      iH[i] = (12 + U[k] / 14) * 1.35;          // a little larger than life, so they read as trees from the air
       // the ground's own colour, a shade deeper and greener (display colour; linearised in the shader)
       iCol[i * 3] = Math.min(1, U[n + k] / 255 * 0.95 + 0.02);
       iCol[i * 3 + 1] = Math.min(1, U[2 * n + k] / 255 * 1.08 + 0.04);
@@ -870,7 +875,10 @@ export class Valley {
     //  shapes: along ridges, down slopes) → finish (ink contours from depth, gouache colour) → canvas
     this.paintScale = 1;
     this.paintR = 3;                               // samples per side of the brush grid
-    this.baseBrush = small ? 5.5 : 8.0;            // brush radius in CSS pixels
+    // oil: a bigger brush, visible strokes along the shapes and a relief of thick paint, plus the colour
+    // grade below (?look=classic shows the earlier, softer painting, for comparing)
+    this.oil = !/[?&]look=classic/.test(location.search);
+    this.baseBrush = (small ? 5.5 : 8.0) * (this.oil ? 1.3 : 1);   // brush radius in CSS pixels
     this.brush = this.baseBrush;
     const rt = (depth) => new THREE.WebGLRenderTarget(4, 4, {
       type: THREE.HalfFloatType, depthBuffer: depth,
@@ -908,12 +916,33 @@ export class Valley {
     this.finishMat = pass(`
       #include <packing>
       uniform sampler2D tSrc; uniform sampler2D tDepth; uniform vec2 uTexel; uniform float uNear, uFar; uniform vec3 uTodMul, uTodAdd;
+      uniform sampler2D tTensor; uniform float uStroke, uBrushPx;
       varying vec2 vUv;
       ${NOISE}
       float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
       float ld(vec2 uv) { return log(-perspectiveDepthToViewZ(texture2D(tDepth, uv).x, uNear, uFar)); }
       void main() {
         vec3 col = texture2D(tSrc, vUv).rgb;
+        if (uStroke > 0.0) {
+          // brush strokes: streaky noise stretched along the local stroke direction (from the smoothed
+          // structure tensor), lit from the upper left so the paint seems to stand off the canvas
+          vec3 g = texture2D(tTensor, vUv).xyz;
+          float E = g.x, G = g.y, F = g.z;
+          float root = sqrt((G - E) * (G - E) + 4.0 * F * F);
+          vec2 t = vec2(0.5 * (G + E + root) - E, -F);
+          t = length(t) > 1e-8 ? normalize(t) : vec2(0.0, 1.0);
+          vec2 n = vec2(-t.y, t.x);
+          vec2 px = vUv / uTexel;
+          // line integral convolution: a fine isotropic noise smeared along the stroke direction, so
+          // the streaks follow the shapes without the speckle a per-pixel rotated noise gives
+          float f = 0.55 / uBrushPx, s0 = 0.0;
+          for (int i = -5; i <= 5; i++) s0 += vnoise((px + t * float(i) * uBrushPx * 0.45) * f);
+          s0 = smoothstep(0.38, 0.62, s0 / 11.0);
+          float relief = dot(vec2(dFdx(s0), dFdy(s0)), vec2(-0.6, 0.8)) * uBrushPx * 0.6;
+          float d = ld(vUv);
+          float k = uStroke * (1.0 - smoothstep(8.6, 9.8, d) * 0.6);    // far away the strokes thin out
+          col *= 1.0 + (s0 - 0.5) * 0.14 * k + clamp(relief, -1.0, 1.0) * 0.16 * k;
+        }
         // soft darker edge where colour changes sharply (like wet paint pooling at the edge of a stroke)
         float e = abs(luma(texture2D(tSrc, vUv + vec2(1.5, 0.) * uTexel).rgb) - luma(texture2D(tSrc, vUv - vec2(1.5, 0.) * uTexel).rgb))
                 + abs(luma(texture2D(tSrc, vUv + vec2(0., 1.5) * uTexel).rgb) - luma(texture2D(tSrc, vUv - vec2(0., 1.5) * uTexel).rgb));
@@ -940,10 +969,22 @@ export class Valley {
         float sh = 1.0 - smoothstep(0.03, 0.28, l);
         col = mix(col, col * vec3(0.9, 0.92, 1.2) + vec3(0.012, 0.014, 0.03), sh * 0.75);   // shadows: lifted, cool, coloured
         col += vec3(0.03, 0.018, -0.012) * smoothstep(0.35, 0.85, l);
+        if (uStroke > 0.0) {
+          // colour grade, like gouache on toned paper: the darks lifted and violet instead of near black,
+          // the lights warm, and the loud lime greens pulled toward olive and sage
+          float L = luma(col);
+          col = mix(col, col * 0.88 + vec3(0.04, 0.032, 0.07), 1.0 - smoothstep(0.02, 0.3, L));
+          float gdom = clamp((col.g - max(col.r, col.b)) * 3.2, 0.0, 1.0);
+          col = mix(vec3(luma(col)), col, 1.0 - gdom * 0.12);
+          col.r += gdom * 0.025;
+          col += vec3(0.045, 0.026, -0.018) * smoothstep(0.5, 0.92, L);
+          col = mix(col, col * col * (3.0 - 2.0 * col), 0.18);     // a touch more midtone contrast
+        }
         col = col * uTodMul + uTodAdd;                       // the light of the visitor's time of day
         gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
       }`, { tSrc: { value: this.rtC.texture }, tDepth: { value: this.paintRT.depthTexture }, uTexel: texel(), uNear: { value: 5 }, uFar: { value: 40000 },
-        uTodMul: { value: new THREE.Vector3(1, 1, 1) }, uTodAdd: { value: new THREE.Vector3(0, 0, 0) } });
+        uTodMul: { value: new THREE.Vector3(1, 1, 1) }, uTodAdd: { value: new THREE.Vector3(0, 0, 0) },
+        tTensor: { value: this.rtA.texture }, uStroke: { value: this.oil ? 1 : 0 }, uBrushPx: { value: this.brush } });
 
     // soft focus behind a section of text (the projects, the contact): a wide disc blur, run only when
     // asked for and at the painting's own resolution (on a sharp screen that is a quarter of the pixels)
@@ -970,6 +1011,9 @@ export class Valley {
           float weave = sin(p.x * 1.9) * sin(p.y * 1.9);
           float grain = h(floor(p)) - 0.5;
           col *= 1.0 + weave * 0.018 + grain * 0.035;
+          // a soft vignette, as if the painting were lit from the middle
+          vec2 vq = vUv - 0.5;
+          col *= 1.0 - 0.2 * pow(clamp(length(vq * vec2(1.0, 0.8)) * 1.45, 0.0, 1.0), 2.4);
           gl_FragColor = vec4(col, 1.0);
           #include <colorspace_fragment>
         }`,
