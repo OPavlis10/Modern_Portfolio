@@ -24,24 +24,24 @@
 </script>
 <meta name="theme-color" content="#16141c" />
 <meta name="twitter:image" content="https://ondrej.pavlis.net/assets/meta/og-2.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,100;1,9..144,100..900,100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-<link rel="preload" href="assets/valley/valley-q.glb" as="fetch" crossorigin />
+<link rel="preload" href="assets/fonts/Fraunces-normal-latin-0b8cfc.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/InstrumentSans-normal-latin-11aa49.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/valley/valley-m.glb" as="fetch" crossorigin />
 <link rel="preload" href="assets/valley/trees-q.bin" as="fetch" crossorigin />
 
-<link rel="stylesheet" href="styles.css?v=78" />
+<link rel="stylesheet" href="styles.css?v=79" />
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  "three": "./vendor/three-0.169.0/three.module.min.js",
+  "three/addons/": "./vendor/three-0.169.0/addons/"
 } }
 </script>
 <!-- after the import map, so no module starts loading before it is known -->
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" />
-<link rel="modulepreload" href="trail.js?v=88" />
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/loaders/GLTFLoader.js" />
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/utils/BufferGeometryUtils.js" />
+<link rel="modulepreload" href="vendor/three-0.169.0/three.module.min.js" />
+<link rel="modulepreload" href="trail.js?v=90" />
+<link rel="modulepreload" href="vendor/three-0.169.0/addons/loaders/GLTFLoader.js" />
+<link rel="modulepreload" href="vendor/three-0.169.0/addons/utils/BufferGeometryUtils.js" />
+<link rel="modulepreload" href="vendor/three-0.169.0/addons/libs/meshopt_decoder.module.js" />
 </head>
 <body>
 <noscript><p style="position:relative;z-index:99;padding:24px;font:16px/1.5 system-ui;background:#f7f0e6">Ondřej Pavlis — student developer and cybersecurity enthusiast from Prague. This site is a scroll-run through a painted 3D valley and needs JavaScript. Say hi: <a href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a> · <a href="https://github.com/OPavlis10">GitHub</a> · <a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442">LinkedIn</a></p></noscript>
@@ -436,7 +436,7 @@
   </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script type="module" src="app.js?v=101"></script>
+<script src="vendor/lenis-1.1.13/lenis.min.js" defer></script>
+<script type="module" src="app.js?v=104"></script>
 </body>
 </html>

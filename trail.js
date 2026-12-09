@@ -3,6 +3,7 @@
    so motion stays smooth at any scroll speed and frame rate. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -232,12 +233,27 @@ export class Valley {
   }
 
   async load(base = "assets/valley/") {
-    const paintWanted = !/[?&]paint=0/.test(location.search);
+    // No real graphics card (software rendering: SwiftShader, llvmpipe, "Basic Render", or a browser that
+    // refuses a context without a major performance caveat): every frame would run on the CPU and freeze
+    // the page, so draw the plain valley at a low resolution, without the painting pass.
+    this.software = /[?&]gpu=soft/.test(location.search) || (() => {
+      try {
+        const c = document.createElement("canvas");
+        const o = { failIfMajorPerformanceCaveat: true };
+        const gl = c.getContext("webgl2", o) || c.getContext("webgl", o);
+        if (!gl) return !!(c.getContext("webgl2") || c.getContext("webgl"));   // works, but only the slow way
+        const ext = gl.getExtension("WEBGL_debug_renderer_info");
+        const name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+        const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+        return /swiftshader|llvmpipe|lavapipe|softpipe|software|basic render/i.test(name);
+      } catch { return false; }
+    })();
+    const paintWanted = !this.software && !/[?&]paint=0/.test(location.search);
     // with the painting pass the scene goes through a render target, so canvas MSAA would only cost time
     const r = this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: !paintWanted, powerPreference: "high-performance" });
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.NoToneMapping;
-    this.dpr = Math.min(devicePixelRatio || 1, 2);
+    this.dpr = this.software ? 0.6 : Math.min(devicePixelRatio || 1, 2);
     r.setPixelRatio(this.dpr);
 
     const scene = this.scene = new THREE.Scene();
@@ -250,8 +266,8 @@ export class Valley {
     // the painting pass works in CSS pixels, so 4K textures only pay off on really large screens
     // and phones, which paint at ~400 CSS px across, are just as well served by 1K
     const mobile = /Mobi|Android/i.test(navigator.userAgent);
-    const big = Math.max(innerWidth, innerHeight) > 1900 && !mobile;
-    const size = big ? "4k" : mobile || Math.max(innerWidth, innerHeight) < 900 ? "1k" : "2k";
+    const big = Math.max(innerWidth, innerHeight) > 2600 && !mobile;   // a 1920 px window paints fine from 2K (saves ~4 MB)
+    const size = this.software ? "1k" : big ? "4k" : mobile || Math.max(innerWidth, innerHeight) < 900 ? "1k" : "2k";
 
     let done = 0;
     const total = 10;                       // 9 files + compiling the shaders
@@ -272,9 +288,10 @@ export class Valley {
       return t;
     });
     const names = ["near0", "near1", "near2", "near3", "far"];
-    // the terrain is quantised (KHR_mesh_quantization: int16 positions, uint16 UVs), 2 cm steps up close
+    // the terrain is quantised (KHR_mesh_quantization: int16 positions, uint16 UVs), 2 cm steps up close,
+    // and meshopt-compressed (gltfpack -cc -kn -km -kv -vp 16 -vtf; float UVs, since the maps are assigned here and a quantised UV range would be lost): ~50 % fewer bytes, decoded in WebAssembly
     const [gltf, cam, maps, detail] = await Promise.all([
-      new GLTFLoader().loadAsync(base + "valley-q.glb").then((g) => { tick(); return g; }),
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + "valley-m.glb").then((g) => { tick(); return g; }),
       fetch(base + "camera.json").then((x) => x.json()).then((j) => { tick(); return j; }),
       Promise.all(names.map(async (n) => [n, await tex(n)])).then(Object.fromEntries),
       loader.loadAsync(base + "detail.webp").then((t) => {
@@ -325,7 +342,7 @@ export class Valley {
   setQuality(level) {
     const Q = QUALITY[level];
     this.qLevel = level;
-    this.dpr = Math.min(devicePixelRatio || 1, Q.dpr);
+    this.dpr = this.software ? 0.6 : Math.min(devicePixelRatio || 1, Q.dpr);
     this.renderer.setPixelRatio(this.dpr);
     if (this.paintOn) {
       this.paintScale = Q.scale;
@@ -867,7 +884,7 @@ export class Valley {
   // flat colour (like oil or gouache), edges get a soft darker line, colours are warmed and lifted.
   // ?paint=0 turns it off for comparison.
   buildPaint() {
-    this.paintOn = !/[?&]paint=0/.test(location.search);
+    this.paintOn = !this.software && !/[?&]paint=0/.test(location.search);
     if (!this.paintOn) return;
     const small = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
     // The painting pipeline, all in CSS pixels:
@@ -878,7 +895,7 @@ export class Valley {
     // oil: a bigger brush, visible strokes along the shapes and a relief of thick paint, plus the colour
     // grade below (?look=classic shows the earlier, softer painting, for comparing)
     this.oil = !/[?&]look=classic/.test(location.search);
-    this.baseBrush = (small ? 5.5 : 8.0) * (this.oil ? 1.3 : 1);   // brush radius in CSS pixels
+    this.baseBrush = small ? 4.5 : 6.0;            // brush radius in CSS pixels (smaller = crisper, less smeared)
     this.brush = this.baseBrush;
     const rt = (depth) => new THREE.WebGLRenderTarget(4, 4, {
       type: THREE.HalfFloatType, depthBuffer: depth,
@@ -916,9 +933,14 @@ export class Valley {
     this.finishMat = pass(`
       #include <packing>
       uniform sampler2D tSrc; uniform sampler2D tDepth; uniform vec2 uTexel; uniform float uNear, uFar; uniform vec3 uTodMul, uTodAdd;
-      uniform sampler2D tTensor; uniform float uStroke, uBrushPx;
+      uniform sampler2D tTensor; uniform float uStroke, uBrushPx, uPxAngle; uniform mat4 uInvProj, uCamWorld;
       varying vec2 vUv;
       ${NOISE}
+      // where on the ground (in the world) this pixel lies, from the depth buffer
+      vec4 viewPos(vec2 uv) { vec4 v = uInvProj * vec4(uv * 2.0 - 1.0, texture2D(tDepth, uv).x * 2.0 - 1.0, 1.0); return v / v.w; }
+      // stroke noise fixed to the world, so the strokes travel with the mountains instead of the screen;
+      // slopes are folded into the plane by their height so steep faces get strokes too
+      float wn(vec3 p, float s) { return vnoise(vec2(p.x + p.y * 0.6, p.z - p.y * 0.6) / s); }
       float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
       float ld(vec2 uv) { return log(-perspectiveDepthToViewZ(texture2D(tDepth, uv).x, uNear, uFar)); }
       void main() {
@@ -932,12 +954,21 @@ export class Valley {
           vec2 t = vec2(0.5 * (G + E + root) - E, -F);
           t = length(t) > 1e-8 ? normalize(t) : vec2(0.0, 1.0);
           vec2 n = vec2(-t.y, t.x);
-          vec2 px = vUv / uTexel;
-          // line integral convolution: a fine isotropic noise smeared along the stroke direction, so
-          // the streaks follow the shapes without the speckle a per-pixel rotated noise gives
-          float f = 0.55 / uBrushPx, s0 = 0.0;
-          for (int i = -5; i <= 5; i++) s0 += vnoise((px + t * float(i) * uBrushPx * 0.45) * f);
-          s0 = smoothstep(0.38, 0.62, s0 / 11.0);
+          // line integral convolution: noise smeared along the stroke direction (on screen), but read
+          // at each sample's spot in the world. Strokes keep about one brush across on screen: two
+          // world scales an octave apart, faded by distance, so nothing pops while the camera flies
+          vec4 v0 = viewPos(vUv);
+          float wpp = -v0.z * uPxAngle;                         // world size of one painted pixel here
+          float lv = log2(max(wpp * uBrushPx * 0.9, 1e-3));
+          float l0 = floor(lv), fr = lv - l0;
+          float sc0 = exp2(l0), sc1 = sc0 * 2.0;
+          float a0 = 0.0, a1 = 0.0;
+          for (int i = -3; i <= 3; i++) {
+            vec2 uv = vUv + t * float(i) * uBrushPx * 0.6 * uTexel;
+            vec3 w = (uCamWorld * viewPos(uv)).xyz;
+            a0 += wn(w, sc0); a1 += wn(w, sc1);
+          }
+          float s0 = smoothstep(0.36, 0.64, mix(a0, a1, fr) / 7.0);
           float relief = dot(vec2(dFdx(s0), dFdy(s0)), vec2(-0.6, 0.8)) * uBrushPx * 0.6;
           float d = ld(vUv);
           float k = uStroke * (1.0 - smoothstep(8.6, 9.8, d) * 0.6);    // far away the strokes thin out
@@ -984,7 +1015,8 @@ export class Valley {
         gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
       }`, { tSrc: { value: this.rtC.texture }, tDepth: { value: this.paintRT.depthTexture }, uTexel: texel(), uNear: { value: 5 }, uFar: { value: 40000 },
         uTodMul: { value: new THREE.Vector3(1, 1, 1) }, uTodAdd: { value: new THREE.Vector3(0, 0, 0) },
-        tTensor: { value: this.rtA.texture }, uStroke: { value: this.oil ? 1 : 0 }, uBrushPx: { value: this.brush } });
+        tTensor: { value: this.rtA.texture }, uStroke: { value: this.oil ? 1 : 0 }, uBrushPx: { value: this.brush },
+        uPxAngle: { value: 0.001 }, uInvProj: { value: new THREE.Matrix4() }, uCamWorld: { value: new THREE.Matrix4() } });
 
     // soft focus behind a section of text (the projects, the contact): a wide disc blur, run only when
     // asked for and at the painting's own resolution (on a sharp screen that is a quarter of the pixels)
@@ -1255,6 +1287,10 @@ export class Valley {
       run(this.blurH, this.rtB);
       run(this.blurV, this.rtA);
       run(this.akfMat, this.rtC);
+      const fu = this.finishMat.uniforms;
+      fu.uInvProj.value.copy(cam.projectionMatrixInverse);
+      fu.uCamWorld.value.copy(cam.matrixWorld);
+      fu.uPxAngle.value = 2 * Math.tan(cam.fov * Math.PI / 360) / Math.max(1, this.paintRT.height);
       run(this.finishMat, this.rtB);
       const soft = this.softMat.uniforms.uBlur.value > 0.001;
       if (soft) run(this.softMat, this.rtA);

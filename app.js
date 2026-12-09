@@ -5,7 +5,7 @@
    name    → dissolves into grains as the run starts
    about   → lines reveal, snapshots drift past at their own speed */
 import * as THREE from "three";
-import { Valley } from "./trail.js?v=88";
+import { Valley } from "./trail.js?v=90";
 import { Shelf, BOOKS } from "./books.js?v=15";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,7 +36,8 @@ let shown = 0, goal = 0, loaded = 0, lastPaint = 0, firstPaint = 0, fullDone;
 const counterFull = new Promise((r) => { fullDone = r; });
 function paintCounter(now) {
   if (!firstPaint) firstPaint = now;
-  const dt = lastPaint && now - firstPaint > HOLD ? Math.min((now - lastPaint) / 1000, 0.1) : 0;
+  // real time between frames (capped at a quarter second), so a slow machine does not stretch the opening
+  const dt = lastPaint && now - firstPaint > HOLD ? Math.min((now - lastPaint) / 1000, 0.25) : 0;
   lastPaint = now;
   const cap = loaded >= 1 ? 1 : Math.min(0.97, loaded + 0.07);     // a little ahead of the bytes, never done early
   const speed = goal < loaded ? 1 : 0.12;                         // past the real progress: slow creep
@@ -127,20 +128,26 @@ function buildGrains() {
   const w = nameCanvas.width, h = nameCanvas.height;
   nameImg = nctx.getImageData(0, 0, w, h);
   const nd = Math.min(devicePixelRatio || 1, 2);
-  const src = nameImg.data, pos = [], seed = [], a0 = [];
+  const src = nameImg.data;
+  // typed arrays sized for the worst case, trimmed after: far less work than growing plain arrays
+  const max = Math.ceil(w / 2) * Math.ceil(h / 2);
+  const posA = new Float32Array(max * 3), seedA = new Float32Array(max * 3), a0A = new Float32Array(max);
+  let n = 0;
   for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
     const a = src[(y * w + x) * 4 + 3];
     if (a > 90) {
-      pos.push(x / nd, y / nd, 0);   // relative to the name; placed where the name stands each frame
-      seed.push(Math.random(), Math.random(), Math.random());
-      a0.push(a / 255);
+      posA[n * 3] = x / nd; posA[n * 3 + 1] = y / nd;   // relative to the name; placed where the name stands each frame
+      seedA[n * 3] = Math.random(); seedA[n * 3 + 1] = Math.random(); seedA[n * 3 + 2] = Math.random();
+      a0A[n] = a / 255;
+      n++;
     }
   }
+  const pos = posA.subarray(0, n * 3), seed = seedA.subarray(0, n * 3), a0 = a0A.subarray(0, n);
   if (grainPts) { grainScene.remove(grainPts); grainPts.geometry.dispose(); }
   const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute("seed", new THREE.Float32BufferAttribute(seed, 3));
-  g.setAttribute("a0", new THREE.Float32BufferAttribute(a0, 1));
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("seed", new THREE.BufferAttribute(seed, 3));
+  g.setAttribute("a0", new THREE.BufferAttribute(a0, 1));
   grainPts = new THREE.Points(g, grainMat);
   grainPts.frustumCulled = false;
   grainPts.visible = false;
@@ -166,10 +173,19 @@ function drawName(now) {
       s += ch === " " || t >= settleAt ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
     });
     drawText(s);
-    if (t >= 1) { scramble = 1; buildGrains(); }
+    if (t >= 1) {
+      // the grains are only needed once the page scrolls: build them in a quiet moment, not on the
+      // frame the name lands (scrolling earlier builds them at once, in the branch above)
+      scramble = 1;
+      const later = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+      later(() => { if (!grains) buildGrains(); }, { timeout: 1500 });
+    }
     return;
   }
-  if (!grains) return;
+  if (!grains) {
+    if (nameProgress > 0.008) buildGrains();   // scrolled before the quiet-moment build: do it now
+    else return;
+  }
   grainMat.uniforms.uTime.value = now / 1000;
   if (Math.abs(nameProgress - nameDrawn) < 0.0005) return;
   nameDrawn = nameProgress;
