@@ -247,7 +247,7 @@ const suStack = document.getElementById("suStack");
 const suStage = suStack.parentElement;
 const suSticky = suStage.closest(".su-sticky");
 const suLayers = [...suStack.querySelectorAll(".su-layer")];
-const suLabels = [...document.querySelectorAll("#suLabels p")];
+const suLabels = [...document.querySelectorAll("#suLabels button")];
 const suLines = document.getElementById("suLines");
 suLayers.forEach((l) => l.style.setProperty("--i", 6 - Number(l.dataset.n)));
 let suLast = -1;
@@ -292,6 +292,79 @@ function stayUp(y) {
   }
   suLines.innerHTML = `<path d="${d}"/>` + dots;
 }
+
+/* ---------------------------------------------------------------- Stay Up: the real app behind each layer */
+// A click on a layer (or its label, or the list on phones) opens a screenshot of that part of the
+// real panel. The card grows out of whatever was clicked and shrinks back into it.
+const SU_SHOTS = {
+  1: { src: "shot-menubar.webp", w: 148, h: 64, note: "The live CPU readout in the menu bar" },
+  2: { src: "shot-sys.webp", w: 664, h: 640 },
+  3: { src: "shot-sleep.webp", w: 664, h: 392 },
+  4: { src: "shot-ai.webp", w: 664, h: 288, note: "Switched on: it keeps the Mac awake only while Claude is working" },
+  5: { src: "shot-power.webp", w: 664, h: 268 },
+  6: { src: "shot-helper.webp", w: 664, h: 420, note: "Both of these switches go through the root helper" },
+};
+let suOpen = null;
+function openShot(n, from) {
+  if (suOpen) return;
+  const info = SU_SHOTS[n], label = suLabels[n - 1];
+  const title = label.querySelector("b").textContent;
+  const text = label.textContent.slice(title.length).trim();
+  const back = document.createElement("div"); back.className = "shot-back";
+  const card = document.createElement("figure"); card.className = "shot";
+  card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true"); card.setAttribute("aria-label", title + " in Stay Up");
+  card.innerHTML = `<div class="shot-head"><p><b></b></p><button type="button" class="shot-x" aria-label="Close">×</button></div>
+    <div class="shot-pic${n === 1 ? " menubar" : ""}"><img alt="" width="${info.w}" height="${info.h}" decoding="async"></div>
+    <figcaption class="shot-note"></figcaption>`;
+  card.querySelector("b").textContent = title;
+  card.querySelector(".shot-head p").append(text);
+  const img = card.querySelector("img");
+  img.src = "assets/stayup/" + info.src;
+  img.alt = "Screenshot of Stay Up: " + title.replace(/^\d+\s*/, "");
+  card.querySelector(".shot-note").textContent = (info.note ? info.note + " · " : "") + "from the real app, its UI is in Czech";
+  const r = from.getBoundingClientRect();
+  card.style.setProperty("--dx", (r.left + r.width / 2 - innerWidth / 2).toFixed(0) + "px");
+  card.style.setProperty("--dy", (r.top + r.height / 2 - innerHeight / 2).toFixed(0) + "px");
+  document.body.append(back, card);
+  if (lenis) lenis.stop();
+  const x = card.querySelector(".shot-x");
+  suOpen = { back, card, from, focus: document.activeElement };
+  card.getBoundingClientRect();   // commit the start position, so the transition runs from the layer
+  back.classList.add("on"); card.classList.add("on");
+  card.style.removeProperty("--dx"); card.style.removeProperty("--dy");
+  x.focus({ preventScroll: true });
+  back.addEventListener("click", closeShot);
+  x.addEventListener("click", closeShot);
+}
+function closeShot() {
+  if (!suOpen) return;
+  const { back, card, from, focus } = suOpen;
+  suOpen = null;
+  const r = from.getBoundingClientRect();
+  card.style.setProperty("--dx", (r.left + r.width / 2 - innerWidth / 2).toFixed(0) + "px");
+  card.style.setProperty("--dy", (r.top + r.height / 2 - innerHeight / 2).toFixed(0) + "px");
+  card.classList.remove("on"); back.classList.remove("on");
+  setTimeout(() => { card.remove(); back.remove(); }, 560);
+  if (focus && focus.focus) focus.focus({ preventScroll: true });
+  if (lenis) lenis.start();
+}
+addEventListener("keydown", (e) => {
+  if (!suOpen) return;
+  if (e.key === "Escape") { e.preventDefault(); closeShot(); }
+  else if (e.key === "Tab") { e.preventDefault(); suOpen.card.querySelector(".shot-x").focus(); }   // the only control
+});
+suLayers.forEach((layer) => layer.addEventListener("click", () => openShot(Number(layer.dataset.n), layer)));
+suLabels.forEach((label) => {
+  const n = Number(label.dataset.n), layer = suLayers.find((l) => Number(l.dataset.n) === n);
+  label.setAttribute("aria-haspopup", "dialog");
+  label.addEventListener("click", () => openShot(n, layer));
+  label.addEventListener("pointerenter", () => layer.classList.add("hot"));
+  label.addEventListener("pointerleave", () => layer.classList.remove("hot"));
+});
+document.querySelectorAll(".su-list button").forEach((b) => {
+  b.setAttribute("aria-haspopup", "dialog");
+  b.addEventListener("click", () => openShot(Number(b.dataset.n), suLayers.find((l) => Number(l.dataset.n) === Number(b.dataset.n))));
+});
 
 /* ---------------------------------------------------------------- off the screen: photo chapters */
 // Each chapter: the photos fly in one after another, settle into a collage and HOLD still for a

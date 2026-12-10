@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/valley/valley-m.glb" as="fetch" crossorigin />
 <link rel="preload" href="assets/valley/trees-q.bin" as="fetch" crossorigin />
 
-<link rel="stylesheet" href="styles.css?v=79" />
+<link rel="stylesheet" href="styles.css?v=80" />
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three-0.169.0/three.module.min.js",
@@ -134,14 +134,15 @@
         <h2 id="suTitle" class="su-title"><img src="assets/stayup/icon.webp" alt="" width="56" height="56" decoding="async" /> Stay Up</h2>
         <p class="lede">A native macOS menu bar app that keeps a Mac awake while long jobs run, and lets it sleep the moment the AI is done.</p>
         <ol class="su-list">
-          <li>Menu bar</li><li>System</li><li>Sleep switches</li><li>AI watch</li><li>Power</li><li>Root helper</li>
+          <li><button type="button" data-n="1">Menu bar</button></li><li><button type="button" data-n="2">System</button></li><li><button type="button" data-n="3">Sleep switches</button></li><li><button type="button" data-n="4">AI watch</button></li><li><button type="button" data-n="5">Power</button></li><li><button type="button" data-n="6">Root helper</button></li>
         </ol>
+        <p class="su-hint"><span aria-hidden="true">↗</span> Open a layer to see that part of the real app</p>
         <p class="su-tags"><span>Swift 6</span><span>SwiftUI</span><span>XPC</span><span>macOS 26</span></p>
         <a class="su-link" href="https://github.com/OPavlis10/StayUp" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
       </div>
 
-      <div class="su-stage" aria-hidden="true">
-        <div class="su-stack" id="suStack">
+      <div class="su-stage">
+        <div class="su-stack" id="suStack" aria-hidden="true">
           <div class="su-layer su-helper" data-n="6">
             <div class="chip"><span class="chip-dot"></span>StayUpHelper</div>
             <p class="mono">root · SMAppService · XPC</p>
@@ -181,14 +182,14 @@
             <i class="anchor"></i>
           </div>
         </div>
-        <svg class="su-lines" id="suLines"></svg>
+        <svg class="su-lines" id="suLines" aria-hidden="true"></svg>
         <div class="su-labels" id="suLabels">
-          <p data-n="1"><b>01 Menu bar</b> icon or live CPU, redrawn rarely so the app itself stays under 1 % CPU</p>
-          <p data-n="2"><b>02 System</b> CPU, memory, GPU, disk and network at a glance</p>
-          <p data-n="3"><b>03 Sleep switches</b> A holds a power assertion; B keeps the Mac running with the lid closed</p>
-          <p data-n="4"><b>04 AI watch</b> awake only while AI works, counting every process it spawns</p>
-          <p data-n="5"><b>05 Power</b> estimated watts and the processes eating the battery</p>
-          <p data-n="6"><b>06 Root helper</b> a small daemon over XPC that puts your settings back afterwards</p>
+          <button type="button" data-n="1"><b>01 Menu bar</b> icon or live CPU, redrawn rarely so the app itself stays under 1 % CPU</button>
+          <button type="button" data-n="2"><b>02 System</b> CPU, memory, GPU, disk and network at a glance</button>
+          <button type="button" data-n="3"><b>03 Sleep switches</b> A holds a power assertion; B keeps the Mac running with the lid closed</button>
+          <button type="button" data-n="4"><b>04 AI watch</b> awake only while AI works, counting every process it spawns</button>
+          <button type="button" data-n="5"><b>05 Power</b> estimated watts and the processes eating the battery</button>
+          <button type="button" data-n="6"><b>06 Root helper</b> a small daemon over XPC that puts your settings back afterwards</button>
         </div>
       </div>
     </div>
@@ -437,6 +438,6 @@
 </main>
 
 <script src="vendor/lenis-1.1.13/lenis.min.js" defer></script>
-<script type="module" src="app.js?v=104"></script>
+<script type="module" src="app.js?v=106"></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Off the trail · Ondřej Pavlis</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1d1a24" />
+<link rel="icon" type="image/svg+xml" href="/assets/meta/favicon.svg?v=2" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/meta/favicon-32.png?v=2" />
+<link rel="preload" href="/assets/fonts/Fraunces-normal-latin-0b8cfc.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/meta/lost.webp" as="image" />
+<style>
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url(/assets/fonts/Fraunces-normal-latin-0b8cfc.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap;
+    src: url(/assets/fonts/Fraunces-italic-latin-b961bd.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(/assets/fonts/InstrumentSans-normal-latin-11aa49.woff2) format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap;
+    src: url(/assets/fonts/JetBrainsMono-normal-latin-b87346.woff2) format("woff2"); }
+
+  :root { --ink: #1d1a24; --ink-soft: #4a4458; --paper: #f7f0e6; --rasp: #d23c6e;
+    --serif: "Fraunces", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { min-height: 100svh; display: grid; place-items: center; padding: 24px; overflow: hidden;
+    font-family: var(--sans); color: var(--ink); background: #2b3a2c url(/assets/meta/lost.webp) center / cover no-repeat; }
+  /* the valley, a little out of focus and darker, drifting slowly as if you were looking around */
+  body::before { content: ""; position: fixed; inset: -4%; z-index: 0; background: inherit; filter: blur(3px) saturate(0.85) brightness(0.72);
+    animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: scale(1.02) translate(-1%, 0.5%); } to { transform: scale(1.08) translate(1.2%, -1%); } }
+
+  /* a dashed trail that wanders off the page, and the dot that left it */
+  .trail { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+  .trail path { fill: none; stroke: rgba(255, 250, 242, 0.75); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12;
+    animation: walk 3s linear infinite; }
+  .you { position: fixed; z-index: 1; left: 90.5%; top: 18%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: var(--rasp); border: 3px solid #fffaf2; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+  .you::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--rasp); animation: ping 2.2s ease-out infinite; }
+  @keyframes walk { to { stroke-dashoffset: -28; } }
+  @keyframes ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+  main { position: relative; z-index: 2; width: min(520px, 100%); padding: 34px 34px 30px; border-radius: 22px;
+    background: rgba(247, 240, 230, 0.94); box-shadow: 0 40px 90px -40px rgba(10, 10, 20, 0.75); }
+  .eyebrow { margin: 0 0 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .eyebrow b { color: var(--rasp); font-weight: 500; }
+  h1 { margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 7vw, 54px); line-height: 1.02; letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 100, "opsz" 144; }
+  h1 em { font-style: italic; color: var(--rasp); }
+  p.lede { margin: 0 0 24px; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  a.home { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; text-decoration: none;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--paper); background: var(--ink); transition: background 0.2s; }
+  a.home:hover { background: var(--rasp); }
+  a.home:focus-visible { outline: 2px solid var(--rasp); outline-offset: 3px; }
+  .compass { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  .compass svg { width: 26px; height: 26px; }
+  .needle { transform-origin: 13px 13px; animation: lost 4.5s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  @keyframes lost { 0% { transform: rotate(10deg); } 20% { transform: rotate(-150deg); } 38% { transform: rotate(60deg); } 55% { transform: rotate(-40deg); }
+    75% { transform: rotate(200deg); } 100% { transform: rotate(370deg); } }
+
+  @media (prefers-reduced-motion: reduce) { body::before, .trail path, .you::after, .needle { animation: none; } }
+</style>
+</head>
+<body>
+  <svg class="trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M520 1010 C 500 900, 470 860, 505 770 S 560 640, 520 560 S 430 470, 470 400 S 600 330, 700 300 S 860 250, 905 180" />
+  </svg>
+  <span class="you" aria-hidden="true"></span>
+  <main>
+    <p class="eyebrow"><b>404</b> · km ?.? · elevation unknown</p>
+    <h1>You've wandered <em>off the trail.</em></h1>
+    <p class="lede">There's nothing at this address. Maybe the path washed away, maybe the link had a typo. The way back to the trailhead is short.</p>
+    <div class="row">
+      <a class="home" href="/">← Back to the trailhead</a>
+      <span class="compass" aria-hidden="true">
+        <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#4a4458" stroke-width="1.4" />
+          <g class="needle"><path d="M13 3.5 L15.6 13 L13 13 Z" fill="#d23c6e" /><path d="M13 3.5 L10.4 13 L13 13 Z" fill="#a52f58" />
+          <path d="M13 22.5 L10.4 13 L15.6 13 Z" fill="#c9bfb2" /></g><circle cx="13" cy="13" r="1.6" fill="#1d1a24" /></svg>
+        compass is spinning
+      </span>
+    </div>
+  </main>
+</body>
+</html>
