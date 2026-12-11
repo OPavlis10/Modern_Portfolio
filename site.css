@@ -615,3 +615,8 @@ html[data-tod="night"] .sun i { background: transparent; box-shadow: inset -2px 
     .op-big .op-lo { animation: op-lo linear both; animation-timeline: --cta; animation-range: entry 10% cover 45%; }
   }
 }
+
+/* CV button next to the e-mail; flag accepted flash */
+.cta-side .btns { margin-top: 0; }
+.term { transition: box-shadow 0.6s var(--ease); }
+.pwned .term { box-shadow: 0 0 0 2px var(--accent-lt), 0 0 80px rgba(127, 166, 174, 0.45); }

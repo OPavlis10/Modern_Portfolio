@@ -12,4 +12,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ondrej.pavlis.net/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ondrej.pavlis.net/cs/"/>
   </url>
+  <url>
+    <loc>https://ondrej.pavlis.net/phish/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://ondrej.pavlis.net/cv/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ondrej.pavlis.net/cv/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ondrej.pavlis.net/cs/cv/"/>
+  </url>
+  <url>
+    <loc>https://ondrej.pavlis.net/cs/cv/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ondrej.pavlis.net/cv/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ondrej.pavlis.net/cs/cv/"/>
+  </url>
 </urlset>

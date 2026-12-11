@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# old stuff, keep out
+Disallow: /vault-28/
+
 Sitemap: https://ondrej.pavlis.net/sitemap.xml

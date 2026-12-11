@@ -24,13 +24,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OP logo and the name Ondřej Pavlis">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ondřej Pavlis","url":"https://ondrej.pavlis.net/","image":"https://ondrej.pavlis.net/assets/meta/og-v2.png","jobTitle":"Student developer","affiliation":{"@type":"HighSchool","name":"SSPŠ Smíchov"},"address":{"@type":"PostalAddress","addressLocality":"Černošice","addressCountry":"CZ"},"knowsLanguage":["cs","en"],"sameAs":["https://github.com/OPavlis10","https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ondrej.pavlis.net/","inLanguage":"en","dateModified":"2026-12-11","mainEntity":{"@type":"Person","@id":"https://ondrej.pavlis.net/#me","name":"Ondřej Pavlis","givenName":"Ondřej","familyName":"Pavlis","alternateName":"OPavlis10","url":"https://ondrej.pavlis.net/","image":"https://ondrej.pavlis.net/assets/meta/og-v2.png","email":"mailto:ondrej@pavlis.net","jobTitle":"Student developer","description":"Student at SSPŠ Smíchov in Prague who builds Mac apps, security tools and websites.","affiliation":{"@type":"HighSchool","name":"SSPŠ Smíchov","address":{"@type":"PostalAddress","addressLocality":"Praha","addressCountry":"CZ"}},"address":{"@type":"PostalAddress","addressLocality":"Černošice","addressCountry":"CZ"},"knowsLanguage":["cs","en"],"knowsAbout":["Swift","SwiftUI","macOS development","Python","TypeScript","Web development","Cybersecurity","Phishing analysis","Reconnaissance"],"sameAs":["https://github.com/OPavlis10","https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442"]}}</script>
 <link rel="preload" href="assets/fonts/InstrumentSans-normal-latin-11aa49.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/photos/12-laptop.webp" as="image" imagesrcset="assets/photos/12-laptop-900.webp 900w, assets/photos/12-laptop.webp 1600w" imagesizes="100vw">
 <script>(function(){var d=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window,t;if(m){d.classList.add('hm-motion');try{if(!sessionStorage.getItem('op-intro'))d.classList.add('hm-intro')}catch(e){}}try{t=localStorage.getItem('op-theme')}catch(e){}if(!t||t=='auto'){var n=new Date,r=Math.PI/180,D=(n-Date.UTC(n.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(D-81)/364,q=23.44*Math.sin(2*Math.PI*(284+D)/365)*r,L=50.08*r,H=(n.getUTCHours()+n.getUTCMinutes()/60+14.42/15+(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60-12)*15*r,a=Math.asin(Math.sin(L)*Math.sin(q)+Math.cos(L)*Math.cos(q)*Math.cos(H))/r;t=a>6?'day':a>-6?'dusk':'night'}d.dataset.tod=t})()</script>
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="site.css?v=20">
-<script type="module" src="site.js?v=10"></script>
+<link rel="stylesheet" href="site.css?v=21">
+<script type="module" src="site.js?v=11"></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-h a"></div><div class="intro-h b"></div><i class="intro-cut"></i></div>
@@ -119,6 +119,7 @@
           <div class="btns">
             <a class="btn tint" href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a>
             <a class="btn" href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">→</i></a>
+            <a class="btn" href="cv/">CV <i aria-hidden="true">→</i></a>
           </div>
         </aside>
       </div>
@@ -186,7 +187,7 @@
             <h3>phishalyzer</h3>
             <p class="case-d">One .eml file in, a verdict out: clean, suspicious or malicious, with the evidence for every finding. It works fully offline and never touches the network, and every link in the report is defanged.</p>
             <p class="chips"><span>Python</span><span>CLI</span><span>Offline</span></p>
-            <div class="case-links"><a class="lnk" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a></div>
+            <div class="case-links"><a class="lnk" href="phish/">Try it on your e-mail <i aria-hidden="true">→</i></a><a class="lnk" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a></div>
           </div>
         </li>
 
@@ -337,7 +338,10 @@
         <h2 id="contact-h" class="spl">Let's build<br>something<em>.</em></h2>
         <div class="cta-side rv">
           <p>A question, a project or an idea? Write me an e-mail, I'm in Prague time.</p>
-          <a class="btn light" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net <i aria-hidden="true">→</i></a>
+          <div class="btns">
+            <a class="btn light" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net <i aria-hidden="true">→</i></a>
+            <a class="btn light" href="cv/">CV <i aria-hidden="true">→</i></a>
+          </div>
         </div>
       </div>
     </div>
@@ -371,5 +375,6 @@
     <button type="button" class="lb-next" aria-label="Next">→</button>
   </div>
 </dialog>
+<!-- curious? press / for the terminal. some files there are hidden: ls -a -->
 </body>
 </html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing check · Ondřej Pavlis</title>
+<meta name="description" content="Paste a suspicious e-mail and get a verdict with the evidence. Runs in your browser, nothing is sent anywhere. The web version of phishalyzer by Ondřej Pavlis.">
+<meta name="theme-color" content="#ecebe5">
+<link rel="canonical" href="https://ondrej.pavlis.net/phish/">
+<link rel="icon" href="../assets/meta/favicon.svg?v=2" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ondrej.pavlis.net/phish/">
+<meta property="og:title" content="Is this e-mail phishing? · phishalyzer">
+<meta property="og:description" content="Paste a suspicious e-mail, get a verdict with the evidence. Nothing leaves your browser.">
+<meta property="og:image" content="https://ondrej.pavlis.net/assets/projects/phishalyzer.webp">
+<link rel="stylesheet" href="../fonts.css?v=1">
+<link rel="stylesheet" href="../sub.css?v=1">
+<link rel="stylesheet" href="phish.css?v=1">
+<script type="module" src="phish.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../" data-cs-href="../cs/"><img src="../assets/meta/favicon.svg?v=2" width="36" height="36" alt=""><span>Ondřej Pavlis</span></a>
+    <span class="sp"></span>
+    <nav aria-label="Language"><a href="./" aria-current="page" class="en">EN</a><a href="./?lang=cs" lang="cs" class="cs">CZ</a></nav>
+  </header>
+
+  <main>
+    <p class="k" data-cs="phishalyzer · v prohlížeči">phishalyzer · in your browser</p>
+    <h1><span data-cs="Je tenhle e-mail">Is this e-mail</span> <em>phishing?</em></h1>
+    <p class="lede" data-cs="Vlož podezřelý e-mail a dostaneš verdikt i důkazy ke každému nálezu. Všechno běží jen tady v prohlížeči: e-mail se nikam neposílá ani neukládá.">Paste a suspicious e-mail and get a verdict, with the evidence for every finding. It all runs here in your browser: the e-mail is never sent or saved anywhere.</p>
+
+    <div class="box">
+      <label class="sr" for="mail" data-cs="E-mail">E-mail</label>
+      <textarea id="mail" spellcheck="false" autocomplete="off" placeholder="Paste the whole e-mail here, ideally the original with headers. Or drop an .eml file." data-cs-ph="Sem vlož celý e-mail, ideálně originál s hlavičkami. Nebo sem přetáhni soubor .eml."></textarea>
+      <div class="bar">
+        <div class="btns">
+          <button type="button" class="btn tint" id="check"><span data-cs="Zkontrolovat">Check it</span> <i aria-hidden="true">→</i></button>
+          <label class="btn ghost file"><input type="file" id="file" accept=".eml,message/rfc822,.txt"><span data-cs="Nahrát .eml">Upload .eml</span></label>
+          <button type="button" class="btn ghost" id="example" data-cs="Ukázka">Try an example</button>
+          <button type="button" class="btn ghost" id="clear" data-cs="Smazat">Clear</button>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+      </div>
+    </div>
+
+    <details class="how">
+      <summary data-cs="Jak získám celý e-mail?">How do I get the whole e-mail?</summary>
+      <p data-cs="Nejlepší je originál zprávy, i s hlavičkami: v nich je skutečný odesílatel a výsledky ověření. Samotný text taky stačí, zkontroluju aspoň odkazy a přílohy.">The original message with its headers is best: that's where the real sender and the authentication results live. Plain text works too, then I check the links and wording only.</p>
+      <div role="tablist" aria-label="Mailbox">
+        <button type="button" role="tab" aria-selected="true" aria-controls="t-gmail" id="b-gmail">Gmail</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="t-outlook" id="b-outlook">Outlook</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="t-apple" id="b-apple">Apple Mail</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="t-seznam" id="b-seznam">Seznam</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="t-phone" id="b-phone" data-cs="Mobil">Phone</button>
+      </div>
+      <ol role="tabpanel" id="t-gmail" aria-labelledby="b-gmail">
+        <li data-cs="Otevři e-mail.">Open the e-mail.</li>
+        <li data-cs="Vpravo nahoře klikni na ⋮ (Další) vedle tlačítka Odpovědět.">Click ⋮ (More) next to Reply, top right.</li>
+        <li data-cs="Vyber Zobrazit originál.">Choose Show original.</li>
+        <li data-cs="Klikni na Kopírovat do schránky a vlož to sem.">Click Copy to clipboard and paste it here.</li>
+      </ol>
+      <ol role="tabpanel" id="t-outlook" aria-labelledby="b-outlook" hidden>
+        <li data-cs="Otevři e-mail v Outlooku na webu nebo v novém Outlooku.">Open the e-mail in Outlook on the web or the new Outlook.</li>
+        <li data-cs="Klikni na ⋯ (Další akce) → Zobrazit → Zobrazit zdroj zprávy.">Click ⋯ (More actions) → View → View message source.</li>
+        <li data-cs="Označ všechno (Ctrl+A), zkopíruj (Ctrl+C) a vlož sem.">Select all (Ctrl+A), copy (Ctrl+C) and paste here.</li>
+      </ol>
+      <ol role="tabpanel" id="t-apple" aria-labelledby="b-apple" hidden>
+        <li data-cs="Otevři e-mail.">Open the e-mail.</li>
+        <li data-cs="Nabídka Zobrazení → Zpráva → Nezpracovaný zdroj (⌥⌘U).">View menu → Message → Raw Source (⌥⌘U).</li>
+        <li data-cs="⌘A, ⌘C a vlož sem. Nebo Soubor → Uložit jako… a nahraj soubor.">⌘A, ⌘C, then paste here. Or File → Save As… and upload the file.</li>
+      </ol>
+      <ol role="tabpanel" id="t-seznam" aria-labelledby="b-seznam" hidden>
+        <li data-cs="Otevři e-mail na email.seznam.cz.">Open the e-mail at email.seznam.cz.</li>
+        <li data-cs="V nabídce zprávy (⋯ / Více) vyber zobrazení zdroje zprávy.">In the message menu (⋯ / Více), choose to show the message source (zdroj).</li>
+        <li data-cs="Zkopíruj celý text a vlož ho sem.">Copy all of it and paste it here.</li>
+      </ol>
+      <ol role="tabpanel" id="t-phone" aria-labelledby="b-phone" hidden>
+        <li data-cs="Mobilní aplikace originál většinou neukážou.">Most phone mail apps can't show the original.</li>
+        <li data-cs="Zkopíruj aspoň text zprávy a vlož ho sem: odkazy a formulace zkontroluju.">Copy the message text and paste it here: I still check the links and wording.</li>
+        <li data-cs="Na celou kontrolu otevři e-mail na počítači.">For the full check, open the e-mail on a computer.</li>
+      </ol>
+    </details>
+
+    <div id="result" class="result" hidden></div>
+
+    <section class="about">
+      <p class="m" data-cs="Co se kontroluje">What gets checked</p>
+      <ul>
+        <li data-cs="Odesílatel: falešná jména firem, jiná adresa pro odpověď, víc odesílatelů.">Sender: fake company names, replies going elsewhere, several senders.</li>
+        <li data-cs="Ověření: výsledky SPF, DKIM a DMARC od serveru, který e-mail přijal.">Authentication: SPF, DKIM and DMARC results from the server that received it.</li>
+        <li data-cs="Odkazy: text, který lže o cíli, podobné domény, zkracovače, cizí znaky.">Links: text that lies about the target, look-alike domains, shorteners, foreign characters.</li>
+        <li data-cs="Přílohy: programy, dvojité přípony, soubory s makry.">Attachments: programs, double extensions, files with macros.</li>
+      </ul>
+      <p data-cs="Verdikt dávají pravidla, ne skóre: phishing je jeden kritický nebo dva vysoké nálezy, podezřelé je jeden vysoký nebo tři střední. Stejná pravidla používá phishalyzer pro příkazový řádek v Pythonu, ten jde ještě hlouběji (obsah příloh, archivy, cesta přes servery).">The verdict comes from rules, not a score: phishing is one critical or two high findings, suspicious is one high or three medium. The Python CLI uses the same rules and goes deeper (attachment contents, archives, the server route).</p>
+      <div class="btns"><a class="btn" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener"><span data-cs="Kód na GitHubu">Code on GitHub</span> <i aria-hidden="true">→</i></a><a class="btn ghost" href="../#work" data-cs-href="../cs/#work"><span data-cs="Zpět na web">Back to the site</span></a></div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>© 2026 Ondřej Pavlis</span><span data-cs="Nic se neposílá, nic se neukládá.">Nothing is sent, nothing is stored.</span></footer>
+</div>
+</body>
+</html>

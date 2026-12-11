@@ -395,7 +395,13 @@ const FILES = {
   "principles.md": () => L(
     "1 build small\n2 break things on purpose\n3 keep notes\n4 ship it myself\n5 local first\n6 train hybrid",
     "1 stavět malé\n2 rozbíjet schválně\n3 psát si poznámky\n4 dotáhnout to sám\n5 hlavně lokálně\n6 trénovat hybridně"),
+  ".notes": () => L(
+    "note to self:\n- moved the old vault off the main page. robots.txt keeps the crawlers out of it.\n- the key in there is wrapped twice: base64 outside, the old Caesar trick (13) inside.\n- tools on this box: base64 -d <text>, rot13 <text>, submit <flag>",
+    "poznámka pro mě:\n- starý trezor jsem přesunul pryč z hlavní stránky. robots.txt k němu nepustí crawlery.\n- klíč v něm je zabalený dvakrát: venku base64, uvnitř starý Caesarův trik (13).\n- nástroje tady: base64 -d <text>, rot13 <text>, submit <vlajka>"),
 };
+const FLAG_SHA = "3974087878041e9355fdeaf24f57647f656b4b9a1fea25ebd02cc98176572bdb";
+const rot13 = (t) => t.replace(/[a-z]/gi, (c) => String.fromCharCode((c <= "Z" ? 65 : 97) + ((c.toLowerCase().charCodeAt(0) - 97 + 13) % 26)));
+async function sha256(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 function print(html, cls = "") {
   const p = document.createElement("p");
@@ -423,6 +429,9 @@ const CMDS = {
 <span class="k">theme</span> <i>mode</i>      day, dusk, night or auto (follows the sun)
 <span class="k">lang</span> en|cs      switch language
 <span class="k">mail</span>            write me an e-mail
+<span class="k">cv</span>              my CV, also as a PDF
+<span class="k">phish</span>           check an e-mail for phishing
+<span class="k">ctf</span>             there's a flag hidden on this site
 <span class="k">clear</span>, <span class="k">exit</span>     ↑ ↓ history, Tab completes`,
     `<span class="k">whoami</span>          kdo to je
 <span class="k">ls</span>              co tu je
@@ -434,11 +443,17 @@ const CMDS = {
 <span class="k">theme</span> <i>režim</i>     day, dusk, night nebo auto (podle slunce)
 <span class="k">lang</span> en|cs      přepnout jazyk
 <span class="k">mail</span>            napsat mi e-mail
+<span class="k">cv</span>              můj životopis, i jako PDF
+<span class="k">phish</span>           zkontrolovat e-mail na phishing
+<span class="k">ctf</span>             na webu je schovaná vlajka
 <span class="k">clear</span>, <span class="k">exit</span>     ↑ ↓ historie, Tab doplní`)),
   whoami: () => print(L(
     "Ondřej Pavlis. Student at SSPŠ Smíchov in Prague, from Černošice.\nBuilds Mac apps, security tools and websites, and ships them end to end.\nTrains hybrid: trails and the barbell.",
     "Ondřej Pavlis. Student SSPŠ Smíchov v Praze, z Černošic.\nStaví aplikace pro Mac, bezpečnostní nástroje a weby a dotahuje je do konce.\nTrénuje hybridně: les a činky.")),
-  ls: () => print(SECTIONS.map((s) => `<span class="k">${s}/</span>`).join("  ") + "\n" + Object.keys(FILES).join("  ")),
+  ls: (a) => {
+    const all = /^-\w*a/.test(a);
+    print((all ? ['<span class="k">./</span>', '<span class="k">../</span>', '<span class="k">.vault/</span>'] : []).concat(SECTIONS.map((s) => `<span class="k">${s}/</span>`)).join("  ") + "\n" + Object.keys(FILES).filter((f) => all || f[0] !== ".").join("  "));
+  },
   cat: (a) => {
     if (!a) return print(L("cat: which file? try ls", "cat: jaký soubor? zkus ls"), "e");
     const f = FILES[a];
@@ -446,6 +461,7 @@ const CMDS = {
   },
   cd: (a) => {
     if (!a || a === "~" || a === "/" || a === "..") return go("top");
+    if (/^\.?vault\/?$/.test(a)) return print(L("cd: .vault: permission denied. It isn't on this page any more. Read the notes.", "cd: .vault: přístup odepřen. Na téhle stránce už není. Přečti si poznámky."), "e");
     const id = a.replace(/\/$/, "");
     SECTIONS.includes(id) ? go(id) : print(`cd: ${esc(a)}: ${L("no such section", "taková sekce není")}`, "e");
   },
@@ -489,6 +505,31 @@ const CMDS = {
     ? L(`Permission granted. Next step: ${link("mailto:ondrej@pavlis.net", "ondrej@pavlis.net")}`, `Oprávnění uděleno. Další krok: ${link("mailto:ondrej@pavlis.net", "ondrej@pavlis.net")}`)
     : L("you are not in the sudoers file. This incident will be reported. (try sudo hire ondrej)", "nejsi v souboru sudoers. Tento incident bude nahlášen. (zkus sudo hire ondrej)"), /hire/.test(raw) ? "" : "e"),
   rm: () => print(L("Nice try. I break things on purpose, but not this one.", "Pěkný pokus. Věci rozbíjím schválně, ale tuhle ne."), "e"),
+  cv: () => { const u = "cv/"; print(`${L("opening", "otevírám")} ${link(u, L("my CV", "můj životopis"))} · ${link(CS ? "../cv/Ondrej-Pavlis-zivotopis.pdf" : "cv/Ondrej-Pavlis-CV.pdf", "PDF")}`, "d"); window.open(u, "_blank", "noopener"); },
+  phish: () => { const u = CS ? "../phish/?lang=cs" : "phish/"; print(`${L("opening", "otevírám")} ${link(u, L("the phishing check", "kontrolu phishingu"))}`, "d"); window.open(u, "_blank", "noopener"); },
+  ctf: () => print(L(
+    "There's a flag hidden on this site. It looks like OP{...}.\nStart here: some files on this box are hidden. Real terminals have a flag for that.\nFound it? submit OP{...}",
+    "Na webu je schovaná vlajka. Vypadá jako OP{...}.\nZačni tady: některé soubory jsou skryté. Opravdové terminály na to mají přepínač.\nMáš ji? submit OP{...}")),
+  base64: (a, raw) => {
+    const m = raw.match(/^(-d|--decode|-D)\s+(\S+)/);
+    try {
+      if (m) { const bin = atob(m[2]); return print(esc(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))))); }
+      if (raw.trim()) return print(esc(btoa(String.fromCharCode(...new TextEncoder().encode(raw.trim())))));
+      print(L("usage: base64 <text> · base64 -d <text>", "použití: base64 <text> · base64 -d <text>"), "e");
+    } catch (e) { print(L("base64: invalid input", "base64: neplatný vstup"), "e"); }
+  },
+  rot13: (a, raw) => raw.trim() ? print(esc(rot13(raw.trim()))) : print(L("usage: rot13 <text>", "použití: rot13 <text>"), "e"),
+  submit: async (a, raw) => {
+    const f = raw.trim();
+    if (!f) return print(L("usage: submit OP{...}", "použití: submit OP{...}"), "e");
+    if ((await sha256(f)) !== FLAG_SHA) return print(L("submit: not the flag. Keep digging.", "submit: tohle vlajka není. Kopej dál."), "e");
+    try { localStorage.setItem("op-ctf", "1"); } catch (e) {}
+    print(L(
+      `<span class="k">FLAG ACCEPTED.</span>\nYou read the notes, checked robots.txt and unwrapped two layers. That's recon.\nTell me how you got here: ${link("mailto:ondrej@pavlis.net?subject=I%20found%20the%20flag", "ondrej@pavlis.net")}`,
+      `<span class="k">VLAJKA PŘIJATA.</span>\nPřečetl sis poznámky, prošel robots.txt a rozbalil dvě vrstvy. To je průzkum.\nNapiš mi, jak ses sem dostal: ${link("mailto:ondrej@pavlis.net?subject=Na%C5%A1el%20jsem%20vlajku", "ondrej@pavlis.net")}`));
+    document.documentElement.classList.add("pwned");
+    setTimeout(() => document.documentElement.classList.remove("pwned"), 1400);
+  },
   clear: () => { tOut.textContent = ""; },
   exit: () => term.close(),
 };
@@ -591,4 +632,4 @@ addEventListener("keydown", (e) => {
   e.preventDefault();
   openTerm();
 });
-console.log(L("%cPsst. Press / for a terminal.", "%cPsst. Zmáčkni / a otevře se terminál."), "font: 13px monospace; color: #7fa6ae");
+console.log(L("%cPsst. Press / for a terminal. There's a flag hidden somewhere: type ctf.", "%cPsst. Zmáčkni / a otevře se terminál. Někde je schovaná vlajka: napiš ctf."), "font: 13px monospace; color: #7fa6ae");
