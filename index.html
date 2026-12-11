@@ -1,443 +1,375 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ondřej Pavlis — a trail from code to summit</title>
-<meta name="description" content="Ondřej Pavlis — student developer, cybersecurity enthusiast and hybrid athlete from Prague." />
-<link rel="canonical" href="https://ondrej.pavlis.net/" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://ondrej.pavlis.net/" />
-<meta property="og:title" content="Ondřej Pavlis — a trail from code to summit" />
-<meta property="og:description" content="Student developer, cybersecurity enthusiast and hybrid athlete from Prague. A scroll-run through a painted valley: projects, books and how to say hi." />
-<meta property="og:image" content="https://ondrej.pavlis.net/assets/meta/og-2.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Ondřej Pavlis over a painted mountain valley with a trail and a stream: student, developer, security, hybrid athlete" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" type="image/svg+xml" href="assets/meta/favicon.svg?v=2" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/meta/favicon-32.png?v=2" />
-<link rel="apple-touch-icon" href="assets/meta/apple-touch-icon.png?v=2" />
-<script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "Person", "name": "Ondřej Pavlis", "url": "https://ondrej.pavlis.net/",
-  "jobTitle": "Student developer", "sameAs": ["https://github.com/OPavlis10", "https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442"] }
-</script>
-<meta name="theme-color" content="#16141c" />
-<meta name="twitter:image" content="https://ondrej.pavlis.net/assets/meta/og-2.jpg" />
-<link rel="preload" href="assets/fonts/Fraunces-normal-latin-0b8cfc.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="assets/fonts/InstrumentSans-normal-latin-11aa49.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="assets/valley/valley-m.glb" as="fetch" crossorigin />
-<link rel="preload" href="assets/valley/trees-q.bin" as="fetch" crossorigin />
-
-<link rel="stylesheet" href="styles.css?v=80" />
-<script type="importmap">
-{ "imports": {
-  "three": "./vendor/three-0.169.0/three.module.min.js",
-  "three/addons/": "./vendor/three-0.169.0/addons/"
-} }
-</script>
-<!-- after the import map, so no module starts loading before it is known -->
-<link rel="modulepreload" href="vendor/three-0.169.0/three.module.min.js" />
-<link rel="modulepreload" href="trail.js?v=90" />
-<link rel="modulepreload" href="vendor/three-0.169.0/addons/loaders/GLTFLoader.js" />
-<link rel="modulepreload" href="vendor/three-0.169.0/addons/utils/BufferGeometryUtils.js" />
-<link rel="modulepreload" href="vendor/three-0.169.0/addons/libs/meshopt_decoder.module.js" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondřej Pavlis · developer & security student</title>
+<meta name="description" content="Ondřej Pavlis, a student at SSPŠ Smíchov in Prague who builds Mac apps, security tools and websites, and trains as a hybrid athlete.">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://ondrej.pavlis.net/">
+<link rel="alternate" hreflang="en" href="https://ondrej.pavlis.net/">
+<link rel="alternate" hreflang="cs" href="https://ondrej.pavlis.net/cs/">
+<link rel="alternate" hreflang="x-default" href="https://ondrej.pavlis.net/">
+<link rel="icon" href="assets/meta/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/meta/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ondrej.pavlis.net/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:site_name" content="Ondřej Pavlis">
+<meta property="og:title" content="Ondřej Pavlis · developer & security student">
+<meta property="og:description" content="Mac apps, security tools and websites, built small and shipped end to end.">
+<meta property="og:image" content="https://ondrej.pavlis.net/assets/meta/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OP logo and the name Ondřej Pavlis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ondřej Pavlis","url":"https://ondrej.pavlis.net/","image":"https://ondrej.pavlis.net/assets/meta/og-v2.png","jobTitle":"Student developer","affiliation":{"@type":"HighSchool","name":"SSPŠ Smíchov"},"address":{"@type":"PostalAddress","addressLocality":"Černošice","addressCountry":"CZ"},"knowsLanguage":["cs","en"],"sameAs":["https://github.com/OPavlis10","https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442"]}</script>
+<link rel="preload" href="assets/fonts/InstrumentSans-normal-latin-11aa49.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/photos/12-laptop.webp" as="image" imagesrcset="assets/photos/12-laptop-900.webp 900w, assets/photos/12-laptop.webp 1600w" imagesizes="100vw">
+<script>(function(){var d=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window,t;if(m){d.classList.add('hm-motion');try{if(!sessionStorage.getItem('op-intro'))d.classList.add('hm-intro')}catch(e){}}try{t=localStorage.getItem('op-theme')}catch(e){}if(!t||t=='auto'){var n=new Date,r=Math.PI/180,D=(n-Date.UTC(n.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(D-81)/364,q=23.44*Math.sin(2*Math.PI*(284+D)/365)*r,L=50.08*r,H=(n.getUTCHours()+n.getUTCMinutes()/60+14.42/15+(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60-12)*15*r,a=Math.asin(Math.sin(L)*Math.sin(q)+Math.cos(L)*Math.cos(q)*Math.cos(H))/r;t=a>6?'day':a>-6?'dusk':'night'}d.dataset.tod=t})()</script>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="site.css?v=19">
+<script type="module" src="site.js?v=9"></script>
 </head>
 <body>
-<noscript><p style="position:relative;z-index:99;padding:24px;font:16px/1.5 system-ui;background:#f7f0e6">Ondřej Pavlis — student developer and cybersecurity enthusiast from Prague. This site is a scroll-run through a painted 3D valley and needs JavaScript. Say hi: <a href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a> · <a href="https://github.com/OPavlis10">GitHub</a> · <a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442">LinkedIn</a></p></noscript>
+<div class="intro" aria-hidden="true"><div class="intro-h a"></div><div class="intro-h b"></div><i class="intro-cut"></i></div>
+<a class="skip" href="#work">Skip to work</a>
 
-<!-- OPENING: the trail profile draws itself while the valley loads, then the curtain lifts
-     above a sea of cloud and the camera dives down to the trailhead -->
-<div id="opening" aria-hidden="true">
-  <div class="op-inner">
-    <p class="op-label">Ondřej Pavlis <span>·</span> trail no. 01</p>
-    <svg class="op-profile" viewBox="0 0 600 120" preserveAspectRatio="none"><path id="opPath" d="" /></svg>
-    <div class="op-row"><span>Trailhead</span><span class="op-count" id="opCount">0</span><span>Summit</span></div>
-  </div>
-</div>
-
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="paper" aria-hidden="true"></div>
-
-<header class="top">
-  <a class="mark" href="#start" aria-label="OP, back to start">OP</a>
-  <nav aria-label="Trail stops">
-    <a href="#start">Start</a>
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="Ondřej Pavlis, back to top"><svg class="op-mark" aria-hidden="true" focusable="false" viewBox="18 -742 1312 764" role="img" aria-label="Ondřej Pavlis" fill="currentColor"><defs><mask id="lhg" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z" fill="#000" stroke="#000" stroke-width="80" stroke-linejoin="round"/></mask><mask id="lha" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><g fill="#fff"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></mask><clipPath id="lhu"><polygon points="-1947,1035 3351,-1782 1949,-4417 -3348,-1600"/></clipPath><clipPath id="lhl"><polygon points="-1933,1062 3365,-1755 4766,880 -531,3697"/></clipPath><filter id="lhf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25"/></filter></defs><g clip-path="url(#lhl)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g><g mask="url(#lha)"><g transform="translate(21.1 39.7)" filter="url(#lhf)" opacity=".6"><g clip-path="url(#lhu)" fill="#000"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></g></g><g clip-path="url(#lhu)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></svg><span>Ondřej Pavlis</span></a>
+  <nav class="nav" id="nav" aria-label="Sections">
     <a href="#about">About</a>
-    <a href="#ridge" data-also="work life">Work</a>
-    <a href="#books">Books</a>
-    <a href="#nature" data-also="food">Photos</a>
-    <a href="#contact" data-also="summit">Contact</a>
+    <a href="#work">Work</a>
+    <a href="#lately">Lately</a>
+    <a href="#training">Training</a>
+    <a href="#life">Off screen</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <a class="hire" href="#contact">Say hi</a>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="sr">Menu</span><i></i><i></i></button>
+  <p class="clock" role="group" aria-label="Local time in Prague"><span class="dot" aria-hidden="true"></span>Prague <time id="clock">--:--</time></p>
+  <button type="button" class="term-btn" id="term-btn" aria-haspopup="dialog" aria-controls="term" title="Terminal (press /)"><span aria-hidden="true">&gt;_</span><span class="sr">Open the terminal</span></button>
+  <p class="lang" role="group" aria-label="Language"><span aria-current="page">EN</span><a href="cs/" hreflang="cs" lang="cs" title="Česky">CZ</a></p>
+  <a class="hdr-cta" href="mailto:ondrej@pavlis.net">Say hi</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menu</span></button>
 </header>
-<nav class="mobile-menu" id="mobileMenu" aria-label="Menu" hidden>
-  <a href="#start"><small>01</small>Start</a>
-  <a href="#about"><small>02</small>About</a>
-  <a href="#ridge"><small>03</small>Work</a>
-  <a href="#books"><small>04</small>Books</a>
-  <a href="#nature"><small>05</small>Photos</a>
-  <a href="#contact"><small>06</small>Contact</a>
-</nav>
 
-<div class="hud" aria-hidden="true">
-  <span class="hud-km"><b id="km">0.0</b> km</span>
-  <svg class="hud-profile" viewBox="0 0 200 40" preserveAspectRatio="none">
-    <path id="profileLine" d="" />
-    <circle id="profileDot" r="3.2" cx="0" cy="38" />
-  </svg>
-  <span class="hud-up">↑ <b id="up">1050</b> m</span>
-</div>
-
-<main id="track">
-  <section id="start" class="stop stop-start">
-    <div class="hero">
-      <p class="eyebrow light">Černošice → Prague · trailhead</p>
-      <h1 class="name"><span class="sr">Ondřej Pavlis</span><canvas id="nameCanvas" aria-hidden="true"></canvas></h1>
-      <p class="roles">I am a <span class="role" id="role">developer</span></p>
-      <p class="scroll-hint"><span>Scroll to start the run</span></p>
-    </div>
-  </section>
-
-  <section id="about" class="stop stop-about" aria-labelledby="aboutTitle">
-    <div class="about-sticky">
-      <div class="about-head">
-        <p class="eyebrow light"><span class="kmv" data-at="about" data-f="0.1">km 2.1</span> · the valley</p>
-        <h2 id="aboutTitle" class="reveal-lines about-big">
-          <span>Build small.</span>
-          <span>Break things</span>
-          <span><em>on purpose.</em></span>
-          <span>Keep notes.</span>
-        </h2>
-      </div>
-      <div class="about-band">
-        <p class="lede reveal-fade" data-k="01 · who">I'm a student at SSPŠ in Smíchov, Prague, a developer and a cybersecurity enthusiast from Černošice, just outside the city. Mornings start with the train in; whatever I pick up in class usually ends up as a small project.</p>
-        <p class="lede reveal-fade" data-k="02 · most days">Most days I'm in the terminal or reading about ethical hacking. The rest of the time I train as a hybrid athlete: running on the trails and lifting in the gym, thinking about the same problems.</p>
-        <dl class="about-facts reveal-fade" data-k="03 · facts">
-          <div><dt>Based</dt><dd>Černošice → Prague</dd></div>
-          <div><dt>School</dt><dd>SSPŠ Smíchov</dd></div>
-          <div><dt>Training</dt><dd>Hybrid · run + lift</dd></div>
-          <div><dt>Certificates</dt><dd>HackDays · TechDays</dd></div>
-          <div><dt>Learning</dt><dd>Networking + offensive security</dd></div>
-          <div><dt>Tools</dt><dd>Python · TypeScript · Swift · Linux</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- STAY UP: the menu bar panel, taken apart into its layers as you scroll -->
-  <section id="ridge" class="stop stop-stayup" aria-labelledby="suTitle">
-    <div class="su-sticky">
-      <div class="card su-copy">
-        <p class="eyebrow"><span class="kmv" data-at="ridge" data-f="0.05">km 3.2</span> · the ridge · project 01</p>
-        <h2 id="suTitle" class="su-title"><img src="assets/stayup/icon.webp" alt="" width="56" height="56" decoding="async" /> Stay Up</h2>
-        <p class="lede">A native macOS menu bar app that keeps a Mac awake while long jobs run, and lets it sleep the moment the AI is done.</p>
-        <ol class="su-list">
-          <li><button type="button" data-n="1">Menu bar</button></li><li><button type="button" data-n="2">System</button></li><li><button type="button" data-n="3">Sleep switches</button></li><li><button type="button" data-n="4">AI watch</button></li><li><button type="button" data-n="5">Power</button></li><li><button type="button" data-n="6">Root helper</button></li>
-        </ol>
-        <p class="su-hint"><span aria-hidden="true">↗</span> Open a layer to see that part of the real app</p>
-        <p class="su-tags"><span>Swift 6</span><span>SwiftUI</span><span>XPC</span><span>macOS 26</span></p>
-        <a class="su-link" href="https://github.com/OPavlis10/StayUp" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-      </div>
-
-      <div class="su-stage">
-        <div class="su-stack" id="suStack" aria-hidden="true">
-          <div class="su-layer su-helper" data-n="6">
-            <div class="chip"><span class="chip-dot"></span>StayUpHelper</div>
-            <p class="mono">root · SMAppService · XPC</p>
-            <p class="mono dim">restores the values it found</p>
-            <i class="anchor"></i>
-          </div>
-          <div class="su-layer su-power" data-n="5">
-            <p class="ttl">Who's eating energy</p>
-            <div class="row"><span>Blender</span><b>9.8 W</b></div>
-            <div class="row"><span>Claude</span><b>2.1 W</b></div>
-            <div class="row"><span>Safari</span><b>1.4 W</b></div>
-            <div class="row dim"><span>node</span><b>0.6 W</b></div>
-            <i class="anchor"></i>
-          </div>
-          <div class="su-layer su-ai" data-n="4">
-            <div class="toggle on"><span>Awake only while AI works</span><em></em></div>
-            <p class="mono"><span class="pulse"></span>working · Claude, Blender</p>
-            <p class="mono dim">idle 0 / 20 min</p>
-            <i class="anchor"></i>
-          </div>
-          <div class="su-layer su-sleep" data-n="3">
-            <div class="toggle on"><span>A · Keep awake</span><em></em></div>
-            <div class="toggle"><span>B · Even with the lid closed</span><em></em></div>
-            <p class="mono dim">until off · low power when on battery</p>
-            <i class="anchor"></i>
-          </div>
-          <div class="su-layer su-sys" data-n="2">
-            <div class="bar"><span>CPU</span><i style="--v:.34"></i></div>
-            <div class="bar"><span>Memory</span><i style="--v:.62"></i></div>
-            <div class="bar"><span>GPU</span><i style="--v:.18"></i></div>
-            <div class="bar"><span>Disk</span><i style="--v:.47"></i></div>
-            <div class="bar"><span>Network</span><i style="--v:.26"></i></div>
-            <i class="anchor"></i>
-          </div>
-          <div class="su-layer su-menubar" data-n="1">
-            <img width="192" height="192" src="assets/stayup/icon.webp" alt="" decoding="async" /><span class="mono">12 %</span><span class="sp"></span><span class="mono dim">Wed 9:41</span>
-            <i class="anchor"></i>
-          </div>
-        </div>
-        <svg class="su-lines" id="suLines" aria-hidden="true"></svg>
-        <div class="su-labels" id="suLabels">
-          <button type="button" data-n="1"><b>01 Menu bar</b> icon or live CPU, redrawn rarely so the app itself stays under 1 % CPU</button>
-          <button type="button" data-n="2"><b>02 System</b> CPU, memory, GPU, disk and network at a glance</button>
-          <button type="button" data-n="3"><b>03 Sleep switches</b> A holds a power assertion; B keeps the Mac running with the lid closed</button>
-          <button type="button" data-n="4"><b>04 AI watch</b> awake only while AI works, counting every process it spawns</button>
-          <button type="button" data-n="5"><b>05 Power</b> estimated watts and the processes eating the battery</button>
-          <button type="button" data-n="6"><b>06 Root helper</b> a small daemon over XPC that puts your settings back afterwards</button>
+<main id="top">
+  <!-- hero -->
+  <section class="hero" id="hero">
+    <div class="hero-in">
+      <div class="hero-media"><img src="assets/photos/12-laptop.webp" srcset="assets/photos/12-laptop-900.webp 900w, assets/photos/12-laptop.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high"></div>
+      <div class="hero-grad" aria-hidden="true"></div>
+      <div class="hm-dim" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <p class="hero-kicker rv">Developer · Security student · Hybrid athlete</p>
+        <h1 class="lines"><span class="line"><span>Ondřej</span></span><span class="line"><span>Pavlis<em>.</em></span></span></h1>
+        <div class="hero-foot">
+          <p class="hero-lede rv">I build Mac apps, security tools and websites at SSPŠ&nbsp;Smíchov in Prague, and ship them end to end.</p>
+          <dl class="hero-meta rv">
+            <div><dt>Based</dt><dd>Černošice, CZ</dd></div>
+            <div><dt>Now</dt><dd>autaci &amp; Stay Up</dd></div>
+            <div><dt>Scroll</dt><dd>Selected work ↓</dd></div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MORE PROJECTS: a horizontal run past the few that matter; each window turns to face you as it passes -->
-  <section id="work" class="stop stop-work" aria-labelledby="workTitle">
-    <div class="pj-sticky">
-      <div class="pj-track" id="pjTrack">
-        <div class="pj-intro">
-          <p class="eyebrow light"><span class="kmv" data-at="work" data-f="0">km 3.9</span> · the switchbacks</p>
-          <h2 id="workTitle" class="pj-big flex-type" data-text="Things I built">Things I built</h2>
-          <p class="pj-hint">04 projects <span aria-hidden="true">→</span> keep scrolling</p>
-        </div>
+  <!-- about -->
+  <section class="sec paper hm-over" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(01)</span>
+        <h2 id="about-h" class="sec-t rv">About</h2>
+        <p class="sec-note rv">Build small. Break things on purpose. Keep notes.</p>
+      </header>
 
-        <article class="pj" aria-labelledby="pj1">
-          <div class="pj-copy">
-            <p class="pj-n">02</p>
-            <h3 id="pj1" class="pj-t flex-type" data-text="Dayform">Dayform</h3>
-            <p class="pj-d">Training dashboard for endurance sport. Fitness, fatigue and form from Apple Watch data, plus HRV and sleep, so you know whether today is a hard day or an easy one.</p>
-            <p class="pj-g">TypeScript · Next.js · invite only</p>
-            <a class="pj-a" href="https://dayform-roan.vercel.app" target="_blank" rel="noopener noreferrer">Open the app ↗</a>
-          </div>
-          <div class="pj-vis"><div class="win win-dark">
-            <div class="win-bar"><i></i><i></i><i></i><span>dayform</span></div>
-            <div class="win-body df">
-              <div class="df-head"><span>Form</span><span class="df-tag">illustration</span></div>
-              <svg class="df-chart" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true">
-                <path class="df-grid" d="M0 65H600M0 130H600M0 195H600" />
-                <path class="df-fit" d="M0 190 C80 180 140 150 210 140 S330 110 400 100 S520 80 600 72" />
-                <path class="df-fat" d="M0 200 C40 120 80 210 120 150 S190 60 240 120 S300 190 350 90 S430 40 470 130 S540 170 600 110" />
-                <path class="df-form" d="M0 160 C60 200 100 120 150 170 S230 210 280 150 S360 90 400 160 S480 200 530 120 S580 90 600 100" />
-              </svg>
-              <div class="df-legend"><span class="l-fit">fitness</span><span class="l-fat">fatigue</span><span class="l-form">form</span></div>
-              <div class="df-tiles"><div><b>HRV</b><i style="--v:.62"></i></div><div><b>Sleep</b><i style="--v:.78"></i></div><div><b>Load</b><i style="--v:.45"></i></div></div>
+      <p class="statement" id="statement">I'm a student from Černošice who builds small tools, breaks things on purpose to see how they work, and keeps notes on all of it.</p>
+
+      <div class="about-grid">
+        <div>
+          <div class="m-row rv">
+            <p class="m-label">What I do</p>
+            <div class="m-text">
+              <p>Mornings start with the train into Prague. Whatever I pick up in class usually ends up as a small project: a Mac app, a security tool or a website.</p>
+              <p>Most days I'm in the terminal or reading about ethical hacking. I build with AI coding tools, and I review, test and ship the result myself. The rest of the time I run trails and lift.</p>
             </div>
-          </div></div>
-        </article>
-
-        <article class="pj" aria-labelledby="pj2">
-          <div class="pj-copy">
-            <p class="pj-n">03</p>
-            <h3 id="pj2" class="pj-t flex-type" data-text="phishalyzer">phishalyzer</h3>
-            <p class="pj-d">Offline phishing e-mail analyzer. Give it one .eml file and it returns a verdict (clean, suspicious, malicious) with the evidence for every finding. It never touches the network.</p>
-            <p class="pj-g">Python · CLI · offline</p>
-            <a class="pj-a" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener noreferrer">See the code ↗</a>
           </div>
-          <div class="pj-vis"><div class="win win-term">
-            <div class="win-bar"><i></i><i></i><i></i><span>zsh · example run</span></div>
-            <pre class="win-body term" aria-hidden="true"><span class="c-p">$</span> phishalyzer suspicious.eml
-<span class="c-d">parsing headers, links, attachments…</span>
-
-<span class="c-h">SENDER</span>
-  <span class="c-w">high</span>    From ≠ Return-Path domain
-<span class="c-h">LINKS</span>
-  <span class="c-w">high</span>    link text ≠ real target
-          hxxp://login-micros0ft[.]com
-  <span class="c-m">medium</span>  URL shortener
-<span class="c-h">ATTACHMENTS</span>
-  <span class="c-m">medium</span>  double extension: invoice.pdf.exe
-
-<span class="c-v">VERDICT  malicious</span>  <span class="c-d">(2 × high)</span>
-<span class="c-p">$</span> <span class="cursor"></span></pre>
-          </div></div>
-        </article>
-
-        <article class="pj" aria-labelledby="pj3">
-          <div class="pj-copy">
-            <p class="pj-n">04</p>
-            <h3 id="pj3" class="pj-t flex-type" data-text="Attack Surface Mapper">Attack Surface Mapper</h3>
-            <p class="pj-d">Passive recon from public sources: certificate logs, DNS and the Wayback Machine. Finds a domain's subdomains, rates their risk and draws them as an interactive network graph.</p>
-            <p class="pj-g">Python · D3.js · passive only</p>
-            <a class="pj-a" href="https://opavlis10.github.io/SUBDOMAIN-AND-ATTACK-MAPPER/subdomain-mapper/sample/report.html" target="_blank" rel="noopener noreferrer">Open the sample map ↗</a>
+          <p class="m-label vals-label rv">Principles</p>
+          <div class="vals corners rv">
+            <article class="val"><span class="code">P-01</span><h3>Build small</h3><p>One problem, one tool. A Mac app for sleep, a scanner for ports, a page for questions.</p></article>
+            <article class="val"><span class="code">P-02</span><h3>Break things on purpose</h3><p>Ethical hacking, CTF labs and pentest cheatsheets: learning how attacks work.</p></article>
+            <article class="val"><span class="code">P-03</span><h3>Keep notes</h3><p>I write things down so I can find them again, and build tools that do it for me.</p></article>
+            <article class="val"><span class="code">P-04</span><h3>Ship it myself</h3><p>AI writes a lot of the code. I review it, test it and put my name on the result.</p></article>
+            <article class="val"><span class="code">P-05</span><h3>Local first</h3><p>The phishing analyzer never touches the network, lectures are transcribed on the Mac.</p></article>
+            <article class="val"><span class="code">P-06</span><h3>Train hybrid</h3><p>Running on the trails and lifting in the gym, thinking about the same problems.</p></article>
           </div>
-          <div class="pj-vis"><div class="win win-dark">
-            <div class="win-bar"><i></i><i></i><i></i><span>report.html · example.com</span></div>
-            <img width="1600" height="1000" class="win-img" src="assets/projects/asm.webp" srcset="assets/projects/asm-md.webp 1000w, assets/projects/asm.webp 1600w" sizes="(max-width: 760px) 90vw, 50vw" alt="Attack surface map of example.com: subdomains around the target, coloured by risk" loading="lazy" decoding="async" />
-          </div></div>
-        </article>
-
-        <article class="pj" aria-labelledby="pj4">
-          <div class="pj-copy">
-            <p class="pj-n">05</p>
-            <h3 id="pj4" class="pj-t flex-type" data-text="LectureNotes">LectureNotes</h3>
-            <p class="pj-d">Native macOS app. Drop in a lecture recording; it is transcribed on the Mac with WhisperKit, then Claude turns it into notes: summary, timestamps, glossary and exam questions, saved as Markdown.</p>
-            <p class="pj-g">Swift · SwiftUI · WhisperKit</p>
-            <a class="pj-a" href="https://github.com/OPavlis10/LectureNotes" target="_blank" rel="noopener noreferrer">See the code ↗</a>
-          </div>
-          <div class="pj-vis"><div class="win win-light">
-            <div class="win-bar"><i></i><i></i><i></i><span>LectureNotes</span></div>
-            <div class="win-body ln">
-              <aside class="ln-side">
-                <p class="ln-file">networks-03.m4a</p>
-                <ol class="ln-steps"><li class="ok">Transcribe on the Mac</li><li class="ok">Split into parts</li><li class="ok">Write the notes</li><li class="now">Save to Obsidian</li></ol>
-              </aside>
-              <div class="ln-doc">
-                <p class="ln-h1">Networks · lecture 3</p>
-                <p class="ln-h2">Summary</p>
-                <p class="ln-l w9"></p><p class="ln-l w7"></p>
-                <p class="ln-h2">Notes</p>
-                <p class="ln-l w8"><span>04:12</span></p><p class="ln-l w6"><span>11:40</span></p><p class="ln-l w9"><span>23:05</span></p>
-                <p class="ln-h2">Exam questions</p>
-                <p class="ln-l w7"></p><p class="ln-l w5"></p>
-              </div>
-            </div>
-          </div></div>
-        </article>
-
-        <div class="pj-end">
-          <a class="pj-more" href="https://github.com/OPavlis10" target="_blank" rel="noopener noreferrer"><span class="flex-type" data-text="Everything else">Everything else</span><small>on GitHub ↗</small></a>
         </div>
+
+        <aside class="facts rv" aria-label="Fact sheet">
+          <p class="m-label">Fact sheet</p>
+          <dl class="rows">
+            <div><dt>Based</dt><dd>Černošice, just outside Prague</dd></div>
+            <div><dt>School</dt><dd>SSPŠ Smíchov, Prague</dd></div>
+            <div><dt>Learning</dt><dd><ul><li>Networking and offensive security</li><li>Native macOS in Swift and SwiftUI</li><li>Tests, and shipping small tools end to end</li></ul></dd></div>
+            <div><dt>Certificates</dt><dd>HackDays · TechDays</dd></div>
+            <div><dt>Speaks</dt><dd>Czech · English</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn tint" href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a>
+            <a class="btn" href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">→</i></a>
+          </div>
+        </aside>
       </div>
-      <div class="pj-bar" aria-hidden="true"><i id="pjBar"></i></div>
+
+      <ul class="stats" aria-label="In numbers">
+        <li class="rv tint"><b data-count="19">19</b><span>projects built and shipped</span></li>
+        <li class="rv"><b data-count="14">14</b><span>short animated videos made</span></li>
+        <li class="rv"><b data-count="3">3</b><span>friends founding autaci</span></li>
+        <li class="rv"><b data-count="2">2</b><span>certificates: HackDays, TechDays</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- OFF THE SCREEN: two photo chapters; each arrives, holds still for a moment, then leaves -->
-  <section id="life" class="stop stop-life" aria-label="Photos: training and everyday life">
-    <div class="life-sticky">
-      <div class="life-group" data-g="0">
-        <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.05">km 2.6</span> · off the screen</p><h3 class="life-title">Training</h3></div>
-        <figure class="lp" data-slot="0"><img width="900" height="1600" src="assets/photos/9-friends-gym.webp" srcset="assets/photos/9-friends-gym-sm.webp 480w, assets/photos/9-friends-gym.webp 900w" sizes="(max-width: 760px) 45vw, 18vw" alt="Training with a friend in the gym" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="1"><img width="900" height="1600" src="assets/photos/10-mirror.webp" srcset="assets/photos/10-mirror-sm.webp 480w, assets/photos/10-mirror.webp 900w" sizes="(max-width: 760px) 49vw, 18vw" alt="Mirror selfie after a session" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp wide" data-slot="2"><img width="1600" height="900" src="assets/photos/11-back.webp" srcset="assets/photos/11-back-sm.webp 480w, assets/photos/11-back-md.webp 800w, assets/photos/11-back.webp 1600w" sizes="(max-width: 760px) 73vw, 29vw" alt="Back day, mirror shot" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p6.webp" srcset="assets/photos/p6-sm.webp 480w, assets/photos/p6.webp 788w" sizes="(max-width: 760px) 39vw, 18vw" alt="Dumbbell curls" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="4"><img width="788" height="1400" src="assets/photos/p3.webp" srcset="assets/photos/p3-sm.webp 480w, assets/photos/p3.webp 788w" sizes="(max-width: 760px) 29vw, 13vw" alt="Dumbbell rack in the gym" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-      </div>
-      <div class="life-group" data-g="1">
-        <div class="life-head"><p class="eyebrow light"><span class="kmv" data-at="life" data-f="0.55">km 2.9</span> · off the screen</p><h3 class="life-title">Days</h3></div>
-        <figure class="lp wide" data-slot="0"><img width="1600" height="900" src="assets/photos/12-laptop.webp" srcset="assets/photos/12-laptop-sm.webp 480w, assets/photos/12-laptop-md.webp 800w, assets/photos/12-laptop.webp 1600w" sizes="(max-width: 760px) 88vw, 33vw" alt="Working on a laptop between trains" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="1"><img width="788" height="1400" src="assets/photos/p4.webp" srcset="assets/photos/p4-sm.webp 480w, assets/photos/p4.webp 788w" sizes="(max-width: 760px) 48vw, 18vw" alt="A talk at the Start it @UNI validation camp" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="2"><img width="788" height="1400" src="assets/photos/13-walk-laptop.webp" srcset="assets/photos/13-walk-laptop-sm.webp 480w, assets/photos/13-walk-laptop.webp 788w" sizes="(max-width: 760px) 40vw, 15vw" alt="Walking across Prague with a laptop" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-        <figure class="lp" data-slot="3"><img width="788" height="1400" src="assets/photos/p5.webp" srcset="assets/photos/p5-sm.webp 480w, assets/photos/p5.webp 788w" sizes="(max-width: 760px) 38vw, 16vw" alt="A red sculpture between office buildings in Prague" loading="lazy" fetchpriority="low" decoding="async" /></figure>
-      </div>
+  <!-- work -->
+  <section class="sec dark work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(02)</span>
+        <h2 id="work-h" class="sec-t spl">Selected work.</h2>
+        <p class="sec-note rv">Five projects I'd show first. The rest lives on <a href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub</a>.</p>
+      </header>
+
+      <ol class="cases">
+        <li class="case rv">
+          <a class="case-media" href="https://github.com/OPavlis10/StayUp" target="_blank" rel="noopener" aria-label="Stay Up on GitHub">
+            <img width="1600" height="1100" decoding="async" src="assets/projects/stayup.webp" srcset="assets/projects/stayup-900.webp 900w, assets/projects/stayup.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Stay Up panels: system overview, sleep switches, AI watch and power use" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">01 <span>macOS app · open source</span></p>
+            <h3>Stay Up</h3>
+            <p class="case-d">A menu bar app that keeps a Mac awake while long jobs run, and lets it sleep the moment the AI is done. I built it for myself, to run AI on the Mac as efficiently as possible on battery.</p>
+            <ul class="case-pts">
+              <li>System overview: CPU, memory, GPU, disk, network</li>
+              <li>Stays awake even with the lid closed, via a root helper</li>
+              <li>Power use per process, in watts</li>
+            </ul>
+            <p class="chips"><span>Swift 6</span><span>SwiftUI</span><span>XPC</span><span>MIT</span></p>
+            <div class="case-links">
+              <a class="lnk" href="https://github.com/OPavlis10/StayUp" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a>
+              <button type="button" class="lnk" data-shots="stayup">6 screens <i aria-hidden="true">↗</i></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="case rv">
+          <a class="case-media" href="https://autaci.vercel.app" target="_blank" rel="noopener" aria-label="autaci website">
+            <img width="1600" height="1100" decoding="async" src="assets/projects/autaci.webp" srcset="assets/projects/autaci-900.webp 900w, assets/projects/autaci.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="The autaci website on desktop and phone" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">02 <span>Startup · with Radek Šmíd &amp; Karel Košař</span></p>
+            <h3>autaci</h3>
+            <p class="case-d">A small web studio for local businesses: websites, monthly care, and AI assistants for the web and the phone. Every offer starts with a free check, “Can they find you?”, of how customers see the business on Google, Maps, Firmy.cz and in AI answers.</p>
+            <p class="chips"><span>Vite</span><span>anime.js</span><span>Vercel</span></p>
+            <div class="case-links"><a class="lnk" href="https://autaci.vercel.app" target="_blank" rel="noopener">autaci.vercel.app <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+
+
+        <li class="case rv">
+          <a class="case-media" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener" aria-label="phishalyzer on GitHub">
+            <img width="1600" height="1100" decoding="async" src="assets/projects/phishalyzer.webp" srcset="assets/projects/phishalyzer-900.webp 900w, assets/projects/phishalyzer.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="A suspicious e-mail and phishalyzer’s verdict for it in the terminal" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">03 <span>Security · CLI</span></p>
+            <h3>phishalyzer</h3>
+            <p class="case-d">One .eml file in, a verdict out: clean, suspicious or malicious, with the evidence for every finding. It works fully offline and never touches the network, and every link in the report is defanged.</p>
+            <p class="chips"><span>Python</span><span>CLI</span><span>Offline</span></p>
+            <div class="case-links"><a class="lnk" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+
+        <li class="case rv">
+          <a class="case-media" href="https://opavlis10.github.io/SUBDOMAIN-AND-ATTACK-MAPPER/subdomain-mapper/sample/report.html" target="_blank" rel="noopener" aria-label="Attack Surface Mapper sample report">
+            <img width="1600" height="1100" decoding="async" src="assets/projects/asm.webp" srcset="assets/projects/asm-900.webp 900w, assets/projects/asm.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Attack Surface Mapper sample report with the risk graph" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">04 <span>Security · passive recon</span></p>
+            <h3>Attack Surface Mapper</h3>
+            <p class="case-d">Passive recon from public sources only: certificate logs, DNS and the Wayback Machine. It finds subdomains, scores their risk and draws them as an interactive map.</p>
+            <p class="chips"><span>Python</span><span>D3.js</span><span>Passive</span></p>
+            <div class="case-links"><a class="lnk" href="https://opavlis10.github.io/SUBDOMAIN-AND-ATTACK-MAPPER/subdomain-mapper/sample/report.html" target="_blank" rel="noopener">Sample report <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+
+        <li class="case rv">
+          <a class="case-media" href="https://github.com/OPavlis10/LectureNotes" target="_blank" rel="noopener" aria-label="LectureNotes on GitHub">
+            <img width="1600" height="1100" decoding="async" src="assets/projects/lecturenotes.webp" srcset="assets/projects/lecturenotes-900.webp 900w, assets/projects/lecturenotes.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="LectureNotes: a transcribed lecture turned into Markdown notes" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">05 <span>macOS app</span></p>
+            <h3>LectureNotes</h3>
+            <p class="case-d">Record a lecture, and the Mac transcribes it on the device. Claude then turns it into notes: a summary, timestamps, key terms and exam questions, saved as Markdown for Obsidian.</p>
+            <p class="chips"><span>Swift</span><span>SwiftUI</span><span>WhisperKit</span><span>Claude API</span></p>
+            <div class="case-links"><a class="lnk" href="https://github.com/OPavlis10/LectureNotes" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+      </ol>
+
+      <a class="more rv" href="https://github.com/OPavlis10" target="_blank" rel="noopener"><span>More projects on GitHub</span><i aria-hidden="true">→</i></a>
     </div>
   </section>
 
-  <!-- BOOKS: the hut on the way up; one real 3D book at a time, like discs flowing past -->
-  <section id="books" class="stop stop-books" aria-labelledby="booksTitle">
-    <div class="books-sticky">
-      <div class="books-paper" aria-hidden="true"></div>
-      <canvas id="booksCanvas" aria-hidden="true"></canvas>
-      <div class="books-head">
-        <p class="eyebrow"><span class="kmv" data-at="books" data-f="0">km 4.4</span> · the hut · reading</p>
-        <h2 id="booksTitle" class="books-title">Books that keep me going</h2>
-      </div>
-      <div class="books-info" aria-hidden="true">
-        <p class="bi-n"><span id="biN">01</span> <span class="bi-of">/ 05</span></p>
-        <p class="bi-t" id="biT">The Diary of a CEO</p>
-        <p class="bi-a" id="biA">Steven Bartlett</p>
-      </div>
-      <button class="bi-open" id="biOpen" type="button" aria-pressed="false"><span class="bi-dot" aria-hidden="true"></span><span id="biOpenT">Open the book</span></button>
-      <ol class="sr">
-        <li>The Diary of a CEO, Steven Bartlett: “Fill your buckets in order: knowledge, skills, network, resources, reputation.”</li>
-        <li>The Psychology of Money, Morgan Housel: “Time is the most powerful force in investing.”</li>
-        <li>Atomic Habits, James Clear: “Every action is a vote for the person you want to become.”</li>
-        <li>Can't Hurt Me, David Goggins: “Be uncommon amongst uncommon people.”</li>
-        <li>Never Finished, David Goggins: “Your mind is the strongest weapon you own.”</li>
+  <!-- lately -->
+  <section class="sec paper" id="lately" aria-labelledby="lately-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(03)</span>
+        <h2 id="lately-h" class="sec-t spl">Lately.</h2>
+        <p class="sec-note rv">What I've been up to, newest first.</p>
+      </header>
+      <ol class="log">
+        <li class="rv"><time>Dec 2026</time><div><h3>CO-Hackathon 2026: Kyberbezpečnost</h3><p>Three days at TechTower Plzeň, building a project about online safety with a team. My part: scripts, acting, marketing and the pitch.</p></div><span class="tag">Event</span></li>
+        <li class="rv"><time>Dec 2026</time><div><h3>autaci starts talking to local businesses</h3><p>A free “Can they find you?” check first, then a website, care and AI assistants for the ones that want them.</p></div><span class="tag">Startup</span></li>
+        <li class="rv"><time>Nov 2026</time><div><h3>14 short animated videos</h3><p>An English channel of short explainers: black scene, glowing white figures, one big idea explained and then turned around.</p></div><span class="tag">Video</span></li>
+        <li class="rv"><time>2026</time><div><h3>Stay Up goes open source</h3><p>My menu bar app is public on GitHub under the MIT licence.</p></div><span class="tag">Release</span></li>
+        <li class="rv"><time>Earlier</time><div><h3>Start it @UNI validation camp</h3><p>A camp for validating startup ideas, with talks on how to test an idea before building it.</p></div><span class="tag">Event</span></li>
       </ol>
     </div>
   </section>
 
-  <!-- OUTSIDE: photos I took, scattered and drifting at different depths -->
-  <section id="nature" class="stop stop-nature" aria-labelledby="natureTitle">
-    <div class="nature-sticky">
-      <div class="nature-field">
-        <figure class="np" data-i="0"><img width="788" height="1400" src="assets/gallery/nature-1.webp" srcset="assets/gallery/nature-1-sm.webp 480w, assets/gallery/nature-1.webp 788w" sizes="(max-width: 760px) 32vw, 15vw" alt="A field at dusk" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>A field at dusk</figcaption></figure>
-        <figure class="np" data-i="1"><img width="1800" height="1013" src="assets/gallery/nature-2.webp" srcset="assets/gallery/nature-2-sm.webp 480w, assets/gallery/nature-2.webp 1800w" sizes="(max-width: 760px) 59vw, 31vw" alt="Forest at sunset" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Forest at sunset</figcaption></figure>
-        <figure class="np" data-i="2"><img width="1050" height="1400" src="assets/gallery/nature-3.webp" srcset="assets/gallery/nature-3-sm.webp 480w, assets/gallery/nature-3.webp 1050w" sizes="(max-width: 760px) 32vw, 16vw" alt="Steam over the road after rain" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Steam over the road after rain</figcaption></figure>
-        <figure class="np" data-i="3"><img width="1050" height="1400" src="assets/gallery/nature-4.webp" srcset="assets/gallery/nature-4-sm.webp 480w, assets/gallery/nature-4.webp 1050w" sizes="(max-width: 760px) 32vw, 17vw" alt="Golden meadow" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Golden meadow</figcaption></figure>
-        <figure class="np" data-i="4"><img width="788" height="1400" src="assets/gallery/nature-5.webp" srcset="assets/gallery/nature-5-sm.webp 480w, assets/gallery/nature-5.webp 788w" sizes="(max-width: 760px) 21vw, 11vw" alt="A mossy tree" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>A mossy tree</figcaption></figure>
-        <figure class="np" data-i="5"><img width="771" height="1400" src="assets/gallery/nature-6.webp" srcset="assets/gallery/nature-6-sm.webp 480w, assets/gallery/nature-6.webp 771w" sizes="(max-width: 760px) 26vw, 14vw" alt="Me, by the sea at dusk" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Me, by the sea at dusk</figcaption></figure>
-        <figure class="np" data-i="6"><img width="788" height="1400" src="assets/gallery/nature-7.webp" srcset="assets/gallery/nature-7-sm.webp 480w, assets/gallery/nature-7.webp 788w" sizes="(max-width: 760px) 18vw, 11vw" alt="Sunset over a lake" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Sunset over a lake</figcaption></figure>
-        <figure class="np" data-i="7"><img width="975" height="1300" src="assets/gallery/nature-8.webp" srcset="assets/gallery/nature-8-sm.webp 480w, assets/gallery/nature-8.webp 975w" sizes="(max-width: 760px) 32vw, 16vw" alt="Jagged peaks above a mountain stream" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Jagged peaks above a mountain stream</figcaption></figure>
-        <figure class="np" data-i="8"><img width="1600" height="900" src="assets/gallery/nature-9.webp" srcset="assets/gallery/nature-9-sm.webp 480w, assets/gallery/nature-9.webp 1600w" sizes="(max-width: 760px) 59vw, 28vw" alt="Highland pasture before the storm" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Highland pasture before the storm</figcaption></figure>
-        <figure class="np" data-i="9"><img width="732" height="1300" src="assets/gallery/nature-10.webp" srcset="assets/gallery/nature-10-sm.webp 480w, assets/gallery/nature-10.webp 732w" sizes="(max-width: 760px) 19vw, 11vw" alt="Moonrise over a snowy field" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Moonrise over a snowy field</figcaption></figure>
-        <figure class="np" data-i="10"><img width="732" height="1300" src="assets/gallery/nature-11.webp" srcset="assets/gallery/nature-11-sm.webp 480w, assets/gallery/nature-11.webp 732w" sizes="(max-width: 760px) 23vw, 12vw" alt="Moss in the last light" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Moss in the last light</figcaption></figure>
-        <figure class="np" data-i="11"><img width="732" height="1300" src="assets/gallery/nature-12.webp" srcset="assets/gallery/nature-12-sm.webp 480w, assets/gallery/nature-12.webp 732w" sizes="(max-width: 760px) 25vw, 12vw" alt="An old tree in the fog" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>An old tree in the fog</figcaption></figure>
-        <figure class="np" data-i="12"><img width="1600" height="900" src="assets/gallery/nature-13.webp" srcset="assets/gallery/nature-13-sm.webp 480w, assets/gallery/nature-13.webp 1600w" sizes="(max-width: 760px) 48vw, 23vw" alt="Rain over a valley of olive groves" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>Rain over a valley of olive groves</figcaption></figure>
-        <figure class="np" data-i="13"><img width="732" height="1300" src="assets/gallery/nature-14.webp" srcset="assets/gallery/nature-14-sm.webp 480w, assets/gallery/nature-14.webp 732w" sizes="(max-width: 760px) 19vw, 10vw" alt="A stream in the spruce forest" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>A stream in the spruce forest</figcaption></figure>
+  <!-- training -->
+  <section class="sec paper" id="training" aria-labelledby="training-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(04)</span>
+        <h2 id="training-h" class="sec-t spl">Training.</h2>
+        <p class="sec-note rv">Hybrid: run the trails, lift in the gym.</p>
+      </header>
+
+      <div class="tr-top">
+        <p class="tr-lede rv">Most of my thinking happens away from the desk: on gravel forest paths between the spruces, and under a barbell, often with a friend. Same problems, different pace.</p>
+        <ul class="disc">
+          <li class="rv"><span class="code">T-01</span><h3>Run</h3><p>Trail running on gravel forest paths, out in the woods.</p></li>
+          <li class="rv"><span class="code">T-02</span><h3>Lift</h3><p>Strength work in the gym, often with a friend.</p></li>
+          <li class="rv"><span class="code">T-03</span><h3>Hybrid</h3><p>Both in one week: the endurance of a runner, the strength of a lifter.</p></li>
+        </ul>
       </div>
-      <div class="nature-copy">
-        <p class="eyebrow">from the top · photos I took</p>
-        <h2 id="natureTitle" class="flex-type nature-title" data-text="Freedom">Freedom</h2>
-        <p class="nature-note">Shot on my phone, on runs and trips. Kept in colour.</p>
+
+      <p class="tr-quote rv">“Be uncommon amongst uncommon people.” <span>David Goggins</span></p>
+
+      <div class="tr-photos" role="group" aria-label="Training photos">
+        <figure class="tr-ph big rv"><div class="tr-slot"><img width="1800" height="1013" decoding="async" src="assets/training/mirror.webp" srcset="assets/training/mirror-900.webp 900w, assets/training/mirror.webp 1800w" sizes="(max-width: 860px) 100vw, 66vw" alt="Back after a session, mirror selfie" loading="lazy" style="object-position:45% 50%"></div><figcaption><span>After the session</span><span>Recover</span></figcaption></figure>
+        <figure class="tr-ph rv"><div class="tr-slot"><img width="1000" height="1778" decoding="async" src="assets/training/gym.webp" alt="Dumbbell rack in the gym, me in the mirror behind it" loading="lazy" style="object-position:50% 60%"></div><figcaption><span>In the gym</span><span>Lift</span></figcaption></figure>
+        <figure class="tr-ph rv"><div class="tr-slot"><img width="1000" height="1778" decoding="async" src="assets/training/friend.webp" alt="With a training partner in the gym" loading="lazy" style="object-position:50% 30%"></div><figcaption><span>With a friend</span><span>Train</span></figcaption></figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- off screen -->
+  <section class="sec paper" id="life" aria-labelledby="life-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(05)</span>
+        <h2 id="life-h" class="sec-t spl">Off the screen.</h2>
+        <p class="sec-note rv">Training, food and the books that keep me going.</p>
+      </header>
+
+      <div class="life">
+        <article class="life-c rv">
+          <span class="code">L-01</span>
+          <h3>Train hybrid</h3>
+          <p>Trail running on gravel forest paths and lifting in the gym, often with a friend, thinking about the same problems I code on.</p>
+          <p class="chips dark-ink"><span>Trail running</span><span>Lifting</span></p>
+        </article>
+        <article class="life-c rv">
+          <span class="code">L-02</span>
+          <h3>Fuel</h3>
+          <p>What I cook and eat: svíčková, žemlovka, poke bowls, steak, burgers, French toast, lamb, and eggs with avocado.</p>
+          <p class="chips dark-ink"><span>Czech classics</span><span>High protein</span></p>
+        </article>
+        <article class="life-c rv">
+          <span class="code">L-03</span>
+          <h3>Inspiration</h3>
+          <p>Jeff Nippard for training backed by science, and sites on Awwwards for how the web can feel. This site borrows from both.</p>
+          <p class="chips dark-ink"><span>Jeff Nippard</span><span>Awwwards</span></p>
+        </article>
+      </div>
+
+      <p class="m-label vals-label rv" id="reading">Reading</p>
+      <ol class="shelf">
+        <li class="rv"><span class="code">B-01</span><div><h3>The Diary of a CEO</h3><p class="by">Steven Bartlett</p></div><p class="q">“Fill your buckets in order: knowledge, skills, network, resources, reputation.”</p></li>
+        <li class="rv"><span class="code">B-02</span><div><h3>Atomic Habits</h3><p class="by">James Clear</p></div><p class="q">“Every action is a vote for the person you want to become.”</p></li>
+        <li class="rv"><span class="code">B-03</span><div><h3>The Psychology of Money</h3><p class="by">Morgan Housel</p></div><p class="q">“Time is the most powerful force in investing.”</p></li>
+        <li class="rv"><span class="code">B-04</span><div><h3>Can't Hurt Me</h3><p class="by">David Goggins</p></div><p class="q">“Be uncommon amongst uncommon people.”</p></li>
+        <li class="rv"><span class="code">B-05</span><div><h3>Never Finished</h3><p class="by">David Goggins</p></div><p class="q">“Your mind is the strongest weapon you own.”</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- toolkit -->
+  <section class="sec dark" id="toolkit" aria-labelledby="toolkit-h">
+    <div class="marquee" aria-hidden="true"><div class="mq-track"><span>Swift · Python · TypeScript · SwiftUI · Next.js · React · Astro · three.js · D3.js · Blender · Linux · Git · Vercel · Claude Code · MCP · WhisperKit ·&nbsp;</span><span>Swift · Python · TypeScript · SwiftUI · Next.js · React · Astro · three.js · D3.js · Blender · Linux · Git · Vercel · Claude Code · MCP · WhisperKit ·&nbsp;</span></div></div>
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(06)</span>
+        <h2 id="toolkit-h" class="sec-t spl">Toolkit.</h2>
+        <p class="sec-note rv">What I reach for, grouped by job.</p>
+      </header>
+      <div class="kit">
+        <div class="rv"><h3>Languages</h3><ul><li>Swift</li><li>Python</li><li>TypeScript / JavaScript</li><li>HTML / CSS</li></ul></div>
+        <div class="rv"><h3>Frameworks</h3><ul><li>SwiftUI</li><li>Next.js · React</li><li>Astro · Vite</li><li>three.js · anime.js · D3.js</li></ul></div>
+        <div class="rv"><h3>Security</h3><ul><li>Phishing analysis</li><li>Passive recon</li><li>Port scanning</li><li>CTF labs</li></ul></div>
+        <div class="rv"><h3>AI</h3><ul><li>Claude Code</li><li>Claude API</li><li>MCP servers</li><li>WhisperKit</li></ul></div>
+        <div class="rv"><h3>Tools</h3><ul><li>Xcode · Git · Linux</li><li>Vercel · Upstash · SQLite</li><li>Blender · CapCut</li><li>ElevenLabs</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- FUEL: food photos as prints, dropped one by one onto the table -->
-  <section id="food" class="stop stop-food" aria-labelledby="foodTitle">
-    <div class="food-sticky">
-      <div class="food-table" aria-hidden="true"></div>
-      <div class="food-prints">
-        <figure class="pr land" data-i="0"><img width="1800" height="1013" src="assets/gallery/food-8.webp" srcset="assets/gallery/food-8-sm.webp 480w, assets/gallery/food-8.webp 1800w" sizes="(max-width: 760px) 66vw, 29vw" alt="Svíčková" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>svíčková, the Czech classic</figcaption></figure>
-        <figure class="pr" data-i="1"><img width="788" height="1400" src="assets/gallery/food-1.webp" srcset="assets/gallery/food-1-sm.webp 480w, assets/gallery/food-1.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Bread pudding" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>bread pudding</figcaption></figure>
-        <figure class="pr" data-i="2"><img width="916" height="1400" src="assets/gallery/food-2.webp" srcset="assets/gallery/food-2-sm.webp 480w, assets/gallery/food-2.webp 916w" sizes="(max-width: 760px) 38vw, 18vw" alt="Poke bowl" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>poke bowl</figcaption></figure>
-        <figure class="pr" data-i="3"><img width="788" height="1400" src="assets/gallery/food-3.webp" srcset="assets/gallery/food-3-sm.webp 480w, assets/gallery/food-3.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Steak" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>steak</figcaption></figure>
-        <figure class="pr" data-i="4"><img width="1050" height="1400" src="assets/gallery/food-4.webp" srcset="assets/gallery/food-4-sm.webp 480w, assets/gallery/food-4.webp 1050w" sizes="(max-width: 760px) 38vw, 18vw" alt="Burger" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>burger, newspaper style</figcaption></figure>
-        <figure class="pr" data-i="5"><img width="1050" height="1400" src="assets/gallery/food-5.webp" srcset="assets/gallery/food-5-sm.webp 480w, assets/gallery/food-5.webp 1050w" sizes="(max-width: 760px) 38vw, 18vw" alt="French toast with yogurt" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>french toast + yogurt</figcaption></figure>
-        <figure class="pr land" data-i="6"><img width="1800" height="1013" src="assets/gallery/food-6.webp" srcset="assets/gallery/food-6-sm.webp 480w, assets/gallery/food-6.webp 1800w" sizes="(max-width: 760px) 66vw, 29vw" alt="Lamb in the pan" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>lamb in the pan</figcaption></figure>
-        <figure class="pr" data-i="7"><img width="788" height="1400" src="assets/gallery/food-7.webp" srcset="assets/gallery/food-7-sm.webp 480w, assets/gallery/food-7.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Burger with an egg" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>burger with an egg</figcaption></figure>
-        <figure class="pr" data-i="8"><img width="788" height="1400" src="assets/gallery/food-9.webp" srcset="assets/gallery/food-9-sm.webp 480w, assets/gallery/food-9.webp 788w" sizes="(max-width: 760px) 38vw, 18vw" alt="Eggs with avocado" loading="lazy" fetchpriority="low" decoding="async" /><figcaption>eggs + avocado</figcaption></figure>
-      </div>
-      <div class="food-head">
-        <p class="eyebrow light">refuel · what I cook and eat</p>
-        <h2 id="foodTitle" class="flex-type food-title" data-text="Fuel">Fuel</h2>
-      </div>
-      <p class="food-count" aria-hidden="true"><b id="fcN">01</b> / 09 <span id="fcT">svíčková, the Czech classic</span></p>
-    </div>
-  </section>
-
-  <!-- SUMMIT: standing on the top, the whole valley below -->
-  <section id="summit" class="stop stop-summit" aria-labelledby="summitTitle">
-    <div class="summit-sticky">
-      <div class="summit-copy">
-        <p class="eyebrow light"><span class="kmv" data-at="summit" data-f="0">km 5.0</span> · the summit</p>
-        <h2 id="summitTitle" class="summit-title flex-type" data-text="You made it.">You made it.</h2>
-        <p class="summit-sub" id="summitSub">The whole trail is down there.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT: over the valley, out of focus; and the season of the trail -->
-  <section id="contact" class="stop stop-contact" aria-labelledby="contactTitle">
-    <div class="contact-in">
-      <div class="seasons" role="group" aria-labelledby="seasonsLabel">
-        <p class="seasons-h" id="seasonsLabel">The trail changes with the days. <span id="seasonToday">Today it is summer.</span> Pick another season:</p>
-        <div class="seasons-btns">
-          <button type="button" class="season-btn" data-season="0" aria-pressed="false"><i class="sd s-summer" aria-hidden="true"></i>Summer</button>
-          <button type="button" class="season-btn" data-season="1" aria-pressed="false"><i class="sd s-autumn" aria-hidden="true"></i>Autumn</button>
-          <button type="button" class="season-btn" data-season="2" aria-pressed="false"><i class="sd s-winter" aria-hidden="true"></i>Winter</button>
-          <button type="button" class="season-btn" data-season="3" aria-pressed="false"><i class="sd s-spring" aria-hidden="true"></i>Spring</button>
+  <!-- contact -->
+  <section class="cta dark" id="contact" aria-labelledby="contact-h">
+    <svg class="op-big" aria-hidden="true" focusable="false" viewBox="18 -742 1312 764" role="img" aria-label="Ondřej Pavlis" fill="currentColor"><defs><mask id="lcg" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z" fill="#000" stroke="#000" stroke-width="80" stroke-linejoin="round"/></mask><mask id="lca" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><g fill="#fff"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lcg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></mask><clipPath id="lcu"><polygon points="-1947,1035 3351,-1782 1949,-4417 -3348,-1600"/></clipPath><clipPath id="lcl"><polygon points="-1933,1062 3365,-1755 4766,880 -531,3697"/></clipPath><filter id="lcf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25"/></filter></defs><g class="op-lo" clip-path="url(#lcl)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lcg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g><g class="op-up" clip-path="url(#lcu)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lcg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></svg>
+    <div class="wrap">
+      <p class="sec-n rv">(07) Contact</p>
+      <div class="cta-in">
+        <h2 id="contact-h" class="spl">Let's build<br>something<em>.</em></h2>
+        <div class="cta-side rv">
+          <p>A question, a project or an idea? Write me an e-mail, I'm in Prague time.</p>
+          <a class="btn light" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net <i aria-hidden="true">→</i></a>
         </div>
-        <p class="seasons-light" id="todLabel"></p>
       </div>
-      <h2 id="contactTitle" class="contact-title flex-type" data-text="Say hi.">Say hi.</h2>
-      <a class="summit-mail" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net</a>
-      <p class="summit-links">
-        <a href="https://github.com/OPavlis10" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      </p>
-      <p class="foot">© 2026 Ondřej Pavlis · painted in Blender &amp; three.js</p>
     </div>
   </section>
 </main>
 
-<script src="vendor/lenis-1.1.13/lenis.min.js" defer></script>
-<script type="module" src="app.js?v=106"></script>
+<footer class="ftr" id="ftr">
+  <div class="wrap">
+    <p class="wordmark" id="wordmark" aria-hidden="true">Ondřej Pavlis</p>
+    <div class="f-cols">
+      <div><p class="f-label">Sections</p><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#lately">Lately</a></li><li><a href="#training">Training</a></li><li><a href="#life">Off screen</a></li><li><a href="#toolkit">Toolkit</a></li></ul></div>
+      <div><p class="f-label">Elsewhere</p><ul><li><a href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://autaci.vercel.app" target="_blank" rel="noopener">autaci</a></li></ul></div>
+      <div><p class="f-label">Contact</p><a class="f-mail" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net <i aria-hidden="true">↗</i></a></div>
+    </div>
+    <div class="f-bar"><span>© 2026 Ondřej Pavlis</span><span>Černošice · Prague</span><span class="sun" id="sun"><i aria-hidden="true"></i><span>Colours follow the sun over Prague</span></span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<dialog class="term" id="term" aria-label="Terminal">
+  <div class="term-bar"><span><b aria-hidden="true"></b>ondrej@pavlis: ~</span><button type="button" class="term-x" aria-label="Close terminal">×</button></div>
+  <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+  <form class="term-in" id="term-form"><label class="term-ps" for="term-cmd">ondrej@pavlis:~$</label><input type="text" id="term-cmd" name="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Command"><button type="submit" class="sr">Run</button></form>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Screenshots of Stay Up">
+  <button type="button" class="lb-x" aria-label="Close">×</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <div class="lb-nav">
+    <button type="button" class="lb-prev" aria-label="Previous">←</button>
+    <span class="lb-n"></span>
+    <button type="button" class="lb-next" aria-label="Next">→</button>
+  </div>
+</dialog>
 </body>
 </html>

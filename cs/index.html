@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondřej Pavlis · vývojář a student kyberbezpečnosti</title>
+<meta name="description" content="Ondřej Pavlis, student SSPŠ Smíchov v Praze. Stavím aplikace pro Mac, bezpečnostní nástroje a weby a trénuju hybridně: běh i posilovnu.">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://ondrej.pavlis.net/cs/">
+<link rel="alternate" hreflang="en" href="https://ondrej.pavlis.net/">
+<link rel="alternate" hreflang="cs" href="https://ondrej.pavlis.net/cs/">
+<link rel="alternate" hreflang="x-default" href="https://ondrej.pavlis.net/">
+<link rel="icon" href="../assets/meta/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/meta/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ondrej.pavlis.net/cs/">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Ondřej Pavlis">
+<meta property="og:title" content="Ondřej Pavlis · vývojář a student kyberbezpečnosti">
+<meta property="og:description" content="Aplikace pro Mac, bezpečnostní nástroje a weby. Malé, ale dotažené do konce.">
+<meta property="og:image" content="https://ondrej.pavlis.net/assets/meta/og-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo OP a jméno Ondřej Pavlis">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ondřej Pavlis","url":"https://ondrej.pavlis.net/","image":"https://ondrej.pavlis.net/assets/meta/og-v2.png","jobTitle":"Student a vývojář","affiliation":{"@type":"HighSchool","name":"SSPŠ Smíchov"},"address":{"@type":"PostalAddress","addressLocality":"Černošice","addressCountry":"CZ"},"knowsLanguage":["cs","en"],"sameAs":["https://github.com/OPavlis10","https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442"]}</script>
+<link rel="preload" href="../assets/fonts/InstrumentSans-normal-latin-11aa49.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/photos/12-laptop.webp" as="image" imagesrcset="../assets/photos/12-laptop-900.webp 900w, ../assets/photos/12-laptop.webp 1600w" imagesizes="100vw">
+<script>(function(){var d=document.documentElement,m=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window,t;if(m){d.classList.add('hm-motion');try{if(!sessionStorage.getItem('op-intro'))d.classList.add('hm-intro')}catch(e){}}try{t=localStorage.getItem('op-theme')}catch(e){}if(!t||t=='auto'){var n=new Date,r=Math.PI/180,D=(n-Date.UTC(n.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(D-81)/364,q=23.44*Math.sin(2*Math.PI*(284+D)/365)*r,L=50.08*r,H=(n.getUTCHours()+n.getUTCMinutes()/60+14.42/15+(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/60-12)*15*r,a=Math.asin(Math.sin(L)*Math.sin(q)+Math.cos(L)*Math.cos(q)*Math.cos(H))/r;t=a>6?'day':a>-6?'dusk':'night'}d.dataset.tod=t})()</script>
+<link rel="stylesheet" href="../fonts.css?v=1">
+<link rel="stylesheet" href="../site.css?v=19">
+<script type="module" src="../site.js?v=9"></script>
+</head>
+<body>
+<div class="intro" aria-hidden="true"><div class="intro-h a"></div><div class="intro-h b"></div><i class="intro-cut"></i></div>
+<a class="skip" href="#work">Přeskočit na projekty</a>
+
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="Ondřej Pavlis, zpět nahoru"><svg class="op-mark" aria-hidden="true" focusable="false" viewBox="18 -742 1312 764" role="img" aria-label="Ondřej Pavlis" fill="currentColor"><defs><mask id="lhg" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z" fill="#000" stroke="#000" stroke-width="80" stroke-linejoin="round"/></mask><mask id="lha" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><g fill="#fff"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></mask><clipPath id="lhu"><polygon points="-1947,1035 3351,-1782 1949,-4417 -3348,-1600"/></clipPath><clipPath id="lhl"><polygon points="-1933,1062 3365,-1755 4766,880 -531,3697"/></clipPath><filter id="lhf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25"/></filter></defs><g clip-path="url(#lhl)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g><g mask="url(#lha)"><g transform="translate(21.1 39.7)" filter="url(#lhf)" opacity=".6"><g clip-path="url(#lhu)" fill="#000"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></g></g><g clip-path="url(#lhu)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lhg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></svg><span>Ondřej Pavlis</span></a>
+  <nav class="nav" id="nav" aria-label="Sekce">
+    <a href="#about">O mně</a>
+    <a href="#work">Projekty</a>
+    <a href="#lately">Novinky</a>
+    <a href="#training">Trénink</a>
+    <a href="#life">Mimo obrazovku</a>
+    <a href="#toolkit">Nástroje</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
+  <p class="clock" role="group" aria-label="Místní čas v Praze"><span class="dot" aria-hidden="true"></span>Praha <time id="clock">--:--</time></p>
+  <button type="button" class="term-btn" id="term-btn" aria-haspopup="dialog" aria-controls="term" title="Terminál (zmáčkni /)"><span aria-hidden="true">&gt;_</span><span class="sr">Otevřít terminál</span></button>
+  <p class="lang" role="group" aria-label="Jazyk"><a href="../" hreflang="en" lang="en" title="English">EN</a><span aria-current="page">CZ</span></p>
+  <a class="hdr-cta" href="mailto:ondrej@pavlis.net">Napište mi</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Nabídka</span></button>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <section class="hero" id="hero">
+    <div class="hero-in">
+      <div class="hero-media"><img src="../assets/photos/12-laptop.webp" srcset="../assets/photos/12-laptop-900.webp 900w, ../assets/photos/12-laptop.webp 1600w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high"></div>
+      <div class="hero-grad" aria-hidden="true"></div>
+      <div class="hm-dim" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <p class="hero-kicker rv">Vývojář · Student kyberbezpečnosti · Hybridní sportovec</p>
+        <h1 class="lines"><span class="line"><span>Ondřej</span></span><span class="line"><span>Pavlis<em>.</em></span></span></h1>
+        <div class="hero-foot">
+          <p class="hero-lede rv">Na SSPŠ&nbsp;Smíchov v Praze stavím aplikace pro Mac, bezpečnostní nástroje a weby a dotahuji je až do konce.</p>
+          <dl class="hero-meta rv">
+            <div><dt>Odkud</dt><dd>Černošice</dd></div>
+            <div><dt>Teď</dt><dd>autaci a Stay Up</dd></div>
+            <div><dt>Dolů</dt><dd>Vybrané projekty ↓</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="sec paper hm-over" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(01)</span>
+        <h2 id="about-h" class="sec-t rv">O mně</h2>
+        <p class="sec-note rv">Stavět malé. Rozbíjet schválně. Psát si poznámky.</p>
+      </header>
+
+      <p class="statement" id="statement">Jsem student z Černošic. Stavím malé nástroje, schválně věci rozbíjím, abych pochopil, jak fungují, a o všem si píšu poznámky.</p>
+
+      <div class="about-grid">
+        <div>
+          <div class="m-row rv">
+            <p class="m-label">Co dělám</p>
+            <div class="m-text">
+              <p>Ráno začíná vlakem do Prahy. Co pochytím ve škole, z toho většinou vznikne malý projekt: aplikace pro Mac, bezpečnostní nástroj nebo web.</p>
+              <p>Většinu dní trávím v terminálu nebo čtením o etickém hackingu. Programuju s AI nástroji, ale výsledek si sám kontroluju, testuju a vydávám. Zbytek času běhám v lese a chodím do posilovny.</p>
+            </div>
+          </div>
+          <p class="m-label vals-label rv">Zásady</p>
+          <div class="vals corners rv">
+            <article class="val"><span class="code">P-01</span><h3>Stavět malé</h3><p>Jeden problém, jeden nástroj. Aplikace na spánek Macu, skener portů, stránka na otázky.</p></article>
+            <article class="val"><span class="code">P-02</span><h3>Rozbíjet schválně</h3><p>Etický hacking, CTF úlohy a taháky na pentesty: učím se, jak útoky fungují.</p></article>
+            <article class="val"><span class="code">P-03</span><h3>Psát si poznámky</h3><p>Zapisuju si věci, abych je znovu našel, a stavím nástroje, které to dělají za mě.</p></article>
+            <article class="val"><span class="code">P-04</span><h3>Dotáhnout to sám</h3><p>Hodně kódu napíše AI. Já ho kontroluju, testuju a pod výsledek se podepíšu.</p></article>
+            <article class="val"><span class="code">P-05</span><h3>Hlavně lokálně</h3><p>Analyzátor phishingu se nepřipojí k internetu, přednášky se přepisují přímo na Macu.</p></article>
+            <article class="val"><span class="code">P-06</span><h3>Trénovat hybridně</h3><p>Běh v lese a činky v posilovně, a v hlavě pořád stejné problémy.</p></article>
+          </div>
+        </div>
+
+        <aside class="facts rv" aria-label="Fakta">
+          <p class="m-label">Fakta</p>
+          <dl class="rows">
+            <div><dt>Bydliště</dt><dd>Černošice, kousek za Prahou</dd></div>
+            <div><dt>Škola</dt><dd>SSPŠ Smíchov, Praha</dd></div>
+            <div><dt>Učím se</dt><dd><ul><li>Sítě a ofenzivní bezpečnost</li><li>Nativní macOS ve Swiftu a SwiftUI</li><li>Testy a dotahování malých nástrojů do konce</li></ul></dd></div>
+            <div><dt>Certifikáty</dt><dd>HackDays · TechDays</dd></div>
+            <div><dt>Jazyky</dt><dd>čeština · angličtina</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn tint" href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a>
+            <a class="btn" href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">→</i></a>
+          </div>
+        </aside>
+      </div>
+
+      <ul class="stats" aria-label="V číslech">
+        <li class="rv tint"><b data-count="19">19</b><span>postavených a vydaných projektů</span></li>
+        <li class="rv"><b data-count="14">14</b><span>krátkých animovaných videí</span></li>
+        <li class="rv"><b data-count="3">3</b><span>kamarádi zakládají autaci</span></li>
+        <li class="rv"><b data-count="2">2</b><span>certifikáty: HackDays, TechDays</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- work -->
+  <section class="sec dark work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(02)</span>
+        <h2 id="work-h" class="sec-t spl">Vybrané projekty.</h2>
+        <p class="sec-note rv">Pět projektů, které bych ukázal jako první. Ostatní jsou na <a href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub</a>.</p>
+      </header>
+
+      <ol class="cases">
+        <li class="case rv">
+          <a class="case-media" href="https://github.com/OPavlis10/StayUp" target="_blank" rel="noopener" aria-label="Stay Up na GitHubu">
+            <img width="1600" height="1100" decoding="async" src="../assets/projects/stayup.webp" srcset="../assets/projects/stayup-900.webp 900w, ../assets/projects/stayup.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Panely Stay Up: přehled systému, přepínače spánku, hlídání AI a spotřeba" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">01 <span>aplikace pro macOS · open source</span></p>
+            <h3>Stay Up</h3>
+            <p class="case-d">Aplikace v liště, která drží Mac vzhůru, dokud běží dlouhé úlohy, a nechá ho usnout, jakmile AI dopracuje. Postavil jsem ji pro sebe, aby AI na Macu běžela na baterku co nejúsporněji.</p>
+            <ul class="case-pts">
+              <li>Přehled systému: procesor, paměť, grafika, disk, síť</li>
+              <li>Zůstane vzhůru i se zavřeným víkem díky root helperu</li>
+              <li>Spotřeba jednotlivých procesů ve wattech</li>
+            </ul>
+            <p class="chips"><span>Swift 6</span><span>SwiftUI</span><span>XPC</span><span>MIT</span></p>
+            <div class="case-links">
+              <a class="lnk" href="https://github.com/OPavlis10/StayUp" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a>
+              <button type="button" class="lnk" data-shots="stayup">6 obrazovek <i aria-hidden="true">↗</i></button>
+            </div>
+          </div>
+        </li>
+
+        <li class="case rv">
+          <a class="case-media" href="https://autaci.vercel.app" target="_blank" rel="noopener" aria-label="Web autaci">
+            <img width="1600" height="1100" decoding="async" src="../assets/projects/autaci.webp" srcset="../assets/projects/autaci-900.webp 900w, ../assets/projects/autaci.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Web autaci na počítači a na telefonu" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">02 <span>Startup · s Radkem Šmídem a Karlem Košařem</span></p>
+            <h3>autaci</h3>
+            <p class="case-d">Malé webové studio pro místní firmy: weby, měsíční správa a AI asistenti na web i na telefon. Každá nabídka začíná bezplatnou prověrkou „Najdou vás?“, jak firmu vidí zákazníci na Googlu, Mapách, Firmy.cz a v odpovědích AI.</p>
+            <p class="chips"><span>Vite</span><span>anime.js</span><span>Vercel</span></p>
+            <div class="case-links"><a class="lnk" href="https://autaci.vercel.app" target="_blank" rel="noopener">autaci.vercel.app <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+
+
+        <li class="case rv">
+          <a class="case-media" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener" aria-label="phishalyzer na GitHubu">
+            <img width="1600" height="1100" decoding="async" src="../assets/projects/phishalyzer.webp" srcset="../assets/projects/phishalyzer-900.webp 900w, ../assets/projects/phishalyzer.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Podezřelý e-mail a verdikt phishalyzeru v terminálu" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">03 <span>Bezpečnost · příkazová řádka</span></p>
+            <h3>phishalyzer</h3>
+            <p class="case-d">Dovnitř jeden soubor .eml, ven verdikt: čistý, podezřelý, nebo škodlivý, s důkazem ke každému nálezu. Funguje úplně offline, nikdy se nepřipojí k síti a všechny odkazy ve zprávě jsou zneškodněné.</p>
+            <p class="chips"><span>Python</span><span>CLI</span><span>Offline</span></p>
+            <div class="case-links"><a class="lnk" href="https://github.com/OPavlis10/Phishing-email-analyzer-" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+
+        <li class="case rv">
+          <a class="case-media" href="https://opavlis10.github.io/SUBDOMAIN-AND-ATTACK-MAPPER/subdomain-mapper/sample/report.html" target="_blank" rel="noopener" aria-label="Ukázková zpráva Attack Surface Mapperu">
+            <img width="1600" height="1100" decoding="async" src="../assets/projects/asm.webp" srcset="../assets/projects/asm-900.webp 900w, ../assets/projects/asm.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Ukázková zpráva Attack Surface Mapperu s grafem rizik" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">04 <span>Bezpečnost · pasivní průzkum</span></p>
+            <h3>Attack Surface Mapper</h3>
+            <p class="case-d">Pasivní průzkum jen z veřejných zdrojů: logy certifikátů, DNS a Wayback Machine. Najde subdomény, ohodnotí jejich riziko a vykreslí je jako interaktivní mapu.</p>
+            <p class="chips"><span>Python</span><span>D3.js</span><span>Passive</span></p>
+            <div class="case-links"><a class="lnk" href="https://opavlis10.github.io/SUBDOMAIN-AND-ATTACK-MAPPER/subdomain-mapper/sample/report.html" target="_blank" rel="noopener">Ukázková zpráva <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+
+        <li class="case rv">
+          <a class="case-media" href="https://github.com/OPavlis10/LectureNotes" target="_blank" rel="noopener" aria-label="LectureNotes na GitHubu">
+            <img width="1600" height="1100" decoding="async" src="../assets/projects/lecturenotes.webp" srcset="../assets/projects/lecturenotes-900.webp 900w, ../assets/projects/lecturenotes.webp 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="LectureNotes: přepsaná přednáška převedená na poznámky v Markdownu" loading="lazy">
+          </a>
+          <div class="case-info">
+            <p class="case-n">05 <span>aplikace pro macOS</span></p>
+            <h3>LectureNotes</h3>
+            <p class="case-d">Nahraješ přednášku a Mac ji přepíše přímo v zařízení. Claude z ní pak udělá poznámky: shrnutí, časové značky, klíčové pojmy a otázky ke zkoušce, uložené jako Markdown pro Obsidian.</p>
+            <p class="chips"><span>Swift</span><span>SwiftUI</span><span>WhisperKit</span><span>Claude API</span></p>
+            <div class="case-links"><a class="lnk" href="https://github.com/OPavlis10/LectureNotes" target="_blank" rel="noopener">GitHub <i aria-hidden="true">→</i></a></div>
+          </div>
+        </li>
+      </ol>
+
+      <a class="more rv" href="https://github.com/OPavlis10" target="_blank" rel="noopener"><span>Další projekty na GitHubu</span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+  <!-- lately -->
+  <section class="sec paper" id="lately" aria-labelledby="lately-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(03)</span>
+        <h2 id="lately-h" class="sec-t spl">Novinky.</h2>
+        <p class="sec-note rv">Co se u mě děje, nejnovější nahoře.</p>
+      </header>
+      <ol class="log">
+        <li class="rv"><time>Pro 2026</time><div><h3>CO-Hackathon 2026: Kyberbezpečnost</h3><p>Tři dny v TechTower Plzeň, s týmem jsme stavěli projekt o bezpečnosti na internetu. Moje část: scénáře, hraní, marketing a pitch.</p></div><span class="tag">Akce</span></li>
+        <li class="rv"><time>Pro 2026</time><div><h3>autaci začíná oslovovat místní firmy</h3><p>Nejdřív bezplatná prověrka „Najdou vás?“, pak web, správa a AI asistenti pro ty, kdo o ně stojí.</p></div><span class="tag">Startup</span></li>
+        <li class="rv"><time>Lis 2026</time><div><h3>14 krátkých animovaných videí</h3><p>Anglický kanál krátkých vysvětlovacích videí: černá scéna, zářící bílé postavy, jedna velká myšlenka vysvětlená a pak otočená naruby.</p></div><span class="tag">Video</span></li>
+        <li class="rv"><time>2026</time><div><h3>Stay Up je open source</h3><p>Moje aplikace do lišty je veřejně na GitHubu pod licencí MIT.</p></div><span class="tag">Vydání</span></li>
+        <li class="rv"><time>Dříve</time><div><h3>Validační kemp Start it @UNI</h3><p>Kemp na ověřování startupových nápadů, s přednáškami o tom, jak nápad otestovat dřív, než ho začneš stavět.</p></div><span class="tag">Akce</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- training -->
+  <section class="sec paper" id="training" aria-labelledby="training-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(04)</span>
+        <h2 id="training-h" class="sec-t spl">Trénink.</h2>
+        <p class="sec-note rv">Hybridně: běh v lese, činky v posilovně.</p>
+      </header>
+
+      <div class="tr-top">
+        <p class="tr-lede rv">Nejvíc přemýšlím mimo stůl: na šotolinových lesních cestách mezi smrky a pod činkou, často s kamarádem. Stejné problémy, jiné tempo.</p>
+        <ul class="disc">
+          <li class="rv"><span class="code">T-01</span><h3>Běh</h3><p>Trailový běh po šotolinových cestách venku v lese.</p></li>
+          <li class="rv"><span class="code">T-02</span><h3>Síla</h3><p>Silový trénink v posilovně, často s kamarádem.</p></li>
+          <li class="rv"><span class="code">T-03</span><h3>Hybrid</h3><p>Obojí v jednom týdnu: vytrvalost běžce a síla posilovače.</p></li>
+        </ul>
+      </div>
+
+      <p class="tr-quote rv">„Buď výjimečný i mezi výjimečnými.“ <span>David Goggins</span></p>
+
+      <div class="tr-photos" role="group" aria-label="Fotky z tréninku">
+        <figure class="tr-ph big rv"><div class="tr-slot"><img width="1800" height="1013" decoding="async" src="../assets/training/mirror.webp" srcset="../assets/training/mirror-900.webp 900w, ../assets/training/mirror.webp 1800w" sizes="(max-width: 860px) 100vw, 66vw" alt="Záda po tréninku, selfie v zrcadle" loading="lazy" style="object-position:45% 50%"></div><figcaption><span>Po tréninku</span><span>Regenerace</span></figcaption></figure>
+        <figure class="tr-ph rv"><div class="tr-slot"><img width="1000" height="1778" decoding="async" src="../assets/training/gym.webp" alt="Stojan s jednoručkami v posilovně, za ním já v zrcadle" loading="lazy" style="object-position:50% 60%"></div><figcaption><span>V posilovně</span><span>Síla</span></figcaption></figure>
+        <figure class="tr-ph rv"><div class="tr-slot"><img width="1000" height="1778" decoding="async" src="../assets/training/friend.webp" alt="S parťákem na tréninku v posilovně" loading="lazy" style="object-position:50% 30%"></div><figcaption><span>S kamarádem</span><span>Trénink</span></figcaption></figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- off screen -->
+  <section class="sec paper" id="life" aria-labelledby="life-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(05)</span>
+        <h2 id="life-h" class="sec-t spl">Mimo obrazovku.</h2>
+        <p class="sec-note rv">Trénink, jídlo a knihy, které mě ženou dál.</p>
+      </header>
+
+      <div class="life">
+        <article class="life-c rv">
+          <span class="code">L-01</span>
+          <h3>Hybridní trénink</h3>
+          <p>Trailový běh po lesních cestách a posilovna, často s kamarádem, a přitom přemýšlím o stejných problémech, na kterých programuju.</p>
+          <p class="chips dark-ink"><span>Trailový běh</span><span>Posilovna</span></p>
+        </article>
+        <article class="life-c rv">
+          <span class="code">L-02</span>
+          <h3>Jídlo</h3>
+          <p>Co vařím a jím: svíčková, žemlovka, poke bowly, steak, burgery, francouzský toast, jehněčí a vajíčka s avokádem.</p>
+          <p class="chips dark-ink"><span>Česká klasika</span><span>Hodně bílkovin</span></p>
+        </article>
+        <article class="life-c rv">
+          <span class="code">L-03</span>
+          <h3>Inspirace</h3>
+          <p>Jeff Nippard kvůli tréninku podloženému vědou a weby na Awwwards kvůli tomu, jak může web působit. Tenhle web si bere od obojího.</p>
+          <p class="chips dark-ink"><span>Jeff Nippard</span><span>Awwwards</span></p>
+        </article>
+      </div>
+
+      <p class="m-label vals-label rv" id="reading">Čtení</p>
+      <ol class="shelf">
+        <li class="rv"><span class="code">B-01</span><div><h3>The Diary of a CEO</h3><p class="by">Steven Bartlett</p></div><p class="q">„Plň své kbelíky popořadě: znalosti, dovednosti, kontakty, zdroje, pověst.“</p></li>
+        <li class="rv"><span class="code">B-02</span><div><h3>Atomic Habits</h3><p class="by">James Clear</p></div><p class="q">„Každý čin je hlas pro člověka, kterým se chceš stát.“</p></li>
+        <li class="rv"><span class="code">B-03</span><div><h3>The Psychology of Money</h3><p class="by">Morgan Housel</p></div><p class="q">„Čas je v investování ta nejsilnější síla.“</p></li>
+        <li class="rv"><span class="code">B-04</span><div><h3>Can't Hurt Me</h3><p class="by">David Goggins</p></div><p class="q">„Buď výjimečný i mezi výjimečnými.“</p></li>
+        <li class="rv"><span class="code">B-05</span><div><h3>Never Finished</h3><p class="by">David Goggins</p></div><p class="q">„Tvoje mysl je ta nejsilnější zbraň, kterou máš.“</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- toolkit -->
+  <section class="sec dark" id="toolkit" aria-labelledby="toolkit-h">
+    <div class="marquee" aria-hidden="true"><div class="mq-track"><span>Swift · Python · TypeScript · SwiftUI · Next.js · React · Astro · three.js · D3.js · Blender · Linux · Git · Vercel · Claude Code · MCP · WhisperKit ·&nbsp;</span><span>Swift · Python · TypeScript · SwiftUI · Next.js · React · Astro · three.js · D3.js · Blender · Linux · Git · Vercel · Claude Code · MCP · WhisperKit ·&nbsp;</span></div></div>
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-n rv">(06)</span>
+        <h2 id="toolkit-h" class="sec-t spl">Nástroje.</h2>
+        <p class="sec-note rv">Po čem sahám, seřazené podle práce.</p>
+      </header>
+      <div class="kit">
+        <div class="rv"><h3>Jazyky</h3><ul><li>Swift</li><li>Python</li><li>TypeScript / JavaScript</li><li>HTML / CSS</li></ul></div>
+        <div class="rv"><h3>Frameworks</h3><ul><li>SwiftUI</li><li>Next.js · React</li><li>Astro · Vite</li><li>three.js · anime.js · D3.js</li></ul></div>
+        <div class="rv"><h3>Bezpečnost</h3><ul><li>Analýza phishingu</li><li>Pasivní průzkum</li><li>Skenování portů</li><li>CTF úlohy</li></ul></div>
+        <div class="rv"><h3>AI</h3><ul><li>Claude Code</li><li>Claude API</li><li>MCP servery</li><li>WhisperKit</li></ul></div>
+        <div class="rv"><h3>Nástroje</h3><ul><li>Xcode · Git · Linux</li><li>Vercel · Upstash · SQLite</li><li>Blender · CapCut</li><li>ElevenLabs</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section class="cta dark" id="contact" aria-labelledby="contact-h">
+    <svg class="op-big" aria-hidden="true" focusable="false" viewBox="18 -742 1312 764" role="img" aria-label="Ondřej Pavlis" fill="currentColor"><defs><mask id="lcg" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z" fill="#000" stroke="#000" stroke-width="80" stroke-linejoin="round"/></mask><mask id="lca" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><g fill="#fff"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lcg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></mask><clipPath id="lcu"><polygon points="-1947,1035 3351,-1782 1949,-4417 -3348,-1600"/></clipPath><clipPath id="lcl"><polygon points="-1933,1062 3365,-1755 4766,880 -531,3697"/></clipPath><filter id="lcf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25"/></filter></defs><g class="op-lo" clip-path="url(#lcl)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lcg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g><g class="op-up" clip-path="url(#lcu)"><path d="M399 10Q319 10 251.5 -17Q184 -44 134.5 -93.5Q85 -143 57.5 -211.5Q30 -280 30 -363Q30 -473 77 -555.5Q124 -638 207.5 -684Q291 -730 398 -730Q507 -730 590 -684Q673 -638 720.5 -555Q768 -472 768 -362Q768 -280 740.5 -211.5Q713 -143 663.5 -93.5Q614 -44 546.5 -17Q479 10 399 10ZM398 -112Q461 -112 509 -144Q557 -176 584.5 -232.5Q612 -289 612 -364Q612 -438 585 -493Q558 -548 510 -578Q462 -608 398 -608Q335 -608 287 -578Q239 -548 212.5 -493.5Q186 -439 186 -364Q186 -288 213 -231.5Q240 -175 288 -143.5Q336 -112 398 -112Z" mask="url(#lcg)"/><path d="M718 0V-720H1060Q1140 -720 1197.5 -692Q1255 -664 1286.5 -614Q1318 -564 1318 -497Q1318 -430 1286 -379Q1254 -328 1196.5 -299.5Q1139 -271 1060 -271H840V-389H1052Q1105 -389 1134.5 -418.5Q1164 -448 1164 -496Q1164 -544 1134.5 -573Q1105 -602 1052 -602H872V0Z"/></g></svg>
+    <div class="wrap">
+      <p class="sec-n rv">(07) Kontakt</p>
+      <div class="cta-in">
+        <h2 id="contact-h" class="spl">Postavme<br>něco spolu<em>.</em></h2>
+        <div class="cta-side rv">
+          <p>Máte otázku, projekt nebo nápad? Napište mi e-mail, jsem v pražském čase.</p>
+          <a class="btn light" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr" id="ftr">
+  <div class="wrap">
+    <p class="wordmark" id="wordmark" aria-hidden="true">Ondřej Pavlis</p>
+    <div class="f-cols">
+      <div><p class="f-label">Sekce</p><ul><li><a href="#about">O mně</a></li><li><a href="#work">Projekty</a></li><li><a href="#lately">Novinky</a></li><li><a href="#training">Trénink</a></li><li><a href="#life">Mimo obrazovku</a></li><li><a href="#toolkit">Nástroje</a></li></ul></div>
+      <div><p class="f-label">Jinde</p><ul><li><a href="https://github.com/OPavlis10" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/ond%C5%99ej-pavlis-871365442" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://autaci.vercel.app" target="_blank" rel="noopener">autaci</a></li></ul></div>
+      <div><p class="f-label">Kontakt</p><a class="f-mail" href="mailto:ondrej@pavlis.net">ondrej@pavlis.net <i aria-hidden="true">↗</i></a></div>
+    </div>
+    <div class="f-bar"><span>© 2026 Ondřej Pavlis</span><span>Černošice · Praha</span><span class="sun" id="sun"><i aria-hidden="true"></i><span>Barvy podle slunce nad Prahou</span></span><a href="#top">Zpět nahoru ↑</a></div>
+  </div>
+</footer>
+
+<dialog class="term" id="term" aria-label="Terminál">
+  <div class="term-bar"><span><b aria-hidden="true"></b>ondrej@pavlis: ~</span><button type="button" class="term-x" aria-label="Zavřít terminál">×</button></div>
+  <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+  <form class="term-in" id="term-form"><label class="term-ps" for="term-cmd">ondrej@pavlis:~$</label><input type="text" id="term-cmd" name="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Příkaz"><button type="submit" class="sr">Spustit</button></form>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Snímky obrazovky Stay Up">
+  <button type="button" class="lb-x" aria-label="Zavřít">×</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <div class="lb-nav">
+    <button type="button" class="lb-prev" aria-label="Předchozí">←</button>
+    <span class="lb-n"></span>
+    <button type="button" class="lb-next" aria-label="Další">→</button>
+  </div>
+</dialog>
+</body>
+</html>
