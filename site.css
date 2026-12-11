@@ -536,7 +536,12 @@ html[data-tod="night"] .sun i { background: transparent; box-shadow: inset -2px 
 .term-out a { color: var(--on-dark); text-decoration: underline; text-decoration-color: var(--accent-lt); text-underline-offset: 3px; }
 .term-in { display: flex; gap: 10px; align-items: center; padding: 8px 18px 16px; }
 .term-ps { color: var(--accent-lt); white-space: nowrap; }
-.term-in input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--white); font: inherit; caret-color: var(--accent-lt); padding: 6px 0; }
+.term-field { position: relative; flex: 1; min-width: 0; display: flex; }
+.term-ghost { position: absolute; inset: 0; padding: 6px 0; white-space: pre; overflow: hidden; color: rgba(236, 235, 229, 0.34); pointer-events: none; }
+.term-ghost i { font-style: normal; visibility: hidden; }
+.term-ghost { z-index: 2; }
+.term-ghost b { font-weight: inherit; pointer-events: auto; cursor: pointer; }
+.term-in input { position: relative; z-index: 1; flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--white); font: inherit; caret-color: var(--accent-lt); padding: 6px 0; }
 @media (max-width: 860px) {
   .hdr { gap: 12px; }
   .term-btn { margin-left: auto; }
@@ -544,6 +549,7 @@ html[data-tod="night"] .sun i { background: transparent; box-shadow: inset -2px 
   .term { font-size: 13px; }
   .term-ps { display: none; }
   .term-in input { border-bottom: 1px solid rgba(236, 235, 229, 0.2); font-size: 16px; }
+  .term-ghost { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .term[open] { animation: none; } }
 

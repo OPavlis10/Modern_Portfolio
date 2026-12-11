@@ -517,20 +517,71 @@ function openTerm() {
 $("#term-btn").addEventListener("click", openTerm);
 $(".term-x").addEventListener("click", () => term.close());
 term.addEventListener("click", (e) => { if (e.target === term) term.close(); });
-$("#term-form").addEventListener("submit", (e) => { e.preventDefault(); run(tIn.value); tIn.value = ""; });
+$("#term-form").addEventListener("submit", (e) => { e.preventDefault(); run(tIn.value); tIn.value = ""; cyc = null; hint(); });
+/* completion like a real shell: grey hint, Tab completes, Tab again cycles */
+const tField = document.createElement("span");
+tField.className = "term-field";
+tIn.before(tField); tField.append(tIn);
+const ghost = document.createElement("span");
+ghost.className = "term-ghost"; ghost.setAttribute("aria-hidden", "true");
+tField.append(ghost);
+const ALIASES = new Set(["dir", "man", "?", "quit", "time"]);
+function candidates(value) {
+  const parts = value.replace(/^\s+/, "").split(" ");
+  const head = parts[0].toLowerCase();
+  const pool = parts.length === 1 ? Object.keys(CMDS).filter((k) => !ALIASES.has(k))
+    : parts.length > 2 ? []
+    : head === "cat" ? Object.keys(FILES) : head === "cd" ? SECTIONS : head === "open" ? Object.keys(PROJECTS)
+    : head === "theme" ? ["day", "dusk", "night", "auto"] : head === "lang" ? ["en", "cs"] : [];
+  const last = parts[parts.length - 1];
+  const lo = last.toLowerCase();
+  return { parts, last, hits: last ? pool.filter((x) => x.toLowerCase().startsWith(lo)) : [] };
+}
+const lcp = (a) => a.reduce((p, w) => { let i = 0; while (i < p.length && p[i].toLowerCase() === w[i]?.toLowerCase()) i++; return p.slice(0, i); });
+function setLast(parts, word, done) {
+  parts[parts.length - 1] = word;
+  tIn.value = parts.join(" ") + (done ? " " : "");
+}
+function hint() {
+  const v = tIn.value;
+  const { last, hits } = candidates(v);
+  const rest = hits.length && tIn.selectionStart === v.length ? hits[0].slice(last.length) : "";
+  ghost.innerHTML = rest ? `<i>${esc(v)}</i><b>${esc(rest)}</b>` : "";
+  ghost.dataset.full = rest ? v + rest : "";
+}
+function acceptHint() {
+  if (!ghost.dataset.full) return false;
+  const { parts, hits } = candidates(tIn.value);
+  setLast(parts, hits[0], hits.length === 1);
+  hint();
+  return true;
+}
+let cyc = null; // {list, i, base} while Tab is pressed repeatedly
+tIn.addEventListener("input", () => { cyc = null; hint(); });
+tIn.addEventListener("keyup", (e) => { if (/^(Arrow|Home|End)/.test(e.key)) hint(); });
+ghost.addEventListener("pointerdown", (e) => { e.preventDefault(); acceptHint(); tIn.focus(); });
 tIn.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowUp" && hIdx > 0) { tIn.value = hist[--hIdx]; e.preventDefault(); }
-  else if (e.key === "ArrowDown") { hIdx = Math.min(hist.length, hIdx + 1); tIn.value = hist[hIdx] || ""; e.preventDefault(); }
+  if (e.key !== "Tab") cyc = null;
+  if (e.key === "ArrowUp" && hIdx > 0) { tIn.value = hist[--hIdx]; e.preventDefault(); hint(); }
+  else if (e.key === "ArrowDown") { hIdx = Math.min(hist.length, hIdx + 1); tIn.value = hist[hIdx] || ""; e.preventDefault(); hint(); }
+  else if ((e.key === "ArrowRight" || e.key === "End") && tIn.selectionStart === tIn.value.length && ghost.dataset.full) { e.preventDefault(); acceptHint(); }
   else if (e.key === "Tab") {
     e.preventDefault();
-    const parts = tIn.value.split(" ");
-    const pool = parts.length === 1 ? Object.keys(CMDS)
-      : parts[0] === "cat" ? Object.keys(FILES) : parts[0] === "cd" ? SECTIONS : parts[0] === "open" ? Object.keys(PROJECTS)
-      : parts[0] === "theme" ? ["day", "dusk", "night", "auto"] : parts[0] === "lang" ? ["en", "cs"] : [];
-    const last = parts[parts.length - 1];
-    const hits = pool.filter((x) => x.startsWith(last));
-    if (hits.length === 1) { parts[parts.length - 1] = hits[0]; tIn.value = parts.join(" ") + (parts.length === 1 ? " " : ""); }
-    else if (hits.length > 1) print(hits.join("  "), "d");
+    if (cyc) {
+      cyc.i = (cyc.i + (e.shiftKey ? cyc.list.length - 1 : 1)) % cyc.list.length;
+      setLast(cyc.base.slice(), cyc.list[cyc.i], false);
+      ghost.innerHTML = ""; ghost.dataset.full = "";
+      return;
+    }
+    const { parts, last, hits } = candidates(tIn.value);
+    if (!hits.length) return;
+    if (hits.length === 1) { setLast(parts, hits[0], true); hint(); return; }
+    const common = lcp(hits);
+    if (common.length > last.length) { setLast(parts, common, false); hint(); return; }
+    print(hits.map((h) => `<span class="k">${esc(h)}</span>`).join("  "), "d");
+    cyc = { list: hits, i: 0, base: parts };
+    setLast(parts.slice(), hits[0], false);
+    ghost.innerHTML = ""; ghost.dataset.full = "";
   }
 });
 addEventListener("keydown", (e) => {
