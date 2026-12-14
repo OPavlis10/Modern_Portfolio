@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BN77Vb0asFfIpAZF5Sz81Ypk+rXd2jJoCJOnYXNq+W0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pavlis.goatcounter.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phishing check · Ondřej Pavlis</title>
 <meta name="description" content="Paste a suspicious e-mail and get a verdict with the evidence. Runs in your browser, nothing is sent anywhere. The web version of phishalyzer by Ondřej Pavlis.">
@@ -16,7 +18,8 @@
 <link rel="stylesheet" href="../fonts.css?v=1">
 <link rel="stylesheet" href="../sub.css?v=1">
 <link rel="stylesheet" href="phish.css?v=1">
-<script type="module" src="phish.js?v=1"></script>
+<script type="module" src="phish.js?v=2"></script>
+<script src="../count.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">

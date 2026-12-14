@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BN77Vb0asFfIpAZF5Sz81Ypk+rXd2jJoCJOnYXNq+W0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pavlis.goatcounter.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV · Ondřej Pavlis</title>
 <meta name="description" content="CV of Ondřej Pavlis: student at SSPŠ Smíchov in Prague, building Mac apps, security tools and websites.">
@@ -13,13 +15,14 @@
 <link rel="stylesheet" href="../fonts.css?v=1">
 <link rel="stylesheet" href="../sub.css?v=1">
 <link rel="stylesheet" href="cv.css?v=1">
+<script src="../count.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">
   <header class="bar">
     <a class="home" href="../"><img src="../assets/meta/favicon.svg?v=2" width="36" height="36" alt=""><span>Ondřej Pavlis</span></a>
     <nav aria-label="Language"><a aria-current="page">EN</a><a href="../cs/cv/" hreflang="cs" lang="cs">CZ</a></nav>
-    <div class="btns"><a class="btn tint" href="Ondrej-Pavlis-CV.pdf" download>Download PDF <i aria-hidden="true">↓</i></a></div>
+    <div class="btns"><a class="btn tint" href="Ondrej-Pavlis-CV.pdf" download data-count="cv-pdf-en">Download PDF <i aria-hidden="true">↓</i></a></div>
   </header>
 
   <main class="sheet">

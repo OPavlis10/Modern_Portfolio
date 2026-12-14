@@ -527,6 +527,7 @@ const CMDS = {
     print(L(
       `<span class="k">FLAG ACCEPTED.</span>\nYou read the notes, checked robots.txt and unwrapped two layers. That's recon.\nTell me how you got here: ${link("mailto:ondrej@pavlis.net?subject=I%20found%20the%20flag", "ondrej@pavlis.net")}`,
       `<span class="k">VLAJKA PŘIJATA.</span>\nPřečetl sis poznámky, prošel robots.txt a rozbalil dvě vrstvy. To je průzkum.\nNapiš mi, jak ses sem dostal: ${link("mailto:ondrej@pavlis.net?subject=Na%C5%A1el%20jsem%20vlajku", "ondrej@pavlis.net")}`));
+    window.opCount && window.opCount("ctf-solved");
     document.documentElement.classList.add("pwned");
     setTimeout(() => document.documentElement.classList.remove("pwned"), 1400);
   },
@@ -545,9 +546,11 @@ function run(line) {
   const c = CMDS[cmd.toLowerCase()];
   c ? c((rest[0] || "").toLowerCase(), rest.join(" ")) : print(`${esc(cmd)}: ${L("command not found. Type help.", "příkaz nenalezen. Napiš help.")}`, "e");
 }
+let opened = false;
 function openTerm() {
   if (!term.open) {
     term.showModal();
+    if (!opened) { opened = true; window.opCount && window.opCount("terminal"); }
     if (!tOut.childElementCount) {
       print(L("Welcome. This is a small shell that lives on this page.", "Vítej. Tohle je malý terminál, který žije na téhle stránce."), "d");
       print(L('Type <span class="k">help</span>, or try <span class="k">whoami</span>, <span class="k">cat projects.txt</span>, <span class="k">sun</span>.', 'Napiš <span class="k">help</span>, nebo zkus <span class="k">whoami</span>, <span class="k">cat projects.txt</span>, <span class="k">sun</span>.'), "d");

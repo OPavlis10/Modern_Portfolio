@@ -388,7 +388,7 @@ function run() {
   const v = ta.value;
   if (!v.trim()) { ta.focus(); $("#hint").textContent = L("Paste an e-mail first.", "Nejdřív vlož e-mail."); return; }
   $("#hint").textContent = "";
-  try { render(analyze(v)); }
+  try { render(analyze(v)); window.opCount && window.opCount("phish-check"); }
   catch (e) { $("#hint").textContent = L("I couldn't read that. Is it the whole e-mail?", "Tohle jsem nepřečetl. Je to celý e-mail?"); }
 }
 $("#check").addEventListener("click", run);
